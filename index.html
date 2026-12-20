@@ -1,11 +1,497 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QuietCmd 1.3.4</title>
-<style>body{margin:0;background:#0a0e13;color:#e7eef7;font-family:-apple-system,"PingFang SC",sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px;line-height:1.9}h1{font-size:26px;margin:0 0 8px}p{color:#a9bacd;font-size:15px}a{color:#3ddc97}</style>
-</head><body><div>
-<h1>QuietCmd 1.3.4</h1>
-<p>房主保留全部指令权限，朋友只能查不能改；违规立刻全服通报，被拦下等房主审批。<br>
-配套 jian_In-Game AI 1.4.3：完全本地的游戏内 AI。</p>
-<p><a href="https://modrinth.com/mod/quietcmd">Modrinth</a> · <a href="https://www.curseforge.com/minecraft/mc-mods/quietcmd">CurseForge</a></p>
-</div></body></html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>QuietCmd · 房主说了算的指令权限</title>
+<meta name="description" content="QuietCmd：朋友只能查不能改，违规全服通报，被拦下等房主审批。配套 jian_In-Game AI，完全本地运行。">
+<style>
+:root{
+  --bg:#070b11;
+  --surface:rgba(255,255,255,.035);
+  --surface2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.09);
+  --text:#e9f1f8;
+  --muted:#93a6ba;
+  --accent:#35d39a;
+  --accent2:#4aa8ff;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;overflow-x:hidden;
+  background:var(--bg);color:var(--text);
+  font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+}
+body::before{
+  content:"";position:fixed;inset:-20% -10% auto -10%;height:70vh;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(46% 52% at 22% 18%,rgba(53,211,154,.16),transparent 70%),
+    radial-gradient(42% 48% at 78% 8%,rgba(74,168,255,.14),transparent 72%);
+  filter:blur(10px);animation:drift 18s ease-in-out infinite alternate;
+}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(0,26px,0) scale(1.06)}}
+
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 20px 72px}
+
+/* ---------- 顶栏 ---------- */
+header{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:16px 20px;
+  background:rgba(7,11,17,.72);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  backdrop-filter:saturate(160%) blur(14px);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);
+}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;min-width:0}
+.mark{
+  width:36px;height:36px;flex:none;border-radius:11px;display:grid;place-items:center;
+  font-weight:800;font-size:17px;color:#05130d;
+  background:linear-gradient(140deg,var(--accent),#7cf0c4);
+  box-shadow:0 6px 18px rgba(53,211,154,.28);
+}
+.brand b{font-size:16px;letter-spacing:.2px}
+.brand i{
+  font-style:normal;font-size:11px;color:var(--muted);margin-left:7px;
+  padding:2px 7px;border:1px solid var(--line);border-radius:999px;
+}
+
+/* ---------- 切换按钮 ---------- */
+.tabs{
+  position:relative;display:flex;gap:2px;padding:4px;
+  background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:999px;
+}
+.pill{
+  position:absolute;top:4px;left:4px;height:calc(100% - 8px);width:0;border-radius:999px;
+  background:linear-gradient(135deg,rgba(53,211,154,.22),rgba(74,168,255,.22));
+  border:1px solid rgba(53,211,154,.42);
+  box-shadow:0 0 16px rgba(53,211,154,.18);
+  transition:transform .38s cubic-bezier(.22,.75,.3,1),width .38s cubic-bezier(.22,.75,.3,1);
+}
+.tab{
+  position:relative;z-index:1;appearance:none;border:0;background:none;cursor:pointer;
+  padding:8px 16px;border-radius:999px;font:inherit;font-size:14.5px;color:var(--muted);
+  transition:color .25s;white-space:nowrap;
+}
+.tab:hover{color:#cfe0ef}
+.tab.is-active{color:#eafff6;font-weight:600}
+
+/* ---------- 视图 ---------- */
+.view{display:none}
+.view.is-active{display:block;animation:viewIn .38s cubic-bezier(.22,.75,.3,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+h1{font-size:clamp(26px,5.4vw,40px);line-height:1.28;margin:46px 0 14px;letter-spacing:-.4px}
+h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,var(--accent),#8ef0c8 45%,var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lead{font-size:16.5px;color:#c3d3e2;margin:0 0 10px;max-width:620px}
+.lead b{color:#eafff6;font-weight:600}
+h2{font-size:19px;margin:44px 0 6px;letter-spacing:.2px}
+.sub{font-size:14px;color:var(--muted);margin:0 0 18px}
+
+/* ---------- 卡片 ---------- */
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));margin-top:16px}
+.card{
+  padding:18px 18px 17px;border-radius:var(--r);
+  background:var(--surface);border:1px solid var(--line);
+  transition:transform .3s cubic-bezier(.22,.75,.3,1),border-color .3s,background .3s;
+}
+.card:hover{transform:translateY(-3px);border-color:rgba(53,211,154,.34);background:var(--surface2)}
+.card h3{font-size:15.5px;margin:0 0 7px;display:flex;align-items:center;gap:8px}
+.card h3 span{
+  width:22px;height:22px;flex:none;border-radius:7px;display:grid;place-items:center;
+  font-size:11.5px;font-weight:700;color:var(--accent);
+  background:rgba(53,211,154,.12);border:1px solid rgba(53,211,154,.28);
+}
+.card p{margin:0;font-size:14px;color:var(--muted);line-height:1.72}
+.card p b{color:#d8e7f4;font-weight:600}
+
+/* ---------- 终端 / 指令 ---------- */
+.term{
+  margin-top:16px;border-radius:var(--r);overflow:hidden;
+  border:1px solid var(--line);background:#060a0f;
+}
+.term-bar{
+  display:flex;align-items:center;gap:7px;padding:10px 14px;
+  background:rgba(255,255,255,.05);border-bottom:1px solid var(--line);
+  font-size:12px;color:var(--muted);letter-spacing:.3px;
+}
+.dot{width:9px;height:9px;border-radius:50%;background:#2f3b47}
+.dot.g{background:#35d39a}.dot.y{background:#e5c150}.dot.r{background:#e2605f}
+.term-bar span{margin-left:6px}
+.term-body{padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.3px;line-height:2}
+.term-body .ok{color:#35d39a}
+.term-body .warn{color:#ff7a6b;font-weight:600}
+.term-body .dim{color:#6b7d8f}
+.term-body .me{color:#8fb4d8}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{
+  appearance:none;cursor:pointer;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:12.8px;color:#cfe0ef;padding:7px 12px;border-radius:10px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);
+  transition:.22s;
+}
+.chip:hover{background:rgba(53,211,154,.12);border-color:rgba(53,211,154,.4);color:#eafff6}
+.chip.done{background:rgba(53,211,154,.18);border-color:rgba(53,211,154,.55);color:#eafff6}
+
+/* ---------- 下载 ---------- */
+.dl{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:18px}
+.dl-card{
+  position:relative;display:block;padding:22px 20px;border-radius:var(--r);text-decoration:none;color:inherit;
+  background:var(--surface);border:1px solid var(--line);overflow:hidden;
+  transition:transform .3s cubic-bezier(.22,.75,.3,1),border-color .3s;
+}
+.dl-card::after{
+  content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle,rgba(53,211,154,.20),transparent 68%);
+  transition:opacity .3s;
+}
+.dl-card:hover{transform:translateY(-4px);border-color:rgba(53,211,154,.44)}
+.dl-card.alt::after{background:radial-gradient(circle,rgba(74,168,255,.20),transparent 68%)}
+.dl-card.alt:hover{border-color:rgba(74,168,255,.44)}
+.dl-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.dl-name{font-size:17px;font-weight:700;letter-spacing:.2px}
+.badge{
+  font-size:11.5px;padding:3px 9px;border-radius:999px;
+  border:1px solid rgba(229,193,80,.42);color:#f0d67a;background:rgba(229,193,80,.10);
+  white-space:nowrap;
+}
+.badge.ok{border-color:rgba(53,211,154,.42);color:#8bf0c6;background:rgba(53,211,154,.10)}
+.dl-desc{font-size:13.6px;color:var(--muted);margin:0}
+.dl-go{margin-top:14px;font-size:13.5px;color:var(--accent);font-weight:600;display:flex;align-items:center;gap:6px}
+.dl-card.alt .dl-go{color:var(--accent2)}
+
+/* ---------- 表格 ---------- */
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:12.8px;letter-spacing:.4px}
+td b{color:#dcebf7;font-weight:600}
+tr:last-child td{border-bottom:0}
+
+/* ---------- 赞助 ---------- */
+.spon-hero{
+  margin-top:20px;padding:26px 22px;border-radius:var(--r);text-align:center;
+  background:linear-gradient(160deg,rgba(53,211,154,.10),rgba(74,168,255,.07));
+  border:1px solid rgba(53,211,154,.24);
+}
+.spon-hero p{margin:0;font-size:15px;color:#cfe0ef;line-height:1.9}
+.spon-hero b{color:#8bf0c6}
+.spons{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:16px}
+.spon{
+  appearance:none;cursor:pointer;text-align:center;padding:22px 16px;border-radius:var(--r);
+  background:var(--surface);border:1px solid var(--line);color:inherit;font:inherit;
+  transition:transform .3s cubic-bezier(.22,.75,.3,1),border-color .3s,background .3s;
+}
+.spon:hover{transform:translateY(-3px);border-color:rgba(53,211,154,.4);background:var(--surface2)}
+.spon .ico{font-size:22px;line-height:1;margin-bottom:8px}
+.spon h3{font-size:15px;margin:0 0 4px;font-weight:600}
+.spon p{margin:0;font-size:12.8px;color:var(--muted)}
+
+/* ---------- 弹层 ---------- */
+.modal{
+  position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:24px;
+  background:rgba(4,7,11,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.modal.open{display:grid;animation:fadeIn .22s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-box{
+  width:min(360px,100%);padding:22px;border-radius:22px;text-align:center;
+  background:#0c141c;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5);
+  animation:pop .26s cubic-bezier(.2,.8,.3,1) both;
+}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+.modal-box h3{margin:0 0 4px;font-size:17px}
+.modal-box p{margin:0 0 16px;font-size:13px;color:var(--muted)}
+.qr{
+  width:220px;height:220px;margin:0 auto;border-radius:16px;
+  display:grid;place-items:center;overflow:hidden;
+  background:rgba(255,255,255,.045);border:1px dashed rgba(255,255,255,.18);
+  font-size:12.5px;color:#6b7d8f;line-height:1.7;padding:16px;
+}
+.qr img{width:100%;height:100%;object-fit:contain;background:#fff;border-radius:12px}
+.close{
+  margin-top:16px;appearance:none;cursor:pointer;font:inherit;font-size:14px;
+  padding:9px 20px;border-radius:999px;color:var(--text);
+  background:rgba(255,255,255,.07);border:1px solid var(--line);
+}
+.close:hover{background:rgba(255,255,255,.12)}
+
+/* ---------- 页脚 ---------- */
+footer{
+  margin-top:64px;padding-top:22px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:13px;color:var(--muted);
+}
+footer a{color:#9fb6c9;text-decoration:none;border-bottom:1px solid rgba(159,182,201,.3)}
+footer a:hover{color:var(--accent);border-color:var(--accent)}
+
+@media (max-width:640px){
+  header{padding:12px 16px;gap:10px}
+  .wrap{padding:0 16px 56px}
+  .tabs{width:100%;justify-content:space-between}
+  .tab{flex:1;padding:8px 4px;text-align:center;font-size:14px}
+  h1{margin-top:30px}
+  h2{margin-top:34px}
+  .term-body{font-size:12.4px;line-height:1.95}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#intro" data-go="intro">
+    <span class="mark">Q</span>
+    <span><b>QuietCmd</b><i>1.3.4</i></span>
+  </a>
+  <nav class="tabs" role="tablist" aria-label="页面切换">
+    <span class="pill" aria-hidden="true"></span>
+    <button class="tab is-active" role="tab" data-view="intro">简介</button>
+    <button class="tab" role="tab" data-view="download">下载链接</button>
+    <button class="tab" role="tab" data-view="sponsor">赞助作者</button>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ 简介 ============ -->
+  <section class="view is-active" id="intro" role="tabpanel">
+    <h1>朋友能查，<em>但改不了</em>。</h1>
+    <p class="lead">
+      房主保留全部指令权限，进来的人只能 <b>list / seed / locate</b> 这类查询，<b>gamemode、give、op</b> 一个都动不了。
+      谁偷偷试了，全服立刻红字通报；被拦下的那条命令，会变成一张等你点头的审批卡。
+    </p>
+
+    <h2>六个核心机制</h2>
+    <p class="sub">全部生效在服务端，玩家不用装任何东西。</p>
+    <div class="grid">
+      <div class="card"><h3><span>1</span>只读白名单</h3><p>seed、list、help、locate、time query、msg、ai 这些照常用，其余一律拦。</p></div>
+      <div class="card"><h3><span>2</span>永久禁创造</h3><p>入口一层、底层的 <b>ServerPlayerGameMode</b> 再一层，双层拦截，绕不过去。</p></div>
+      <div class="card"><h3><span>3</span>规则与难度锁</h3><p>改不了游戏规则，改不了难度，连「编辑游戏规则」那个界面也一起封掉。</p></div>
+      <div class="card"><h3><span>4</span>作弊全服通报</h3><p>有人试指令，全服红字：<b>觉察到玩家正在尝试输入指令</b>，作弊内容标红；他本人只看到「已告知所有玩家」。</p></div>
+      <div class="card"><h3><span>5</span>房主审批卡</h3><p>被拦下的命令会送到你面前，【批准】【拒绝】两个按钮，60 秒不处理自动作废。</p></div>
+      <div class="card"><h3><span>6</span>房主豁免</h3><p>名字在内置白名单里的人不受限制，你自己就是那个例外。</p></div>
+    </div>
+
+    <h2>长这样</h2>
+    <p class="sub">有人试图 <b>/gamemode creative</b> 时的实际表现。</p>
+    <div class="term">
+      <div class="term-bar"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>服务器控制台</span></div>
+      <div class="term-body">
+        <div class="me">&lt;玩家 A&gt; 想切创造模式…</div>
+        <div><span class="warn">AI"GPT"察觉玩家 A 正在尝试输入指令：/gamemode creative</span></div>
+        <div class="dim">已被 QuietCmd 拦截，等待房主处理</div>
+        <div class="ok">▸ 房主审批卡已送达：【批准】【拒绝】 剩余 60s</div>
+      </div>
+    </div>
+
+    <h2>配套：游戏内 AI</h2>
+    <p class="sub">jian_In-Game AI 1.4.3 — 完全本地，不联网，不要 API Key。</p>
+    <div class="grid">
+      <div class="card"><h3><span>?</span>问它就行</h3><p>知识问答、查数据、让它干点活（给我 3 个钻石）、陪你玩猜数字和算式。</p></div>
+      <div class="card"><h3><span>→</span>连续对话</h3><p>点绿色【连续对话】或打 <b>/aic</b>，它会顺着往下聊：思路 → 怎么做 → 常见坑。</p></div>
+      <div class="card"><h3><span>!</span>权限分层</h3><p>聊天随便聊，但要改世界，就得走 QuietCmd 的审批桥 —— 房主点头才生效。</p></div>
+    </div>
+
+    <h2>常用指令</h2>
+    <p class="sub">点一下复制。</p>
+    <div class="chips">
+      <button class="chip" data-copy="/tag 玩家 add restrict">/tag 玩家 add restrict</button>
+      <button class="chip" data-copy="/tag 玩家 remove restrict">/tag 玩家 remove restrict</button>
+      <button class="chip" data-copy="/tag 玩家 add quietcmd">/tag 玩家 add quietcmd</button>
+      <button class="chip" data-copy="/qcmd ok 1">/qcmd ok &lt;编号&gt;</button>
+      <button class="chip" data-copy="/qcmd no 1">/qcmd no &lt;编号&gt;</button>
+      <button class="chip" data-copy="ai 给我 3 个钻石">ai 给我 3 个钻石</button>
+      <button class="chip" data-copy="/aic">/aic</button>
+    </div>
+    <p class="sub" style="margin-top:10px">/tag 有 Tab 补全，玩家名打一半按 Tab 就出来。</p>
+  </section>
+
+  <!-- ============ 下载 ============ -->
+  <section class="view" id="download" role="tabpanel">
+    <h1>下载 <em>QuietCmd</em></h1>
+    <p class="lead">两个平台都指向同一份文件。审核中的平台，过审后按钮会自然可用。</p>
+
+    <div class="dl">
+      <a class="dl-card" href="https://modrinth.com/mod/quietcmd" target="_blank" rel="noopener">
+        <div class="dl-top"><span class="dl-name">Modrinth</span><span class="badge">Fabric · 服务端</span></div>
+        <p class="dl-desc">推荐这里，PCL2 的「下载 → Mod」也是从这儿取的。</p>
+        <div class="dl-go">前往 Modrinth →</div>
+      </a>
+      <a class="dl-card alt" href="https://www.curseforge.com/minecraft/mc-mods/quietcmd" target="_blank" rel="noopener">
+        <div class="dl-top"><span class="dl-name">CurseForge</span><span class="badge">Fabric · 服务端</span></div>
+        <p class="dl-desc">习惯用 CurseForge App 同步模组的话走这里。</p>
+        <div class="dl-go">前往 CurseForge →</div>
+      </a>
+    </div>
+
+    <h2>版本信息</h2>
+    <table>
+      <tr><th>模组</th><td><b>QuietCmd</b>（内部名 jian_Vanilla Texture Changer Fabric API）</td></tr>
+      <tr><th>版本</th><td>1.3.4　·　配套 AI 1.4.3</td></tr>
+      <tr><th>加载器</th><td>Fabric</td></tr>
+      <tr><th>运行位置</th><td><b>装在服务端即可生效</b>，玩家端装不装都行</td></tr>
+      <tr><th>许可证</th><td>CC0-1.0（随便用，随便改）</td></tr>
+      <tr><th>配置文件</th><td>无　·　依赖　无</td></tr>
+    </table>
+
+    <h2>三步装好</h2>
+    <div class="grid">
+      <div class="card"><h3><span>1</span>放进 mods</h3><p>把 jar 丢进服务端的 <b>mods</b> 文件夹，客户端同上（可选）。</p></div>
+      <div class="card"><h3><span>2</span>确认自己是房主</h3><p>名字在内置白名单 <b>HOST_NAMES</b> 里，你就不受这套限制管。</p></div>
+      <div class="card"><h3><span>3</span>开服即可</h3><p>不用配置、不用重启第二次，进服就开始保护。</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 赞助 ============ -->
+  <section class="view" id="sponsor" role="tabpanel">
+    <h1>赞助<em>作者</em></h1>
+    <div class="spon-hero">
+      <p>模组一直是<b>免费、开源、CC0</b> 的。<br>如果它帮你省下了一次「有人偷偷开创造」的糟心，可以请我喝瓶水。</p>
+    </div>
+
+    <h2>选一个方式</h2>
+    <p class="sub">点开是收款码，长按识别即可。</p>
+    <div class="spons">
+      <button class="spon" data-qr="微信" data-src="assets/wx.png">
+        <div class="ico">💚</div><h3>微信</h3><p>扫码转账</p>
+      </button>
+      <button class="spon" data-qr="支付宝" data-src="assets/alipay.png">
+        <div class="ico">💙</div><h3>支付宝</h3><p>扫码转账</p>
+      </button>
+      <a class="spon" href="https://afdian.com/a/jian661429" target="_blank" rel="noopener">
+        <div class="ico">🌱</div><h3>爱发电</h3><p>按月支持</p>
+      </a>
+    </div>
+
+    <h2>说清楚一件事</h2>
+    <div class="card" style="margin-top:14px">
+      <p>赞助<b>不会解锁任何功能</b>，也不会影响你在审批卡上的待遇 —— 模组所有功能对所有人一样。
+      真想帮忙又不花钱的话：在 Modrinth 点个赞、给朋友推荐一句，比什么都管用。</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>QuietCmd 1.3.4　·　作者 MmLM_1　·　CC0-1.0</span>
+    <span><a href="https://github.com/MmLM-1/MmLM-jian-" target="_blank" rel="noopener">GitHub</a>　·　<a href="https://modrinth.com/mod/quietcmd" target="_blank" rel="noopener">Modrinth</a></span>
+  </footer>
+</div>
+
+<!-- 二维码弹层 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="收款码">
+  <div class="modal-box">
+    <h3 id="mTitle">收款码</h3>
+    <p>长按图片识别，或直接扫码</p>
+    <div class="qr" id="qrBox">二维码还没放上来</div>
+    <button class="close" id="mClose">关闭</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
+  var pill = document.querySelector('.pill');
+  var current = 'intro';
+
+  function placePill(el){
+    if(!el) return;
+    pill.style.width = el.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + (el.offsetLeft - 4) + 'px)';
+  }
+
+  function activeTab(){
+    return tabs.filter(function(t){ return t.dataset.view === current; })[0];
+  }
+
+  function show(name, push){
+    var next = document.getElementById(name);
+    if(!next) return;
+    if(name === current && next.classList.contains('is-active')) { placePill(activeTab()); return; }
+
+    views.forEach(function(v){ v.classList.remove('is-active'); });
+    next.classList.add('is-active');
+    current = name;
+    tabs.forEach(function(t){
+      var on = t.dataset.view === name;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    placePill(activeTab());
+
+    if(push && location.hash !== '#' + name){
+      history.replaceState(null, '', '#' + name);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.addEventListener('click', function(e){
+    var tab = e.target.closest('.tab');
+    if(tab){ show(tab.dataset.view, true); return; }
+    var go = e.target.closest('[data-go]');
+    if(go){ e.preventDefault(); show(go.dataset.go, true); }
+  });
+
+  /* 指令复制 */
+  document.addEventListener('click', function(e){
+    var chip = e.target.closest('.chip');
+    if(!chip) return;
+    var text = chip.dataset.copy || chip.textContent;
+    var done = function(){
+      if(chip.classList.contains('done')) return;
+      var old = chip.textContent;
+      chip.classList.add('done');
+      chip.textContent = '已复制 ✓';
+      setTimeout(function(){ chip.textContent = old; chip.classList.remove('done'); }, 1200);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(err){}
+      document.body.removeChild(ta); done();
+    }
+  });
+
+  /* 二维码弹层 */
+  var modal = document.getElementById('modal');
+  var mTitle = document.getElementById('mTitle');
+  var qrBox = document.getElementById('qrBox');
+
+  document.addEventListener('click', function(e){
+    var sp = e.target.closest('.spon[data-qr]');
+    if(!sp) return;
+    mTitle.textContent = sp.dataset.qr + ' 收款码';
+    qrBox.innerHTML = '<span>二维码还没放上来</span>';
+    var img = new Image();
+    img.alt = sp.dataset.qr + ' 收款码';
+    img.onload = function(){ qrBox.innerHTML = ''; qrBox.appendChild(img); };
+    img.src = sp.dataset.src;
+    modal.classList.add('open');
+  });
+
+  function closeModal(){ modal.classList.remove('open'); }
+  document.getElementById('mClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  /* 初始化 */
+  var h = (location.hash || '').replace('#', '');
+  if(h && document.getElementById(h)) current = h;
+  show(current, false);
+  window.addEventListener('load', function(){ placePill(activeTab()); });
+  window.addEventListener('resize', function(){ placePill(activeTab()); });
+})();
+</script>
+</body>
+</html>
