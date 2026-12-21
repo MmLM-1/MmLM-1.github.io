@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta id="csm" name="color-scheme" content="dark light">
 <title>MmLM · MC Java Mod 首页</title>
 <meta name="description" content="QuietCmd：朋友只能查不能改，违规全服通报，被拦下等房主审批。配套 jian_In-Game AI，完全本地运行。">
 <style>
@@ -32,6 +33,7 @@
   --r:18px;
 }
 html[data-theme="light"], html.light{
+  color-scheme:only light;
   --bg:#f2f6fa;
   --head-bg:rgba(242,246,250,.80);
   --surface:rgba(15,30,45,.035);
@@ -71,7 +73,11 @@ body::before{
     radial-gradient(60% 46% at 6% 92%,rgba(74,168,255,.10),transparent 78%);
   filter:blur(10px);animation:drift 18s ease-in-out infinite alternate;
 }
-html.light body::before, html[data-theme="light"] body::before{opacity:.5}
+@media (prefers-color-scheme: dark){
+  html.light, html[data-theme="light"]{color-scheme:only light;background:#f2f6fa!important}
+}
+html.light body, html[data-theme="light"] body, body.light{background:#f2f6fa!important;color:#101c28!important}
+html.light body::before, html[data-theme="light"] body::before, body.light::before{opacity:.45}
 @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(0,26px,0) scale(1.06)}}
 
 .wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 20px 64px}
@@ -448,6 +454,49 @@ html.no-anim *{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* ---------- 免责声明 ---------- */
+.notice{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,8,12,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.notice.show{display:flex}
+.notice-box{width:100%;max-width:720px;max-height:88vh;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;animation:pop .28s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+html.light .notice-box{box-shadow:0 30px 80px rgba(15,30,45,.22)}
+.notice-top{padding:18px 22px 12px;border-bottom:1px solid var(--line-soft)}
+.notice-top h2{margin:0;font-size:19px;letter-spacing:.2px}
+.notice-top p{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.notice-body{overflow:auto;padding:4px 22px 16px;font-size:13.5px;line-height:1.85;-webkit-overflow-scrolling:touch}
+.notice-body h4{margin:15px 0 3px;font-size:13.5px;color:var(--accent);font-weight:700}
+.notice-body p{margin:3px 0}
+.notice-body ul{margin:4px 0 0;padding-left:19px}
+.notice-body li{margin:2px 0}
+.notice-body b{color:var(--text)}
+.notice-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 22px;border-top:1px solid var(--line-soft);background:var(--head-bg)}
+.notice-msg{flex:1;min-width:120px;font-size:12.5px;color:#ff7a6b}
+.btn-main{appearance:none;cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:#04120c;background:linear-gradient(100deg,var(--accent),var(--accent-light));border:0;border-radius:999px;padding:10px 22px}
+html.light .btn-main{color:#fff}
+.btn-sub{appearance:none;cursor:pointer;font:inherit;font-size:14px;color:var(--text-dim);background:var(--inset);border:1px solid var(--line);border-radius:999px;padding:10px 18px}
+.btn-sub:hover{color:var(--text);border-color:var(--accent-line)}
+
+/* ---------- 使用方法 ---------- */
+.guide{margin:8px 0 4px}
+.gstep{display:flex;gap:13px;padding:14px 0;border-top:1px solid var(--line-soft)}
+.gstep:first-child{border-top:0;padding-top:6px}
+.gn{flex:0 0 28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:#04120c;background:linear-gradient(140deg,var(--accent),var(--accent-light))}
+html.light .gn{color:#fff}
+.gstep h4{margin:1px 0 3px;font-size:14.5px;font-weight:600}
+.gstep p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.8}
+.gstep .chips{margin-top:9px}
+details.faq{border:1px solid var(--line-soft);border-radius:12px;padding:9px 14px;margin:8px 0;background:var(--surface)}
+details.faq summary{cursor:pointer;font-size:13.5px;color:var(--text);outline:none}
+details.faq p{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.8}
+@media (max-width:600px){
+  .notice{padding:0;align-items:flex-end}
+  .notice-box{max-height:94vh;border-radius:18px 18px 0 0}
+  .notice-body{padding:4px 16px 14px;font-size:13px}
+  .notice-top{padding:15px 16px 10px}
+  .notice-foot{padding:12px 16px;gap:8px}
+  .btn-main,.btn-sub{padding:10px 16px;font-size:13.5px}
+}
 </style>
 </head>
 <body data-view="home">
@@ -515,7 +564,7 @@ html.no-anim *{animation:none!important;transition:none!important}
       <button class="mod-card" data-go="mod-quietcmd">
         <span class="mod-ic">Q</span>
         <span class="mod-main">
-          <span class="mod-name">QuietCmd <i>1.3.4</i></span>
+          <span class="mod-name">QuietCmd <i>1.3.5</i></span>
           <span class="mod-desc">房主可控的指令权限：只能查不能改，违规全服通报</span>
           <span class="mod-tags"><em>Fabric</em><em>服务端</em><em>MC Java</em></span>
         </span>
@@ -525,7 +574,7 @@ html.no-anim *{animation:none!important;transition:none!important}
       <button class="mod-card" data-go="mod-ai">
         <span class="mod-ic alt">AI</span>
         <span class="mod-main">
-          <span class="mod-name">jian_In-Game AI <i>1.4.3</i></span>
+          <span class="mod-name">jian_In-Game AI <i>1.4.4</i></span>
           <span class="mod-desc">完全本地的游戏内 AI，不联网、不要 API Key</span>
           <span class="mod-tags"><em>Fabric</em><em>客户端</em><em>MC Java</em></span>
         </span>
@@ -572,14 +621,14 @@ html.no-anim *{animation:none!important;transition:none!important}
       <div class="term-bar"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><span>服务器控制台</span></div>
       <div class="term-body">
         <div class="me">&lt;玩家 A&gt; 想切创造模式…</div>
-        <div><span class="warn">AI"GPT"察觉玩家 A 正在尝试输入指令：/gamemode creative</span></div>
+        <div><span class="warn">AI"ML"察觉玩家 A 正在尝试输入指令：/gamemode creative</span></div>
         <div class="dim">已被 QuietCmd 拦截，等待房主处理</div>
         <div class="ok">▸ 房主审批卡已送达：【批准】【拒绝】 剩余 60s</div>
       </div>
     </div>
 
     <h2>配套：游戏内 AI</h2>
-    <p class="sub">jian_In-Game AI 1.4.3 — 完全本地，不联网，不要 API Key。</p>
+    <p class="sub">jian_In-Game AI 1.4.4 — 完全本地，不联网，不要 API Key。</p>
     <div class="grid">
       <div class="card"><h3><span>?</span>问它就行</h3><p>知识问答、查数据、让它干点活（给我 3 个钻石）、陪你玩猜数字。</p></div>
       <div class="card"><h3><span>→</span>连续对话</h3><p>点绿色【连续对话】或打 <b>/aic</b>：思路 → 怎么做 → 常见坑。</p></div>
@@ -598,10 +647,84 @@ html.no-anim *{animation:none!important;transition:none!important}
       <button class="chip" data-copy="/aic">/aic</button>
     </div>
 
+
+    <h2>使用方法</h2>
+    <p class="sub">从装好到把朋友锁上，三分钟。点芯片可复制。</p>
+    <div class="guide">
+      <div class="gstep">
+        <span class="gn">1</span>
+        <div>
+          <h4>装到开服那台机器</h4>
+          <p>jar 丢进 <b>mods</b> 文件夹。单人开房就是自己电脑；朋友那边什么都不用装，无前置、无配置文件、不联网。</p>
+        </div>
+      </div>
+      <div class="gstep">
+        <span class="gn">2</span>
+        <div>
+          <h4>确认你是房主</h4>
+          <p>名字在豁免名单 <b>HOST_NAMES</b>（当前 <b>MmLM_1</b>）里的人不受任何限制。进世界先打一条指令验证自己能用，比如 <b>/time set day</b>。</p>
+        </div>
+      </div>
+      <div class="gstep">
+        <span class="gn">3</span>
+        <div>
+          <h4>给朋友上锁</h4>
+          <p>打 <b>/tag 名字 add restrict</b>，打完 add 按 Tab 会自动补全 restrict 和 quietcmd。</p>
+          <div class="chips">
+            <button class="chip" data-copy="/tag 玩家 add restrict">/tag 玩家 add restrict</button>
+            <button class="chip" data-copy="/tag 玩家 remove restrict">/tag 玩家 remove restrict</button>
+          </div>
+        </div>
+      </div>
+      <div class="gstep">
+        <span class="gn">4</span>
+        <div>
+          <h4>验证真的锁上了</h4>
+          <p>让朋友打 <b>/gamemode creative</b>：他变不进去，全服聊天框弹红字通报，房主这边收到一张审批卡。</p>
+        </div>
+      </div>
+      <div class="gstep">
+        <span class="gn">5</span>
+        <div>
+          <h4>放行一次</h4>
+          <p>审批卡上点【批准】就以最高权限替他执行一次，点【拒绝】他就被挡回；60 秒不点自动作废并全服播报超时。卡片点不到时可以手打编号：</p>
+          <div class="chips">
+            <button class="chip" data-copy="/qcmd ok 3">/qcmd ok 3</button>
+            <button class="chip" data-copy="/qcmd no 3">/qcmd no 3</button>
+          </div>
+        </div>
+      </div>
+      <div class="gstep">
+        <span class="gn">6</span>
+        <div>
+          <h4>两个标签别搞混</h4>
+          <p><b>restrict</b>＝真的不能用；<b>quietcmd</b>＝只把他自己那边的指令反馈遮掉，权限照旧。两个可以同时加。</p>
+          <div class="chips">
+            <button class="chip" data-copy="/tag 玩家 add quietcmd">/tag 玩家 add quietcmd</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2>受限玩家能做什么</h2>
+    <p class="sub">只有带 restrict 的人受限，房主永久豁免，其他人默认不受影响。</p>
+    <div class="grid">
+      <div class="card"><h3><span>✓</span>永远放行</h3><p><b>/seed</b>、<b>/list</b>、<b>/help</b>、<b>/version</b>、<b>/locate</b>、<b>/time query</b>、<b>/tick query</b>、<b>/worldborder get</b>、<b>/gamerule</b>（≤两段只查）、聊天类 <b>/me /msg /tell /w /teammsg</b>，以及 <b>/ai /aic</b>。</p></div>
+      <div class="card"><h3><span>✕</span>一律拦截</h3><p><b>/give /summon /tp /effect /enchant /setblock /fill</b> 等改世界的指令，改难度、改规则、<b>/op /deop /kick /ban</b>，以及其他不在白名单里的指令。</p></div>
+      <div class="card"><h3><span>⛔</span>创造双层封死</h3><p>入口拦一层、底层 <b>ServerPlayerGameMode</b> 再拦一层，不是「打指令被拦」，是真的进不去；「编辑游戏规则」「修改难度」两个界面入口也一起封。</p></div>
+      <div class="card"><h3><span>!</span>违规会被点名</h3><p>全服红字：<b>AI"ML"察觉玩家 Alex 正在尝试输入指令：/gamemode creative</b>。本人只看到「已告知所有玩家」。同类通报 1.5 秒冷却，不存在的指令不算作弊。</p></div>
+    </div>
+
+    <h2>几个容易踩的点</h2>
+    <details class="faq"><summary>加错标签了怎么撤？</summary><p>打 <b>/tag 名字 remove restrict</b> 即可，房主自己带了这个标签也不受影响。服务器重开后标签跟着存档走，不用每次重加。</p></details>
+    <details class="faq"><summary>朋友说他看不到自己指令的结果</summary><p>那是 <b>quietcmd</b> 标签下的正常现象——只遮掉他自己的反馈，权限没变。想恢复就打 <b>/tag 名字 remove quietcmd</b>。</p></details>
+    <details class="faq"><summary>房主不在线的时候有人试作弊</summary><p>直接拦下，他收到「房主不在线，这次被拦下了」。玩家中途退出，他挂着的审批请求也自动作废，不会离线执行。</p></details>
+    <details class="faq"><summary>会不会误伤正常玩家？</summary><p>不会。默认谁都不受限，只有被打了 <b>restrict</b> 的人受限；不改合成、不改生物、不删原版内容，只做权限控制和聊天显示。</p></details>
+
     <h2>版本与安装</h2>
     <table>
       <tr><th>模组</th><td><b>QuietCmd</b>（内部名 jian_Vanilla Texture Changer Fabric API）</td></tr>
-      <tr><th>版本</th><td>1.3.4　·　配套 AI 1.4.3</td></tr>
+      <tr><th>版本</th><td>1.3.5　·　配套 AI 1.4.4</td></tr>
       <tr><th>加载器</th><td>Fabric</td></tr>
       <tr><th>装哪里</th><td><b>服务端的 mods 文件夹</b>，玩家端可选</td></tr>
       <tr><th>配置 / 依赖</th><td>无　·　无</td></tr>
@@ -622,19 +745,79 @@ html.no-anim *{animation:none!important;transition:none!important}
       <div class="card"><h3><span>!</span>权限分层</h3><p>聊天随便聊；要改世界得走 QuietCmd 的审批桥，房主点头才生效。</p></div>
     </div>
 
-    <h2>怎么用</h2>
-    <p class="sub">在聊天框敲，或点一下复制。</p>
-    <div class="chips">
-      <button class="chip" data-copy="ai 给我 3 个钻石">ai 给我 3 个钻石</button>
-      <button class="chip" data-copy="ai 钻石在第几层">ai 钻石在第几层</button>
-      <button class="chip" data-copy="/ai">/ai</button>
-      <button class="chip" data-copy="/aic">/aic</button>
+
+    <h2>使用方法</h2>
+    <p class="sub">三种触发方式，效果一样。点芯片可复制。</p>
+    <div class="guide">
+      <div class="gstep">
+        <span class="gn">1</span>
+        <div>
+          <h4>聊天框直接说：<b>ai</b> + 空格</h4>
+          <p>最常用。必须是小写 ai 加一个空格，前面不能有别的内容；写成 AI / Ai 可能不认。这不是斜杠命令，就是聊天。</p>
+          <div class="chips">
+            <button class="chip" data-copy="ai 怎么附魔">ai 怎么附魔</button>
+            <button class="chip" data-copy="ai 钻石在第几层">ai 钻石在第几层</button>
+          </div>
+        </div>
+      </div>
+      <div class="gstep">
+        <span class="gn">2</span>
+        <div>
+          <h4>命令形式：<b>/ai</b></h4>
+          <p>和上面完全等价，习惯打斜杠就用这个。</p>
+          <div class="chips"><button class="chip" data-copy="/ai 怎么附魔">/ai 怎么附魔</button></div>
+        </div>
+      </div>
+      <div class="gstep">
+        <span class="gn">3</span>
+        <div>
+          <h4>点【连续对话】接着聊</h4>
+          <p>每条能展开的回复末尾都有一个绿色 <b>【连续对话】</b>，点它往下走一层；也可以直接打下面这两条。</p>
+          <div class="chips">
+            <button class="chip" data-copy="/aic">/aic</button>
+            <button class="chip" data-copy="ai 然后呢">ai 然后呢</button>
+          </div>
+        </div>
+      </div>
     </div>
+
+    <h2>它会干什么</h2>
+    <div class="grid">
+      <div class="card"><h3><span>?</span>知识问答</h3><p><b>ai 海底神殿</b>、<b>ai 附魔</b>、<b>ai 红石</b>、<b>ai 刷怪塔</b>、<b>ai 信标</b>、<b>ai 苦力怕</b>、<b>ai 药水</b>……问「在哪」它会老实说给不出坐标，并告诉你怎么找。</p></div>
+      <div class="card"><h3><span>◷</span>查现场数据</h3><p><b>ai 几点了</b>（游戏内时间＋离天黑还有多久）、<b>ai 天气</b>、<b>ai 在线</b>（在线名单）、<b>ai 我的坐标</b>、<b>ai 种子</b>。</p></div>
+      <div class="card"><h3><span>✦</span>帮你干活</h3><p><b>ai 给我 3 个钻石</b>、<b>ai 给我一组铁</b>、<b>ai 给我一把钻石剑</b>、<b>ai 换生存</b>、<b>ai 把所有玩家改成生存</b>、<b>ai 除了我全改成冒险</b>。说法很宽松：换、切、改、变、回到、模式、开都认。</p></div>
+      <div class="card"><h3><span>◇</span>小玩法</h3><p><b>ai 猜数字</b> 开一局 1~100，接着直接发数字；<b>ai 12*8+5</b> 算算术，支持加减乘除和括号；<b>ai 你好</b> 也能正常闲聊。</p></div>
+    </div>
+
+    <h2>连续对话：三层往下走</h2>
+    <p class="sub">同一个话题不会重复同一句话，三层走完会提醒你换话题。</p>
+    <div class="grid">
+      <div class="card"><h3><span>1</span>最要紧的思路</h3><p>先把这事的关键点讲清。</p></div>
+      <div class="card"><h3><span>2</span>具体怎么落地</h3><p>带多少东西、怎么标路、遇险怎么办。</p></div>
+      <div class="card"><h3><span>3</span>最常见的坑</h3><p>新手最容易翻车的那几个点。</p></div>
+    </div>
+
+    <h2>谁能让它干什么</h2>
+    <div class="grid">
+      <div class="card"><h3><span>✓</span>所有人（含访客）</h3><p>聊天、问知识、查时间天气在线坐标种子、算算术、猜数字、连续对话——全部随便用。</p></div>
+      <div class="card"><h3><span>★</span>只有房主</h3><p>给物品、改模式、批量改模式等一切「改世界」的操作，房主说了直接生效。</p></div>
+      <div class="card"><h3><span>⇄</span>访客要改世界</h3><p>请求会变成房主聊天框里的一张审批卡，房主点【批准】才真的执行；点【拒绝】或 60 秒不理，什么都不会发生。</p></div>
+    </div>
+
+    <h2>界面上的样子</h2>
+    <p class="sub">1.4.4 起每条回复都以 <b>[AI"ML"]</b> 开头，天蓝色；正文白色；能继续聊的回复末尾跟一个绿色【连续对话】。</p>
+
+    <h2>常见问题</h2>
+    <details class="faq"><summary>需要联网吗？</summary><p>不需要。全部是本地规则引擎，断网照用，不调用任何在线服务、不要 API Key、不花一分钱，聊天内容也不会离开你的世界。</p></details>
+    <details class="faq"><summary>朋友要装模组吗？</summary><p>不用，只装房主开服那台机器的 mods 文件夹。</p></details>
+    <details class="faq"><summary>为什么我打了 ai 却变成普通聊天？</summary><p>必须是小写 <b>ai</b> 加一个空格，且前面不能加别的字；写成 AI 或 Ai 也可能不认。</p></details>
+    <details class="faq"><summary>连续对话点了没反应？</summary><p>确认装的是 <b>1.4.4</b> 及以上。按钮现在发的是无参数命令 <b>/aic</b>，也可以手动打一次试试。</p></details>
+    <details class="faq"><summary>猜数字中途不想玩了？</summary><p>直接问别的话题就行，猜数字状态会被清掉。</p></details>
 
     <h2>版本与安装</h2>
     <table>
       <tr><th>模组</th><td><b>jian_In-Game AI</b></td></tr>
-      <tr><th>版本</th><td>1.4.3</td></tr>
+      <tr><th>版本</th><td>1.4.4　·　回复前缀 AI"ML"</td></tr>
       <tr><th>加载器</th><td>Fabric</td></tr>
       <tr><th>装哪里</th><td><b>客户端的 mods 文件夹</b>（想在哪台机器用就装哪台）</td></tr>
       <tr><th>配置 / 依赖</th><td>无配置文件　·　无前置</td></tr>
@@ -714,6 +897,10 @@ html.no-anim *{animation:none!important;transition:none!important}
           <button data-val="off">关闭</button>
         </div>
       </div>
+      <div class="set-row">
+        <div><h3>免责声明</h3><p>首次进入必须同意，之后可以在这里重新看</p></div>
+        <button class="btn-sub" id="openNotice">查看</button>
+      </div>
     </div>
 
     <div class="set-foot">
@@ -735,6 +922,79 @@ html.no-anim *{animation:none!important;transition:none!important}
     <p>长按图片识别，或直接扫码</p>
     <div class="qr" id="qrBox">二维码还没放上来</div>
     <button class="close" id="mClose">关闭</button>
+  </div>
+</div>
+
+<!-- 免责声明（首次进入必须同意） -->
+<div class="notice" id="notice" role="dialog" aria-modal="true" aria-labelledby="nTitle">
+  <div class="notice-box">
+    <div class="notice-top">
+      <h2 id="nTitle">免责声明 · 使用前请读一遍</h2>
+      <p>这份声明适用于本站全部内容，以及从这里下载的每一个模组。往下滑看完，再决定同不同意。</p>
+    </div>
+    <div class="notice-body">
+      <h4>一、一句话版本</h4>
+      <p>本站是个人作品展示站，模组免费提供、按现状给、自己承担使用风险；不保证没有 Bug，不替你赔存档、服务器或账号的损失。继续浏览就表示你接受下面全部条款。</p>
+
+      <h4>二、本站是谁做的</h4>
+      <p>本站由个人模组作者 <b>MmLM_1</b>（GitHub：MmLM-1／Modrinth：jian661429）自建自维护，用于发布自己写的 Minecraft Java 版模组、写使用说明、放下载入口。本站不是公司、不是商店、不是游戏平台，没有客服团队，也没有任何形式的付费服务。</p>
+
+      <h4>三、和 Mojang、微软没有任何关系</h4>
+      <p>「Minecraft」「我的世界」及相关名称、图标、素材的商标与著作权属于 Mojang Studios 与 Microsoft。本站只是兼容性说明与玩家自建内容展示，<b>不是官方站点，未获官方背书、赞助或认可</b>，也不代表官方立场。请通过正规渠道购买正版游戏后再使用任何模组。</p>
+
+      <h4>四、模组按「现状」提供</h4>
+      <ul>
+        <li>所有模组以 <b>AS IS（现状）</b> 提供，作者已尽力测试，但<b>不承诺无 Bug、不承诺适配所有版本组合、不承诺永续维护</b>。</li>
+        <li>游戏本体、Fabric 加载器、其他模组的更新都可能让本站模组失效、报错或表现异常，这属于正常的技术风险。</li>
+        <li>页面上的版本号、功能描述、截图仅代表发布当时的状态，可能滞后于实际代码。</li>
+      </ul>
+
+      <h4>五、用之前请自己备份</h4>
+      <p>安装、卸载、升级模组前，请自行备份世界存档与服务器目录。因使用本站模组导致的<b>存档损坏、区块丢失、物品消失、世界无法进入、服务器崩溃</b>等后果，由使用者自行承担，作者不负责恢复、赔偿或代为修复。</p>
+
+      <h4>六、权限工具不等于安全承诺</h4>
+      <p>QuietCmd 是一套「防手滑、防误操作、留痕通报」的权限管理工具，<b>不是反作弊系统，也不是服务器安全方案</b>。它可以拦住常规指令入口、封死创造模式的两层入口，但无法防御：客户端外挂、修改过的客户端、服务端权限被直接改写、管理员误操作、其他模组绕过等情形。请不要把它当作唯一的防护手段，重要服务器仍应做好白名单、备份与权限分层。</p>
+      <p>同理，审批卡、全服通报、60 秒超时都属于<b>提示性机制</b>，房主不看、点错、或本人不在线时可能漏批或误批，由此产生的物品、进度损失由服务器管理者自行承担。</p>
+
+      <h4>七、游戏内 AI 的边界</h4>
+      <ul>
+        <li>jian_In-Game AI 是<b>本地规则引擎</b>：不联网、不调用在线大模型、不要 API Key、不产生费用，聊天内容不上传到任何服务器。</li>
+        <li>它的回答来自内置规则库，<b>可能出现答不上、答得笼统、或与当前版本实际情况不符</b>的情况。它不是权威攻略，涉及红石、刷怪、附魔等内容请自行验证。</li>
+        <li>它执行的「给物品、改模式」等操作会真实改变世界，请确认对象和数量后再发指令。</li>
+        <li>1.4.4 起回复前缀为 <b>[AI"ML"]</b>；这个署名只是作者自己的标记，不代表任何 AI 服务商。</li>
+      </ul>
+
+      <h4>八、去哪里下载才算安全</h4>
+      <p>本站只提供指向 <b>Modrinth</b>、<b>CurseForge</b> 官方项目页，以及作者 GitHub 仓库的链接。请只从这些入口下载。任何第三方网盘、整合包、转载站、群里转发的 jar，本站<b>无法验证其是否被篡改</b>，因此不对其安全性、完整性负责；由此产生的木马、盗号、服务器被控等后果与作者无关。</p>
+
+      <h4>九、版权与许可（保留所有权利）</h4>
+      <p>本站模组的代码、文本、图标、页面设计均<b>保留所有权利（All Rights Reserved）</b>。在没有得到作者书面同意之前，禁止：二次分发或重新上传 jar、把模组打包进整合包对外发布、反编译或提取核心逻辑、改名后当作自己的作品发布、用于商业售卖或付费下载站。</p>
+      <p>想改代码、想做二次开发、想在你的整合包里内置，请先联系作者取得同意；获得许可也不代表作者对你的改版承担任何责任。</p>
+
+      <h4>十、赞助是自愿赠与</h4>
+      <p>赞助页的收款码属于<b>自愿赠与</b>，不是购买行为：不产生订单、不提供定制开发、不承诺优先支持、不承诺特定功能，也不支持退款。模组本身永久免费，<b>不赞助同样可以用全部功能</b>。</p>
+
+      <h4>十一、未成年人</h4>
+      <p>如果你是未成年人，请在监护人知情并同意的情况下使用本站与模组，尤其不要在未告知监护人的情况下进行任何赞助或付款。</p>
+
+      <h4>十二、外部链接</h4>
+      <p>本站出现的 Modrinth、CurseForge、GitHub、爱发电等均为第三方平台，其内容、政策与数据处理方式由各自负责。点击跳转后发生的一切，本站不承担连带责任。</p>
+
+      <h4>十三、责任限制</h4>
+      <p>在法律允许的最大范围内，作者对因使用或无法使用本站内容而产生的<b>任何直接或间接损失</b>（包括但不限于存档与数据丢失、服务器被封禁或破坏、游戏账号受限、设备损坏、时间与收益损失）<b>不承担赔偿责任</b>。若你所在地区的法律不允许完全排除责任，则作者的责任以你为本站内容实际支付的金额为上限（通常为零）。</p>
+
+      <h4>十四、条款可能更新</h4>
+      <p>本站内容与这份声明都可能随时修改，修改后立即生效，不另行单独通知。你每次继续使用本站，都视为接受当时的版本。你的「同意」只记录在这台设备自己的浏览器里（localStorage），不上传、不收集，清除浏览器数据后需要重新同意一次。</p>
+
+      <h4>十五、同意即生效</h4>
+      <p>点击下方「同意并继续」，表示你已完整阅读、理解并接受以上全部内容；如果不同意，请不要继续浏览或下载本站任何文件。</p>
+    </div>
+    <div class="notice-foot">
+      <span class="notice-msg" id="noticeMsg"></span>
+      <button class="btn-sub" id="noticeNo">不同意</button>
+      <button class="btn-sub" id="noticeClose" style="display:none">关闭</button>
+      <button class="btn-main" id="noticeOk">同意并继续</button>
+    </div>
   </div>
 </div>
 
@@ -781,8 +1041,11 @@ html.no-anim *{animation:none!important;transition:none!important}
     var vars = light ? THEME_VARS.light : THEME_VARS.dark;
     root.setAttribute('data-theme', light ? 'light' : 'dark');
     root.classList.toggle('light', light);
+    if(document.body){ document.body.classList.toggle('light', light); }
+    var csm = document.getElementById('csm');
+    if(csm){ csm.setAttribute('content', light ? 'only light' : 'only dark'); }
     for(var k in vars){ root.style.setProperty('--' + k, vars[k]); }
-    if(root.style){ root.style.colorScheme = light ? 'light' : 'dark'; }
+    if(root.style){ try{ root.style.colorScheme = light ? 'only light' : 'only dark'; }catch(e){} }
   }
 
   var ACCENTS = {
@@ -972,11 +1235,48 @@ html.no-anim *{animation:none!important;transition:none!important}
   modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
 
+  /* ---------- 免责声明 ---------- */
+  var NKEY = 'quietcmd.notice.v1';
+  var notice = document.getElementById('notice');
+  var nMsg = document.getElementById('noticeMsg');
+  var nOk = document.getElementById('noticeOk');
+  var nNo = document.getElementById('noticeNo');
+  var nClose = document.getElementById('noticeClose');
+  var nBody = notice ? notice.querySelector('.notice-body') : null;
+
+  function noticeAgreed(){ try{ return localStorage.getItem(NKEY) === 'ok'; }catch(e){ return false; } }
+
+  function openNotice(gate){
+    if(!notice) return;
+    if(nBody) nBody.scrollTop = 0;
+    if(nMsg) nMsg.textContent = '';
+    notice.classList.add('show');
+    document.documentElement.style.overflow = 'hidden';
+    nClose.style.display = gate ? 'none' : '';
+    nNo.style.display = gate ? '' : 'none';
+    nOk.textContent = gate ? '同意并继续' : '我已阅读';
+  }
+  function closeNotice(){
+    notice.classList.remove('show');
+    document.documentElement.style.overflow = '';
+  }
+  if(nOk){ nOk.addEventListener('click', function(){
+    try{ localStorage.setItem(NKEY, 'ok'); }catch(e){}
+    closeNotice();
+  }); }
+  if(nNo){ nNo.addEventListener('click', function(){
+    nMsg.textContent = '必须同意后才能继续浏览；不同意请直接关掉这个页面。';
+  }); }
+  if(nClose){ nClose.addEventListener('click', closeNotice); }
+  var reOpen = document.getElementById('openNotice');
+  if(reOpen){ reOpen.addEventListener('click', function(){ openNotice(false); }); }
+
   applySettings();
   var h = (location.hash || '').replace('#', '');
   if(h && document.getElementById(h)){ current = h; }
   else if(state.remember === 'on' && state.last && document.getElementById(state.last)){ current = state.last; }
   show(current, false);
+  if(!noticeAgreed()){ openNotice(true); }
   window.addEventListener('load', placePill);
   window.addEventListener('resize', placePill);
 })();
