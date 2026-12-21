@@ -21,10 +21,17 @@
   --accent-2:#4aa8ff;
   --accent-soft:rgba(53,211,154,.12);
   --accent-line:rgba(53,211,154,.34);
+  --blue:#4aa8ff;
+  --blue-2:#8ccbff;
+  --blue-soft:rgba(74,168,255,.13);
+  --blue-line:rgba(74,168,255,.38);
+  --accent-light:#7cf0c4;
+  --accent-lighter:#9df3cf;
+  --accent-glow:rgba(53,211,154,.20);
   --term-bg:#060a0f;
   --r:18px;
 }
-html[data-theme="light"]{
+html[data-theme="light"], html.light{
   --bg:#f2f6fa;
   --head-bg:rgba(242,246,250,.80);
   --surface:rgba(15,30,45,.035);
@@ -39,6 +46,13 @@ html[data-theme="light"]{
   --accent-2:#2f7fd0;
   --accent-soft:rgba(15,156,109,.11);
   --accent-line:rgba(15,156,109,.36);
+  --blue:#2f7fd0;
+  --blue-2:#2d7ec0;
+  --blue-soft:rgba(47,127,208,.11);
+  --blue-line:rgba(47,127,208,.38);
+  --accent-light:#3fc48f;
+  --accent-lighter:#63d3a6;
+  --accent-glow:rgba(15,156,109,.18);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -53,10 +67,11 @@ body::before{
   content:"";position:fixed;inset:-20% -10% auto -10%;height:70vh;z-index:0;pointer-events:none;
   background:
     radial-gradient(46% 52% at 22% 18%,rgba(53,211,154,.16),transparent 70%),
-    radial-gradient(42% 48% at 78% 8%,rgba(74,168,255,.14),transparent 72%);
+    radial-gradient(42% 48% at 78% 8%,rgba(74,168,255,.17),transparent 72%),
+    radial-gradient(60% 46% at 6% 92%,rgba(74,168,255,.10),transparent 78%);
   filter:blur(10px);animation:drift 18s ease-in-out infinite alternate;
 }
-html[data-theme="light"] body::before{opacity:.5}
+html.light body::before, html[data-theme="light"] body::before{opacity:.5}
 @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(0,26px,0) scale(1.06)}}
 
 .wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 20px 64px}
@@ -85,8 +100,8 @@ body[data-view="home"] .back{display:none}
 .mark{
   width:36px;height:36px;flex:none;border-radius:11px;display:grid;place-items:center;
   font-weight:800;font-size:17px;color:#05130d;
-  background:linear-gradient(140deg,var(--accent),#7cf0c4);
-  box-shadow:0 6px 18px rgba(53,211,154,.28);
+  background:linear-gradient(140deg,var(--accent),var(--accent-light));
+  box-shadow:0 6px 18px var(--accent-glow);
 }
 .brand b{font-size:16px;letter-spacing:.2px}
 .brand i{
@@ -103,7 +118,7 @@ body[data-view="home"] .back{display:none}
 body[data-view="home"] .tabs{opacity:0;transform:translateY(-8px);pointer-events:none}
 .pill{
   position:absolute;top:4px;left:4px;height:calc(100% - 8px);width:0;border-radius:999px;
-  background:linear-gradient(135deg,rgba(53,211,154,.22),rgba(74,168,255,.22));
+  background:linear-gradient(135deg,var(--accent-soft),var(--blue-soft));
   border:1px solid var(--accent-line);
   box-shadow:0 0 16px rgba(53,211,154,.18);
   transition:transform .38s cubic-bezier(.22,.75,.3,1),width .38s cubic-bezier(.22,.75,.3,1);
@@ -128,11 +143,11 @@ body[data-view="home"] .tabs{opacity:0;transform:translateY(-8px);pointer-events
 }
 .home-title{
   font-size:clamp(42px,12vw,78px);line-height:1.05;margin:0;letter-spacing:-2px;font-weight:800;
-  background:linear-gradient(100deg,var(--accent),#9df3cf 42%,var(--accent-2));
+  background:linear-gradient(100deg,var(--accent),var(--accent-lighter) 42%,var(--accent-2));
   -webkit-background-clip:text;background-clip:text;color:transparent;
   animation:homeIn .55s cubic-bezier(.22,.75,.3,1) both;
 }
-html[data-theme="light"] .home-title{background:linear-gradient(100deg,var(--accent),#19b780 42%,var(--accent-2));-webkit-background-clip:text;background-clip:text}
+html.light .home-title, html[data-theme="light"] .home-title{background:linear-gradient(100deg,var(--accent),var(--accent-light) 42%,var(--accent-2));-webkit-background-clip:text;background-clip:text}
 .home-ver{
   display:inline-block;margin-top:12px;font-size:12px;color:var(--muted);
   padding:3px 11px;border:1px solid var(--line);border-radius:999px;
@@ -176,10 +191,10 @@ body[data-view="home"] .exit-btn{display:inline-flex}
 h1{font-size:clamp(24px,5.2vw,34px);line-height:1.3;margin:34px 0 12px;letter-spacing:-.3px}
 h1 em{
   font-style:normal;
-  background:linear-gradient(100deg,var(--accent),#8ef0c8 45%,var(--accent-2));
+  background:linear-gradient(100deg,var(--accent),var(--accent-lighter) 45%,var(--accent-2));
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-html[data-theme="light"] h1 em{background:linear-gradient(100deg,var(--accent),#19b780 45%,var(--accent-2));-webkit-background-clip:text;background-clip:text}
+html.light h1 em, html[data-theme="light"] h1 em{background:linear-gradient(100deg,var(--accent),var(--accent-light) 45%,var(--accent-2));-webkit-background-clip:text;background-clip:text}
 .lead{font-size:16px;color:var(--text-dim);margin:0 0 8px;max-width:640px}
 .lead b{color:var(--text);font-weight:600}
 h2{font-size:18.5px;margin:40px 0 6px;letter-spacing:.2px}
@@ -213,7 +228,7 @@ h2{font-size:18.5px;margin:40px 0 6px;letter-spacing:.2px}
 .dot.g{background:#35d39a}.dot.y{background:#e5c150}.dot.r{background:#e2605f}
 .term-bar span{margin-left:6px}
 .term-body{padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.2px;line-height:2;color:#dbe7f2}
-.term-body .ok{color:#35d39a}
+.term-body .ok{color:var(--accent)}
 .term-body .warn{color:#ff7a6b;font-weight:600}
 .term-body .dim{color:#6b7d8f}
 .term-body .me{color:#8fb4d8}
@@ -225,7 +240,47 @@ h2{font-size:18.5px;margin:40px 0 6px;letter-spacing:.2px}
   background:var(--inset);border:1px solid var(--line);transition:.22s;
 }
 .chip:hover{background:var(--accent-soft);border-color:var(--accent-line);color:var(--text)}
-.chip.done{background:rgba(53,211,154,.18);border-color:var(--accent-line);color:var(--text)}
+.chip.done{background:var(--accent-soft);border-color:var(--accent-line);color:var(--text)}
+
+/* ---------- 模组列表 ---------- */
+.list-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.list-head h1{margin-bottom:6px}
+.refresh{
+  display:inline-flex;align-items:center;gap:7px;appearance:none;cursor:pointer;font:inherit;font-size:13.5px;
+  color:var(--accent);padding:9px 18px;border-radius:999px;background:var(--accent-soft);
+  border:1px solid var(--accent-line);transition:.22s;margin-bottom:6px;white-space:nowrap;
+}
+.refresh:hover{background:rgba(53,211,154,.2)}
+.refresh .ico{display:inline-block;font-size:15px;line-height:1}
+.refresh.spin .ico{animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.modlist{display:flex;flex-direction:column;gap:8px;margin-top:18px;max-width:620px}
+.mod-card{
+  display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;font:inherit;color:inherit;
+  padding:11px 14px;border-radius:13px;background:var(--surface);border:1px solid var(--line);
+  transition:transform .25s cubic-bezier(.22,.75,.3,1),border-color .25s,background .25s;
+}
+.mod-card:hover{transform:translateX(3px);border-color:var(--accent-line);background:var(--surface2)}
+.mod-ic{
+  width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;
+  font-weight:800;font-size:14px;color:#05130d;
+  background:linear-gradient(140deg,var(--accent),#7cf0c4);
+}
+.mod-ic.alt{background:linear-gradient(140deg,var(--accent-2),#9fd3ff);color:#06121f}
+.mod-main{min-width:0;display:block}
+.mod-name{display:block;font-size:14.5px;font-weight:600;letter-spacing:.1px;line-height:1.5}
+.mod-name i{font-style:normal;font-size:10.5px;color:var(--muted);margin-left:7px;padding:1px 6px;border:1px solid var(--line);border-radius:999px;font-weight:400}
+.mod-desc{display:block;font-size:12px;color:var(--muted);margin-top:1px;line-height:1.55}
+.mod-tags{display:none}
+.mod-card .ar{margin-left:auto;color:var(--muted);font-size:14px;transition:transform .25s,color .25s}
+.mod-card:hover .ar{color:var(--accent);transform:translateX(3px)}
+.crumb{margin-top:28px;font-size:12.5px;color:var(--muted)}
+.crumb button{
+  color:var(--muted);border:0;background:none;font:inherit;cursor:pointer;padding:0 0 1px;
+  border-bottom:1px solid var(--line);transition:.2s;
+}
+.crumb button:hover{color:var(--accent);border-color:var(--accent)}
 
 /* ---------- 下载 ---------- */
 .dl{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:18px}
@@ -236,7 +291,7 @@ h2{font-size:18.5px;margin:40px 0 6px;letter-spacing:.2px}
 }
 .dl-card::after{
   content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;
-  background:radial-gradient(circle,rgba(53,211,154,.20),transparent 68%);
+  background:radial-gradient(circle,var(--accent-glow),transparent 68%);
 }
 .dl-card:hover{transform:translateY(-4px);border-color:var(--accent-line)}
 .dl-card.alt::after{background:radial-gradient(circle,rgba(74,168,255,.20),transparent 68%)}
@@ -293,6 +348,15 @@ tr:last-child td{border-bottom:0}
 }
 .seg button.on{background:var(--accent-soft);color:var(--text);font-weight:600;box-shadow:inset 0 0 0 1px var(--accent-line)}
 .seg button:hover{color:var(--text-dim)}
+.swatches{display:flex;gap:7px;flex-wrap:wrap}
+.swatch{
+  appearance:none;cursor:pointer;font:inherit;font-size:12.5px;color:var(--muted);
+  display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
+  background:var(--inset);border:1px solid var(--line);transition:.2s;
+}
+.swatch i{width:13px;height:13px;border-radius:50%;background:var(--c);display:block}
+.swatch:hover{color:var(--text)}
+.swatch.on{color:var(--text);border-color:var(--c);background:var(--surface2);font-weight:600}
 .set-foot{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
 .btn-ghost{
   appearance:none;cursor:pointer;font:inherit;font-size:14px;color:var(--text-dim);
@@ -338,6 +402,29 @@ footer{
 footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
 footer a:hover{color:var(--accent);border-color:var(--accent)}
 
+/* ---------- 蓝色点缀 ---------- */
+.mbtn:nth-child(2) .ic,
+.mbtn:nth-child(3) .ic{background:var(--blue-soft);border-color:var(--blue-line);color:var(--blue)}
+.mbtn:nth-child(2):hover,
+.mbtn:nth-child(3):hover{border-color:var(--blue-line)}
+.mbtn:nth-child(2):hover .ar,
+.mbtn:nth-child(3):hover .ar{color:var(--blue)}
+.home-ver{color:var(--blue-2);border-color:var(--blue-line);background:var(--blue-soft)}
+.refresh{color:var(--blue);background:var(--blue-soft);border-color:var(--blue-line)}
+.refresh:hover{background:rgba(74,168,255,.22)}
+.mod-card:nth-child(even):hover{border-color:var(--blue-line)}
+.mod-card:nth-child(even):hover .ar{color:var(--blue)}
+.crumb button:hover{color:var(--blue);border-color:var(--blue)}
+.spon-hero{
+  background:
+    radial-gradient(60% 120% at 8% 0%,rgba(74,168,255,.16),transparent 62%),
+    linear-gradient(160deg,var(--accent-soft),rgba(74,168,255,.09));
+  border-color:var(--blue-line);
+}
+.spons .spon:nth-child(2):hover{border-color:var(--blue-line);background:var(--surface2)}
+footer a:hover{color:var(--blue);border-color:var(--blue)}
+.home-foot a:hover{color:var(--blue)}
+
 html.no-anim *{animation:none!important;transition:none!important}
 
 @media (max-width:640px){
@@ -355,6 +442,8 @@ html.no-anim *{animation:none!important;transition:none!important}
   .set-row{gap:10px}
   .seg{width:100%;justify-content:center}
   .seg button{flex:1}
+  .swatches{width:100%;justify-content:space-between}
+  .swatch{flex:1;justify-content:center;padding:6px 4px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -412,9 +501,45 @@ html.no-anim *{animation:none!important;transition:none!important}
     </div>
   </section>
 
-  <!-- ================= 获取模组 ================= -->
+  <!-- ================= 获取模组：列表 ================= -->
   <section class="view" id="get" role="tabpanel">
-    <h1>获取 <em>QuietCmd</em></h1>
+    <div class="list-head">
+      <div>
+        <h1>我的模组</h1>
+        <p class="lead" style="margin-bottom:0">共 2 个 · 点一个进入详情</p>
+      </div>
+      <button class="refresh" id="refreshBtn"><span class="ico">⟳</span> 刷新</button>
+    </div>
+
+    <div class="modlist">
+      <button class="mod-card" data-go="mod-quietcmd">
+        <span class="mod-ic">Q</span>
+        <span class="mod-main">
+          <span class="mod-name">QuietCmd <i>1.3.4</i></span>
+          <span class="mod-desc">房主可控的指令权限：只能查不能改，违规全服通报</span>
+          <span class="mod-tags"><em>Fabric</em><em>服务端</em><em>MC Java</em></span>
+        </span>
+        <span class="ar">→</span>
+      </button>
+
+      <button class="mod-card" data-go="mod-ai">
+        <span class="mod-ic alt">AI</span>
+        <span class="mod-main">
+          <span class="mod-name">jian_In-Game AI <i>1.4.3</i></span>
+          <span class="mod-desc">完全本地的游戏内 AI，不联网、不要 API Key</span>
+          <span class="mod-tags"><em>Fabric</em><em>客户端</em><em>MC Java</em></span>
+        </span>
+        <span class="ar">→</span>
+      </button>
+    </div>
+
+    <p class="sub" style="margin-top:22px">刷新 = 重新载入这个页面，用来确认 Modrinth / CurseForge 上的版本有没有更新。</p>
+  </section>
+
+  <!-- ================= 详情：QuietCmd ================= -->
+  <section class="view" id="mod-quietcmd" role="tabpanel">
+    <p class="crumb"><button data-go="get">我的模组</button> / QuietCmd</p>
+    <h1><em>QuietCmd</em></h1>
     <p class="lead">装了它就够了：<b>服务端装上即生效</b>，进服的人不用装任何东西。</p>
 
     <div class="dl">
@@ -485,6 +610,46 @@ html.no-anim *{animation:none!important;transition:none!important}
     <p class="sub" style="margin-top:12px">把 jar 丢进 mods → 确认自己名字在 HOST_NAMES 里 → 开服，没有第二步配置。</p>
   </section>
 
+  <!-- ================= 详情：jian_In-Game AI ================= -->
+  <section class="view" id="mod-ai" role="tabpanel">
+    <p class="crumb"><button data-go="get">我的模组</button> / jian_In-Game AI</p>
+    <h1>jian_In-Game <em>AI</em></h1>
+    <p class="lead">聊天框里直接问它：<b>完全本地跑，不联网、不要 API Key</b>。装在客户端。</p>
+
+    <div class="grid">
+      <div class="card"><h3><span>?</span>问它就行</h3><p>知识问答、查数据、让它干活（给我 3 个钻石），还能陪你玩猜数字和算式。</p></div>
+      <div class="card"><h3><span>→</span>连续对话</h3><p>点绿色【连续对话】或打 <b>/aic</b>，它会顺着上下文往下聊：思路 → 怎么做 → 常见坑。</p></div>
+      <div class="card"><h3><span>!</span>权限分层</h3><p>聊天随便聊；要改世界得走 QuietCmd 的审批桥，房主点头才生效。</p></div>
+    </div>
+
+    <h2>怎么用</h2>
+    <p class="sub">在聊天框敲，或点一下复制。</p>
+    <div class="chips">
+      <button class="chip" data-copy="ai 给我 3 个钻石">ai 给我 3 个钻石</button>
+      <button class="chip" data-copy="ai 钻石在第几层">ai 钻石在第几层</button>
+      <button class="chip" data-copy="/ai">/ai</button>
+      <button class="chip" data-copy="/aic">/aic</button>
+    </div>
+
+    <h2>版本与安装</h2>
+    <table>
+      <tr><th>模组</th><td><b>jian_In-Game AI</b></td></tr>
+      <tr><th>版本</th><td>1.4.3</td></tr>
+      <tr><th>加载器</th><td>Fabric</td></tr>
+      <tr><th>装哪里</th><td><b>客户端的 mods 文件夹</b>（想在哪台机器用就装哪台）</td></tr>
+      <tr><th>配置 / 依赖</th><td>无配置文件　·　无前置</td></tr>
+      <tr><th>联网</th><td><b>不需要</b>，全程本地运行</td></tr>
+    </table>
+
+    <h2>下载</h2>
+    <p class="sub">暂时还没上架 Modrinth / CurseForge，整理好会在这里加按钮。</p>
+    <a class="dl-card alt" href="https://modrinth.com/user/jian661429" target="_blank" rel="noopener">
+      <div class="dl-top"><span class="dl-name">Modrinth · 作者页</span><span class="badge">等待上架</span></div>
+      <p class="dl-desc">上架后会出现在这里，先看作者页有没有新项目。</p>
+      <div class="dl-go">前往作者页 →</div>
+    </a>
+  </section>
+
   <!-- ================= 赞助作者 ================= -->
   <section class="view" id="sponsor" role="tabpanel">
     <h1>赞助<em>作者</em></h1>
@@ -524,6 +689,15 @@ html.no-anim *{animation:none!important;transition:none!important}
         <div class="seg" data-key="theme">
           <button data-val="dark">深色</button>
           <button data-val="light">浅色</button>
+        </div>
+      </div>
+      <div class="set-row">
+        <div><h3>主题色</h3><p>换一个主色，按钮、光晕、标题渐变跟着变</p></div>
+        <div class="swatches" data-key="accent">
+          <button class="swatch" data-val="green" style="--c:#35d39a"><i></i>绿</button>
+          <button class="swatch" data-val="pink" style="--c:#ff6fa5"><i></i>粉</button>
+          <button class="swatch" data-val="yellow" style="--c:#ffd166"><i></i>黄</button>
+          <button class="swatch" data-val="blue" style="--c:#4aa8ff"><i></i>蓝</button>
         </div>
       </div>
       <div class="set-row">
@@ -575,7 +749,7 @@ html.no-anim *{animation:none!important;transition:none!important}
   var current = 'home';
   var stack = [];
 
-  var state = { theme:'dark', anim:'on', remember:'off' };
+  var state = { theme:'dark', accent:'green', anim:'on', remember:'off' };
   try{
     var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
     Object.keys(state).forEach(function(k){ if(saved[k]) state[k] = saved[k]; });
@@ -583,18 +757,75 @@ html.no-anim *{animation:none!important;transition:none!important}
 
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 
+  var THEME_VARS = {
+    dark: {
+      'bg':'#070b11','head-bg':'rgba(7,11,17,.72)',
+      'surface':'rgba(255,255,255,.035)','surface2':'rgba(255,255,255,.06)','inset':'rgba(255,255,255,.05)',
+      'line':'rgba(255,255,255,.09)','line-soft':'rgba(255,255,255,.06)',
+      'text':'#e9f1f8','text-dim':'#c3d3e2','muted':'#93a6ba',
+      'accent':'#35d39a','accent-2':'#4aa8ff',
+      'accent-soft':'rgba(53,211,154,.12)','accent-line':'rgba(53,211,154,.34)'
+    },
+    light: {
+      'bg':'#f2f6fa','head-bg':'rgba(242,246,250,.86)',
+      'surface':'rgba(15,30,45,.035)','surface2':'rgba(15,30,45,.06)','inset':'rgba(15,30,45,.055)',
+      'line':'rgba(15,30,45,.14)','line-soft':'rgba(15,30,45,.09)',
+      'text':'#101c28','text-dim':'#2a3d4f','muted':'#5d7185',
+      'accent':'#0f9c6d','accent-2':'#2f7fd0',
+      'accent-soft':'rgba(15,156,109,.10)','accent-line':'rgba(15,156,109,.38)'
+    }
+  };
+
+  function applyTheme(){
+    var light = state.theme === 'light';
+    var vars = light ? THEME_VARS.light : THEME_VARS.dark;
+    root.setAttribute('data-theme', light ? 'light' : 'dark');
+    root.classList.toggle('light', light);
+    for(var k in vars){ root.style.setProperty('--' + k, vars[k]); }
+    if(root.style){ root.style.colorScheme = light ? 'light' : 'dark'; }
+  }
+
+  var ACCENTS = {
+    green:{ dark:['#35d39a','#7cf0c4','#9df3cf','rgba(53,211,154,.12)','rgba(53,211,154,.34)','rgba(53,211,154,.20)'],
+            light:['#0f9c6d','#3fc48f','#63d3a6','rgba(15,156,109,.11)','rgba(15,156,109,.36)','rgba(15,156,109,.18)'] },
+    pink:{  dark:['#ff6fa5','#ffa9c9','#ffc4da','rgba(255,111,165,.13)','rgba(255,111,165,.38)','rgba(255,111,165,.22)'],
+            light:['#d93f7c','#f472a4','#f79dbd','rgba(217,63,124,.10)','rgba(217,63,124,.34)','rgba(217,63,124,.16)'] },
+    yellow:{dark:['#ffd166','#ffe39a','#fff0bf','rgba(255,209,102,.13)','rgba(255,209,102,.38)','rgba(255,209,102,.22)'],
+            light:['#c99400','#e2b23c','#ecc766','rgba(201,148,0,.10)','rgba(201,148,0,.34)','rgba(201,148,0,.16)'] },
+    blue:{  dark:['#4aa8ff','#9fd0ff','#c3e2ff','rgba(74,168,255,.13)','rgba(74,168,255,.38)','rgba(74,168,255,.22)'],
+            light:['#2f7fd0','#6fb2e8','#9ccbf0','rgba(47,127,208,.11)','rgba(47,127,208,.36)','rgba(47,127,208,.16)'] }
+  };
+
+  function applyAccent(){
+    var a = ACCENTS[state.accent] || ACCENTS.green;
+    var p = (state.theme === 'light') ? a.light : a.dark;
+    root.style.setProperty('--accent', p[0]);
+    root.style.setProperty('--accent-light', p[1]);
+    root.style.setProperty('--accent-lighter', p[2]);
+    root.style.setProperty('--accent-soft', p[3]);
+    root.style.setProperty('--accent-line', p[4]);
+    root.style.setProperty('--accent-glow', p[5]);
+  }
+
   function applySettings(){
-    root.setAttribute('data-theme', state.theme === 'light' ? 'light' : 'dark');
+    applyTheme();
+    applyAccent();
     root.classList.toggle('no-anim', state.anim === 'off');
-    Array.prototype.forEach.call(document.querySelectorAll('.seg'), function(seg){
-      var key = seg.dataset.key;
-      Array.prototype.forEach.call(seg.querySelectorAll('button'), function(b){
+    Array.prototype.forEach.call(document.querySelectorAll('.seg, .swatches'), function(box){
+      var key = box.dataset.key;
+      Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){
         b.classList.toggle('on', b.dataset.val === state[key]);
       });
     });
   }
 
-  function activeTab(){ return tabs.filter(function(t){ return t.dataset.view === current; })[0]; }
+  function activeTab(){
+    var el = tabs.filter(function(t){ return t.dataset.view === current; })[0];
+    if(!el && current.indexOf('mod-') === 0){
+      el = tabs.filter(function(t){ return t.dataset.view === 'get'; })[0];
+    }
+    return el;
+  }
 
   function placePill(){
     var el = activeTab();
@@ -614,7 +845,7 @@ html.no-anim *{animation:none!important;transition:none!important}
     current = name;
     body.setAttribute('data-view', name);
     tabs.forEach(function(t){
-      var on = t.dataset.view === name;
+      var on = t.dataset.view === name || (name.indexOf('mod-') === 0 && t.dataset.view === 'get');
       t.classList.toggle('is-active', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
@@ -643,6 +874,14 @@ html.no-anim *{animation:none!important;transition:none!important}
           exitBtn.innerHTML = label;
         }, 120);
       }, 120);
+    });
+  }
+
+  var refreshBtn = document.getElementById('refreshBtn');
+  if(refreshBtn){
+    refreshBtn.addEventListener('click', function(){
+      refreshBtn.classList.add('spin');
+      setTimeout(function(){ location.reload(); }, 140);
     });
   }
 
@@ -694,7 +933,7 @@ html.no-anim *{animation:none!important;transition:none!important}
   });
 
   document.addEventListener('click', function(e){
-    var b = e.target.closest('.seg button');
+    var b = e.target.closest('.seg button, .swatch');
     if(!b) return;
     var key = b.parentElement.dataset.key;
     state[key] = b.dataset.val;
@@ -704,7 +943,7 @@ html.no-anim *{animation:none!important;transition:none!important}
   var reset = document.getElementById('reset');
   if(reset){
     reset.addEventListener('click', function(){
-      state = { theme:'dark', anim:'on', remember:'off' };
+      state = { theme:'dark', accent:'green', anim:'on', remember:'off' };
       try{ localStorage.removeItem(KEY); }catch(e){}
       save(); applySettings();
       var old = reset.textContent;
