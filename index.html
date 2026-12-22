@@ -34,7 +34,7 @@
   --rs:1.35;
   --r:calc(18px * var(--rs));
 }
-html.light{
+html.light,html[data-theme="light"]{
   color-scheme:only light;
   --bg:#f2f6fa;
   --head-bg:rgba(242,246,250,.86);
@@ -794,7 +794,8 @@ html.glass .spon-hero,
 html.glass .modal-box,
 html.glass .dl-card{
   position:relative;
-  background-color:rgba(var(--glass-rgb),var(--glass-a));
+  background-color:rgba(10,16,24,.30);
+  background-color:var(--glass-bg,rgba(10,16,24,.30));
   background-image:
     radial-gradient(135% 105% at 50% -34%,rgba(255,255,255,.13),rgba(255,255,255,0) 62%),
     radial-gradient(110% 130% at 50% 132%,rgba(255,255,255,.06),rgba(255,255,255,0) 58%),
@@ -838,19 +839,21 @@ html.glass .modal-box::after{
     inset 0 -14px 24px -18px rgba(255,255,255,.14);
 }
 
-/* 顶栏 */
+/* 顶栏：alpha 由 JS 直接算好，不在 rgba() 里套 calc —— Edge 旧版本会丢弃这种写法，导致回退成实色 */
 html.glass header{
-  background-color:rgba(var(--glass-rgb),calc(var(--glass-a) + .10));
+  background-color:rgba(10,16,24,.16);
+  background-color:var(--head-bg2,rgba(10,16,24,.16));
   background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 60%,rgba(255,255,255,0));
-  backdrop-filter:saturate(200%) brightness(1.06);
   -webkit-backdrop-filter:saturate(200%) brightness(1.06);
+  backdrop-filter:saturate(200%) brightness(1.06);
   border-color:var(--glass-edge);
   box-shadow:inset 0 1px 0 var(--glass-top),0 14px 40px -16px rgba(0,0,0,.5);
 }
 html.glass .modal-box{
-  background-color:rgba(var(--glass-rgb),calc(var(--glass-a) + .18));
-  backdrop-filter:saturate(195%) brightness(1.05);
+  background-color:rgba(10,16,24,.24);
+  background-color:var(--modal-bg2,rgba(10,16,24,.24));
   -webkit-backdrop-filter:saturate(195%) brightness(1.05);
+  backdrop-filter:saturate(195%) brightness(1.05);
 }
 
 /*  hover：整块像被光扫过 */
@@ -882,8 +885,9 @@ html.glass.glass-lite .card,
 html.glass.glass-lite .dl-card,
 html.glass.glass-lite .set,
 html.glass.glass-lite .spon-hero{
-  backdrop-filter:none;-webkit-backdrop-filter:none;
-  background-color:rgba(var(--glass-rgb),calc(var(--glass-a) + .30));
+  background-color:rgba(10,16,24,.36);
+  background-color:var(--lite-bg2,rgba(10,16,24,.36));
+  -webkit-backdrop-filter:none;backdrop-filter:none;
 }
 html.glass.glass-lite .card::after,
 html.glass.glass-lite .dl-card::after{display:none}
@@ -1098,7 +1102,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
       </div>
 
       <p class="home-foot">Mod 首页　·　<a href="https://github.com/MmLM-1/MmLM-jian-" target="_blank" rel="noopener">GitHub</a></p>
-      <p class="home-ver"><i></i>网站版本 <b>v12.21-34</b></p>
+      <p class="home-ver"><i></i>网站版本 <b>v12.22-35</b></p>
       <div class="home-upd">
         <button id="homeCheckUpd">检查更新</button>
         <span class="upd-note" id="homeUpdState"></span>
@@ -1544,7 +1548,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
         <button class="btn-sub" id="openNotice">查看</button>
       </div>
       <div class="set-row">
-        <div><h3>检查更新</h3><p id="updState">当前版本 v12.21-34</p></div>
+        <div><h3>检查更新</h3><p id="updState">当前版本 v12.22-35</p></div>
         <button class="btn-sub" id="checkUpd">检查更新</button>
       </div>
     </div>
@@ -1557,7 +1561,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
 
   <footer>
     <span>Mod 首页</span>
-    <span><a href="https://github.com/MmLM-1/MmLM-jian-" target="_blank" rel="noopener">GitHub</a>　·　<a href="https://modrinth.com/mod/quietcmd" target="_blank" rel="noopener">Modrinth</a>　·　<b style="color:var(--muted);font-weight:400">v12.21-34</b></span>
+    <span><a href="https://github.com/MmLM-1/MmLM-jian-" target="_blank" rel="noopener">GitHub</a>　·　<a href="https://modrinth.com/mod/quietcmd" target="_blank" rel="noopener">Modrinth</a>　·　<b style="color:var(--muted);font-weight:400">v12.22-35</b></span>
   </footer>
 </div>
 
@@ -1576,7 +1580,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
   <div class="upd-box">
     <div class="upd-top">
       <span class="upd-badge">新版本</span>
-      <h2 id="updTitle">网站更新到 <b id="updVer">v12.21-34</b></h2>
+      <h2 id="updTitle">网站更新到 <b id="updVer">v12.22-35</b></h2>
       <p id="updFrom">你上次看的是旧版，这次改了这些：</p>
     </div>
     <ul class="upd-list" id="updList"></ul>
@@ -1592,7 +1596,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
   <div class="notice-box">
     <div class="notice-top">
       <h2 id="nTitle">免责声明 · 使用前请读一遍</h2>
-      <p>v12.21-34　·　本站全部内容和这里下载的每个模组都适用。往下滑看完，再决定同不同意（5 秒后按钮才能点）。</p>
+      <p>v12.22-35　·　本站全部内容和这里下载的每个模组都适用。往下滑看完，再决定同不同意（5 秒后按钮才能点）。</p>
     </div>
     <div class="notice-body">
       <h4>先看这一句</h4>
@@ -1718,6 +1722,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
     var csm = document.getElementById('csm');
     if(csm){ csm.setAttribute('content', light ? 'only light' : 'only dark'); }
     try{ root.style.colorScheme = light ? 'only light' : 'only dark'; }catch(e){}
+    void root.offsetWidth;   /* 强制重算，避免个别 WebKit 内核残留旧配色 */
   }
 
   var ACCENTS = {
@@ -1799,6 +1804,12 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
     var pct = Math.max(0, Math.min(100, parseInt(state.glassAlpha, 10) || 0));
     var a = 0.06 + (pct / 100) * 0.46;
     root.style.setProperty('--glass-a', a.toFixed(3));
+    root.style.setProperty('--glass-bg', 'rgba(' + (light ? '255,255,255' : '10,16,24') + ',' + a.toFixed(3) + ')');
+    /* 顶栏/弹层/降级模式直接给出完整颜色，CSS 只替换一次变量 —— Edge 不吃 rgba() 里套变量的写法 */
+    var rgb = light ? '255,255,255' : '10,16,24';
+    root.style.setProperty('--head-bg2', 'rgba(' + rgb + ',' + (a + .10).toFixed(3) + ')');
+    root.style.setProperty('--modal-bg2', 'rgba(' + rgb + ',' + (a + .18).toFixed(3) + ')');
+    root.style.setProperty('--lite-bg2', 'rgba(' + rgb + ',' + (a + .30).toFixed(3) + ')');
     var gv = document.getElementById('glassVal'), gr = document.getElementById('glassRange');
     if(gv){ gv.textContent = pct + '%'; }
     if(gr && String(gr.value) !== String(pct)){ gr.value = pct; }
@@ -2706,13 +2717,13 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
   if(reOpen){ reOpen.addEventListener('click', function(){ openNotice(false); }); }
 
   /* ---------- 新版本提示：同意声明后再弹，点重启才换成新版 ---------- */
-  var SITE_VERSION = 'v12.21-34';
+  var SITE_VERSION = 'v12.22-35';
   var SEEN_KEY = 'mmlm_seen_version';
   /* 只留当前这一版的说明；历史日志不再占代码，旧版本也读不到它 */
   var CHANGE_LOG = {
-    'v12.21-34': [
-      '修好「胶囊特效」点了没反应：之前点过一键最流畅的话，会被省电逻辑强制关掉，现在完全听设置里的选择',
-      '一键最流畅只管玻璃、圆角、动画和数字这几项，不再插手胶囊的特效档位'
+    'v12.22-35': [
+      '修好 Edge 上顶栏不透明：之前透明度写在 calc 里，Edge 会直接丢弃这条，导致退回实色背景',
+      '顶栏、卡片、弹层、降级模式的透明度改成脚本算好再交给样式，所有浏览器都是同一个数'
     ]
   };
 
@@ -2798,7 +2809,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
   }
   var REPO = GH_USER + '/' + repoSlug();
   var BRANCH = 'main';
-  var SITE_BUILD = '2026-12-22T20:10+08:00';   /* 这一版打包的时间，用来跟 GitHub 上的提交时间比 */
+  var SITE_BUILD = '2026-12-23T00:20+08:00';   /* 这一版打包的时间，用来跟 GitHub 上的提交时间比 */
 
   function grabVersion(url){
     return fetch(url, { cache:'no-store', credentials:'omit' }).then(function(r){
