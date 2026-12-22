@@ -1102,7 +1102,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
       </div>
 
       <p class="home-foot">Mod 首页　·　<a href="https://github.com/MmLM-1/MmLM-jian-" target="_blank" rel="noopener">GitHub</a></p>
-      <p class="home-ver"><i></i>网站版本 <b>v12.22-35</b></p>
+      <p class="home-ver"><i></i>网站版本 <b>v12.22-36</b></p>
       <div class="home-upd">
         <button id="homeCheckUpd">检查更新</button>
         <span class="upd-note" id="homeUpdState"></span>
@@ -1548,20 +1548,21 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
         <button class="btn-sub" id="openNotice">查看</button>
       </div>
       <div class="set-row">
-        <div><h3>检查更新</h3><p id="updState">当前版本 v12.22-35</p></div>
+        <div><h3>检查更新</h3><p id="updState">当前版本 v12.22-36</p></div>
         <button class="btn-sub" id="checkUpd">检查更新</button>
       </div>
     </div>
 
     <div class="set-foot">
       <button class="btn-ghost" id="reset">恢复默认设置</button>
+      <button class="btn-ghost" id="diagBtn">外观诊断</button>
       <button class="btn-ghost" data-go="home">返回首页</button>
     </div>
   </section>
 
   <footer>
     <span>Mod 首页</span>
-    <span><a href="https://github.com/MmLM-1/MmLM-jian-" target="_blank" rel="noopener">GitHub</a>　·　<a href="https://modrinth.com/mod/quietcmd" target="_blank" rel="noopener">Modrinth</a>　·　<b style="color:var(--muted);font-weight:400">v12.22-35</b></span>
+    <span><a href="https://github.com/MmLM-1/MmLM-jian-" target="_blank" rel="noopener">GitHub</a>　·　<a href="https://modrinth.com/mod/quietcmd" target="_blank" rel="noopener">Modrinth</a>　·　<b style="color:var(--muted);font-weight:400">v12.22-36</b></span>
   </footer>
 </div>
 
@@ -1580,7 +1581,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
   <div class="upd-box">
     <div class="upd-top">
       <span class="upd-badge">新版本</span>
-      <h2 id="updTitle">网站更新到 <b id="updVer">v12.22-35</b></h2>
+      <h2 id="updTitle">网站更新到 <b id="updVer">v12.22-36</b></h2>
       <p id="updFrom">你上次看的是旧版，这次改了这些：</p>
     </div>
     <ul class="upd-list" id="updList"></ul>
@@ -1596,7 +1597,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
   <div class="notice-box">
     <div class="notice-top">
       <h2 id="nTitle">免责声明 · 使用前请读一遍</h2>
-      <p>v12.22-35　·　本站全部内容和这里下载的每个模组都适用。往下滑看完，再决定同不同意（5 秒后按钮才能点）。</p>
+      <p>v12.22-36　·　本站全部内容和这里下载的每个模组都适用。往下滑看完，再决定同不同意（5 秒后按钮才能点）。</p>
     </div>
     <div class="notice-body">
       <h4>先看这一句</h4>
@@ -1719,11 +1720,19 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
     var light = state.theme === 'light';
     root.setAttribute('data-theme', light ? 'light' : 'dark');
     root.classList.toggle('light', light);
+    /* 除了切类名，再把关键颜色直接写到 <html> 上：Edge 个别版本认不出选择器时也不会变不回浅色 */
+    for(var k in LVARS){ if(light){ root.style.setProperty(k, LVARS[k]); } else { root.style.removeProperty(k); } }
     var csm = document.getElementById('csm');
     if(csm){ csm.setAttribute('content', light ? 'only light' : 'only dark'); }
     try{ root.style.colorScheme = light ? 'only light' : 'only dark'; }catch(e){}
     void root.offsetWidth;   /* 强制重算，避免个别 WebKit 内核残留旧配色 */
   }
+  var LVARS = {
+    '--bg':'#f2f6fa', '--head-bg':'rgba(242,246,250,.86)',
+    '--surface':'rgba(15,30,45,.035)', '--surface2':'rgba(15,30,45,.06)', '--inset':'rgba(15,30,45,.055)',
+    '--line':'rgba(15,30,45,.14)', '--line-soft':'rgba(15,30,45,.09)',
+    '--text':'#101c28', '--text-dim':'#2a3d4f', '--muted':'#5d7185'
+  };
 
   var ACCENTS = {
     green:{ dark:['#35d39a','#7cf0c4','#9df3cf','rgba(53,211,154,.12)','rgba(53,211,154,.34)','rgba(53,211,154,.20)'],
@@ -2609,6 +2618,20 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
     });
   }
 
+  var diagBtn = document.getElementById('diagBtn');
+  if(diagBtn){
+    diagBtn.addEventListener('click', function(){
+      var r = document.documentElement, cb = getComputedStyle(document.body), cr = getComputedStyle(r);
+      alert('class: ' + r.className
+        + '\ndata-theme: ' + r.getAttribute('data-theme')
+        + '\n--bg: ' + (cr.getPropertyValue('--bg') || '').trim()
+        + '\nbody 背景: ' + cb.backgroundColor
+        + '\nbody 文字: ' + cb.color
+        + '\ncolor-scheme: ' + (cr.colorScheme || '-')
+        + '\n浏览器: ' + navigator.userAgent.slice(0, 90));
+    });
+  }
+
   var modal = document.getElementById('modal');
   var mTitle = document.getElementById('mTitle');
   var qrBox = document.getElementById('qrBox');
@@ -2717,13 +2740,13 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
   if(reOpen){ reOpen.addEventListener('click', function(){ openNotice(false); }); }
 
   /* ---------- 新版本提示：同意声明后再弹，点重启才换成新版 ---------- */
-  var SITE_VERSION = 'v12.22-35';
+  var SITE_VERSION = 'v12.22-36';
   var SEEN_KEY = 'mmlm_seen_version';
   /* 只留当前这一版的说明；历史日志不再占代码，旧版本也读不到它 */
   var CHANGE_LOG = {
-    'v12.22-35': [
-      '修好 Edge 上顶栏不透明：之前透明度写在 calc 里，Edge 会直接丢弃这条，导致退回实色背景',
-      '顶栏、卡片、弹层、降级模式的透明度改成脚本算好再交给样式，所有浏览器都是同一个数'
+    'v12.22-36': [
+      '修 Edge 上切浅色无效：切主题时除了改类名，再把关键颜色直接写到页面上，绕开个别浏览器认不出选择器的问题',
+      '设置页底部加了「外观诊断」按钮，点一下会列出当前主题、颜色值和浏览器信息，报问题时截图就行'
     ]
   };
 
@@ -2809,7 +2832,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
   }
   var REPO = GH_USER + '/' + repoSlug();
   var BRANCH = 'main';
-  var SITE_BUILD = '2026-12-23T00:20+08:00';   /* 这一版打包的时间，用来跟 GitHub 上的提交时间比 */
+  var SITE_BUILD = '2026-12-23T00:40+08:00';   /* 这一版打包的时间，用来跟 GitHub 上的提交时间比 */
 
   function grabVersion(url){
     return fetch(url, { cache:'no-store', credentials:'omit' }).then(function(r){
