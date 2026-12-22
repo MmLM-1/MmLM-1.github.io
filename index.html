@@ -418,6 +418,7 @@ html.light #updState.warn,html[data-theme="light"] #updState.warn{color:#b57318}
 /* 全站悬浮帧率：不透明、圆润，任何页面都显示 */
 .fps-chip{
   position:fixed;right:18px;top:100px;z-index:130;
+  --cspd:1;
   display:inline-flex;align-items:center;gap:8px;
   padding:9px 16px;border-radius:999px;
   background:#080d13;                 /* 实心，不跟玻璃走 */
@@ -432,25 +433,69 @@ html.light #updState.warn,html[data-theme="light"] #updState.warn{color:#b57318}
 .fps-chip:hover{transform:translateY(-1px);box-shadow:0 14px 30px -16px rgba(0,0,0,.9)}
 .fps-chip.dragging{cursor:grabbing;transform:scale(1.05);transition:none}
 .fps-chip i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);font-style:normal}
-/* FPS 详情面板：实心、圆角，不做液态玻璃 */
+/* FPS 详情面板：实心、圆角，内容折叠，小屏也不超屏 */
 .fps-pop{
-  position:fixed;z-index:140;display:none;width:min(330px,calc(100vw - 20px));
-  padding:18px 18px 16px;border-radius:calc(22px * var(--rs));
+  position:fixed;z-index:140;display:none;width:min(330px,calc(100vw - 16px));
+  max-height:calc(100dvh - 24px);overflow:auto;-webkit-overflow-scrolling:touch;
+  padding:14px 16px 14px;border-radius:calc(22px * var(--rs));
   background:#0a1017;border:1px solid rgba(255,255,255,.10);
   box-shadow:0 26px 60px -20px rgba(0,0,0,.85);
   color:var(--text);font-size:13.5px;line-height:1.7;
 }
-.fps-pop.show{display:block;animation:fpsPop calc(.24s * var(--spd)) cubic-bezier(.22,.75,.3,1) both}
-@keyframes fpsPop{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+.fps-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fps-x{
+  flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);
+  background:var(--inset);color:var(--muted);font-size:16px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;padding:0;margin:-4px -4px 0 0;
+}
+.fps-x:hover{color:var(--text);border-color:var(--accent-line)}
+.fps-fold{border-top:1px solid var(--line-soft);margin-top:6px}
+.fps-fold-h{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:none;border:0;padding:10px 0;cursor:pointer;color:var(--text);
+  font:inherit;font-size:13px;font-weight:700;letter-spacing:.2px;
+}
+.fps-fold-h i{
+  width:8px;height:8px;flex:none;margin-right:3px;
+  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+  transform:rotate(45deg);transition:transform .2s;
+}
+.fps-fold.open .fps-fold-h i{transform:rotate(-135deg)}
+.fps-fold > .fps-rows,.fps-fold > ul{display:none}
+.fps-fold.open > .fps-rows{display:grid}
+.fps-fold.open > ul{display:block}
+.fps-pop.show{display:block;animation:fpsPop calc(.52s * var(--pspd, 1)) cubic-bezier(.22,.75,.3,1) both}
+/* 面板里的内容像首页一样依次落下，速度由 --pspd 单独控制 */
+.fps-pop.show > *{animation:popRow calc(.38s * var(--pspd, 1)) cubic-bezier(.22,.75,.3,1) both}
+.fps-pop.show > *:nth-child(1){animation-delay:calc(.02s * var(--pspd, 1))}
+.fps-pop.show > *:nth-child(2){animation-delay:calc(.08s * var(--pspd, 1))}
+.fps-pop.show > *:nth-child(3){animation-delay:calc(.14s * var(--pspd, 1))}
+.fps-pop.show > *:nth-child(4){animation-delay:calc(.20s * var(--pspd, 1))}
+.fps-pop.show > *:nth-child(5){animation-delay:calc(.26s * var(--pspd, 1))}
+/* 省电模式 / 系统减弱动态效果也放行这一条（一次性，几乎不耗帧） */
+html.turbo .fps-pop.show{animation:fpsPop calc(.52s * var(--pspd, 1)) cubic-bezier(.22,.75,.3,1) both !important}
+html.turbo .fps-pop.show > *{animation-name:popRow !important;animation-duration:calc(.38s * var(--pspd, 1)) !important}
+@media (prefers-reduced-motion: reduce){
+  .fps-pop.show{animation:fpsPop calc(.52s * var(--pspd, 1)) cubic-bezier(.22,.75,.3,1) both !important}
+  .fps-pop.show > *{animation:popRow calc(.38s * var(--pspd, 1)) cubic-bezier(.22,.75,.3,1) both !important}
+}
+/* 选“关闭”时：一点点过渡都不留，直接完整出现 */
+html.no-pop-anim .fps-pop.show,html.no-pop-anim .fps-pop.show > *,
+html.no-pop-anim .fps-pop,html.no-pop-anim .fps-pop > *{
+  animation:none !important;transition:none !important;
+}
+@keyframes popRow{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes fpsPop{from{opacity:0;transform:translateY(-10px) scale(.965)}to{opacity:1;transform:none}}
 html.light .fps-pop,html[data-theme="light"] .fps-pop{background:#ffffff;border-color:rgba(16,34,52,.14);box-shadow:0 26px 60px -22px rgba(16,34,52,.45)}
 .fps-pop h4{margin:0 0 4px;font-size:15px;font-weight:800;letter-spacing:.2px}
 .fps-pop .fps-big{font-size:30px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.2}
 .fps-pop .fps-sub{font-size:12.4px;color:var(--muted);margin-bottom:10px}
-.fps-pop .fps-rows{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.6px;margin:10px 0 12px;padding:10px 12px;border-radius:calc(12px * var(--rs));background:rgba(127,150,175,.12)}
+.fps-pop .fps-rows{grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.6px;margin:2px 0 12px;padding:10px 12px;border-radius:calc(12px * var(--rs));background:rgba(127,150,175,.12)}
 .fps-pop .fps-rows b{font-weight:600;color:var(--muted)}
-.fps-pop ul{margin:6px 0 12px;padding-left:18px}
+.fps-pop ul{margin:2px 0 12px;padding-left:18px}
 .fps-pop li{margin:3px 0}
-.fps-pop .fps-acts{display:flex;gap:8px;flex-wrap:wrap}
+.fps-pop .fps-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;position:sticky;bottom:-6px;padding:8px 0 4px;background:#0a1017}
+html.light .fps-pop .fps-acts,html[data-theme="light"] .fps-pop .fps-acts{background:#fff}
 .fps-pop .fps-acts button{
   font:inherit;font-size:13px;font-weight:600;cursor:pointer;
   padding:9px 16px;border-radius:999px;border:1px solid var(--line);
@@ -458,6 +503,108 @@ html.light .fps-pop,html[data-theme="light"] .fps-pop{background:#ffffff;border-
 }
 .fps-pop .fps-acts button:hover{border-color:var(--accent-line);color:var(--accent)}
 .fps-pop .fps-acts button.primary{background:linear-gradient(100deg,var(--accent),var(--accent-light));border:0;color:#04120c}
+.fps-pop .fps-acts button.maxperf{border-color:rgba(255,196,84,.45);color:#ffc454}
+.fps-pop .fps-acts button.maxperf:hover{background:rgba(255,196,84,.14);border-color:rgba(255,196,84,.8);color:#ffd27a}
+html.light .fps-pop .fps-acts button.maxperf,html[data-theme="light"] .fps-pop .fps-acts button.maxperf{border-color:rgba(190,130,20,.45);color:#a86b00}
+html.light .fps-pop .fps-acts button.maxperf:hover,html[data-theme="light"] .fps-pop .fps-acts button.maxperf:hover{background:rgba(190,130,20,.12);border-color:rgba(190,130,20,.75);color:#8a5600}
+
+.fps-chip .fps-icon{display:none;font-size:12.5px;line-height:1;transform-origin:50% 60%}
+html.maxfx .fps-chip .fps-icon{display:inline-block;animation:iconBob 2.4s ease-in-out infinite}
+@keyframes iconBob{
+  0%,100%{transform:translateY(0) rotate(-8deg) scale(1);filter:drop-shadow(0 0 0 rgba(255,200,90,0))}
+  50%{transform:translateY(-3px) rotate(10deg) scale(1.12);filter:drop-shadow(0 0 8px rgba(255,200,90,.85))}
+}
+
+/* 一键最流畅：把最贵的几层（大模糊环境光、阴影、悬停位移）直接关掉 */
+html.turbo body::before{animation:none !important;filter:none !important;opacity:.55 !important}
+html.turbo body::after{display:none !important}
+html.turbo .fps-chip,html.turbo .fps-chip b,html.turbo .fps-chip i,html.turbo .fps-chip .fps-icon{animation:none !important}
+html.turbo .fps-chip b{background:none;-webkit-text-fill-color:currentColor;filter:none}
+html.turbo .mbtn,html.turbo .card,html.turbo .spon,html.turbo .dl-card{box-shadow:none !important}
+html.turbo .mbtn:hover,html.turbo .spon:hover,html.turbo .card:hover{transform:none !important}
+html.turbo .home-title{filter:none !important;text-shadow:none !important}
+html.turbo .view.is-active{animation:none !important}
+
+/* 满血特效：外圈旋转光环 + 流光 + 呼吸光晕 + 数字渐变脉动 + 图标闪星 */
+#fpsChip.chip-in{animation:chipIn calc(.62s * var(--cspd, 1)) cubic-bezier(.22,.75,.3,1) both !important}
+html.maxfx #fpsChip.chip-in{
+  animation:chipIn calc(.62s * var(--cspd, 1)) cubic-bezier(.22,.75,.3,1) both,
+            chipFlow2 4.5s linear infinite !important;
+}
+@keyframes chipIn{
+  0%{opacity:0;transform:translateY(26px) scale(.86)}
+  62%{opacity:1;transform:translateY(-3px) scale(1.03)}
+  100%{opacity:1;transform:none}
+}
+/* 省电模式 / 系统“减弱动态效果”也保留这一个动作（单元素，几乎不耗帧） */
+html.turbo #fpsChip.chip-in{animation:chipIn calc(.62s * var(--cspd, 1)) cubic-bezier(.22,.75,.3,1) both !important}
+@media (prefers-reduced-motion: reduce){
+  #fpsChip.chip-in{animation:chipIn calc(.62s * var(--cspd, 1)) cubic-bezier(.22,.75,.3,1) both !important}
+}
+
+html.maxfx .fps-chip{
+  border:1.5px solid transparent;
+  background:
+    linear-gradient(100deg,#081019 0%,#0d2a22 35%,#0a1a26 65%,#081019 100%) padding-box,
+    conic-gradient(from -35deg,
+      #2fd39a,rgba(53,211,154,.35) 14%,#c9fff0 20%,#8fe6ff 26%,rgba(53,211,154,.30) 34%,
+      rgba(53,211,154,.22) 62%,#35d39a 78%,rgba(53,211,154,.30) 90%,#2fd39a 100%) border-box;
+  background-size:240% 100%,100% 100%;
+  box-shadow:0 0 0 1px rgba(53,211,154,.16),0 0 26px -5px rgba(53,211,154,.6),
+             inset 0 0 20px -10px rgba(120,255,210,.6),0 10px 26px -16px rgba(0,0,0,.85);
+  animation:chipFlow2 4.5s linear infinite;
+}
+@keyframes chipFlow2{
+  from{background-position:0% 0,0 0}
+  to{background-position:240% 0,0 0}
+}
+html.maxfx .fps-chip::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 48%,transparent 62%);
+  background-size:260% 100%;
+  mix-blend-mode:screen;opacity:.75;
+  animation:sheenSweep 3.2s ease-in-out infinite;
+}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+@keyframes sheenSweep{0%{background-position:180% 0}55%,100%{background-position:-120% 0}}
+@keyframes chipFlow{from{background-position:0% 0}to{background-position:240% 0}}
+html.maxfx .fps-chip b{
+  display:inline-block;
+  background:linear-gradient(92deg,#7cf5c8,#9ee6ff,#7cf5c8,#c8ffe9);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent !important;
+  filter:drop-shadow(0 0 10px rgba(53,211,154,.45));
+  animation:numPulse 2.6s ease-in-out infinite,txtFlow 3.4s linear infinite;
+}
+@keyframes txtFlow{from{background-position:0% 0}to{background-position:220% 0}}
+@keyframes numPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+html.maxfx .fps-chip i{animation:dotBlink 1.5s ease-in-out infinite}
+@keyframes dotBlink{
+  0%,100%{opacity:1;box-shadow:0 0 0 3px var(--accent-soft),0 0 0 0 rgba(53,211,154,.35)}
+  50%{opacity:.55;box-shadow:0 0 0 5px rgba(53,211,154,.14),0 0 12px 2px rgba(53,211,154,.28)}
+}
+
+html.light.maxfx .fps-chip,html[data-theme="light"].maxfx .fps-chip{
+  background:
+    linear-gradient(100deg,#ffffff 0%,#eafff7 35%,#f2fbff 65%,#ffffff 100%) padding-box,
+    conic-gradient(from -35deg,
+      #12a97c,rgba(18,169,124,.40) 14%,#7de0c4 20%,#66cbe8 26%,rgba(18,169,124,.35) 34%,
+      rgba(18,169,124,.28) 62%,#12a97c 78%,rgba(18,169,124,.35) 90%,#12a97c 100%) border-box;
+  background-size:240% 100%,100% 100%;
+  color:#0a7a58;
+  box-shadow:0 0 0 1px rgba(18,169,124,.12),0 0 20px -6px rgba(18,169,124,.4),
+             inset 0 0 16px -10px rgba(18,169,124,.4),0 10px 22px -18px rgba(0,0,0,.22);
+}
+html.light.maxfx .fps-chip b,html[data-theme="light"].maxfx .fps-chip b{
+  background:linear-gradient(92deg,#0b8a64,#0d7ea8,#0b8a64,#12a97c);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent !important;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.9));
+}
+@media (prefers-reduced-motion: reduce){
+  html.maxfx .fps-chip,html.maxfx .fps-chip b,html.maxfx .fps-chip i,html.maxfx .fps-chip .fps-icon{animation:none}
+}
 
 html.light .fps-chip,html[data-theme="light"] .fps-chip{
   background:#ffffff;border-color:rgba(16,34,52,.14);color:#0d8f68;
@@ -591,6 +738,18 @@ html.light .notice-box{box-shadow:0 30px 80px rgba(15,30,45,.22)}
 .notice-body ul{margin:4px 0 0;padding-left:19px}
 .notice-body li{margin:2px 0}
 .notice-body b{color:var(--text)}
+.notice-opt{padding:11px 22px;border-top:1px solid var(--line-soft);background:var(--head-bg)}
+.chk{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:12.8px;color:var(--muted);line-height:1.55}
+.chk input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.chk .box{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(255,255,255,.30);background:rgba(255,255,255,.05);position:relative;transition:background .2s,border-color .2s,transform .15s;margin-top:1px}
+html.light .chk .box,html[data-theme="light"] .chk .box{border-color:rgba(16,34,52,.28);background:rgba(16,34,52,.04)}
+.chk:active .box{transform:scale(.94)}
+.chk input:checked + .box{background:var(--accent);border-color:var(--accent)}
+.chk input:checked + .box::after{content:"";position:absolute;left:6px;top:2.5px;width:5px;height:10px;border:2px solid #04120c;border-top:0;border-left:0;transform:rotate(43deg)}
+.chk input:focus-visible + .box{outline:2px solid var(--accent-line);outline-offset:2px}
+.chk .txt{flex:1}
+@media (max-width:520px){ .notice-opt{padding:10px 16px} .chk{font-size:12.2px} }
+
 .notice-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 22px;border-top:1px solid var(--line-soft);background:var(--head-bg)}
 .notice-msg{flex:1;min-width:120px;font-size:12.5px;color:#ff7a6b}
 .cd{flex:0 0 auto;min-width:56px;height:36px;display:inline-grid;place-items:center;border-radius:999px;background:var(--inset);border:1px solid var(--line);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;transition:color .2s,border-color .2s,background .2s}
@@ -776,9 +935,121 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
 .range input[type=range]::-moz-range-track{height:5px;border-radius:999px;background:var(--accent-line)}
 .range input[type=range]::-moz-range-thumb{width:15px;height:15px;border:2px solid var(--bg);border-radius:50%;background:var(--accent)}
 .range span{font-size:12.5px;color:var(--muted);min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- 首页：版本号下面的检查更新 ---------- */
+.home-upd{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+.home-upd button{
+  appearance:none;cursor:pointer;font:inherit;font-size:12.5px;color:var(--text-dim);
+  padding:6px 15px;border-radius:999px;background:var(--inset);border:1px solid var(--line);
+  transition:background .22s,color .22s,border-color .22s;
+}
+.home-upd button:hover{background:var(--surface2);color:var(--text);border-color:var(--accent-line)}
+.home-upd button:disabled{opacity:.6;cursor:default}
+.home-upd .upd-note{font-size:12px;color:var(--muted);max-width:78vw}
+.home-upd .upd-note.ok{color:var(--accent)}
+.home-upd .upd-note.new{color:var(--accent);font-weight:600}
+.home-upd .upd-note.warn{color:#e0a03a}
+html.light .home-upd .upd-note.warn,html[data-theme="light"] .home-upd .upd-note.warn{color:#b57318}
+
+/* ---------- 满血胶囊：时间 + 电量 ---------- */
+.fps-meta{display:none;align-items:center;gap:6px;font-size:11px;line-height:1;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+html.maxfx .fps-meta{display:inline-flex}
+.fps-meta .sep{width:1px;height:10px;background:var(--line);flex:none}
+.fps-bat{display:none;align-items:center;gap:3px}
+.fps-bat.on{display:inline-flex}
+.fps-bat i{position:relative;display:inline-block;width:17px;height:9px;border:1px solid currentColor;border-radius:2.5px;opacity:.85}
+.fps-bat i::before{content:"";position:absolute;right:-3px;top:2px;width:2px;height:4px;background:currentColor;border-radius:0 1px 1px 0}
+.fps-bat i::after{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:var(--lvl,60%);background:currentColor;border-radius:1px;transition:width .5s}
+.fps-bat.low{color:#ffb13d}
+.fps-bat.chg{color:var(--accent-2)}
+
+/* ---------- 满血压力阀：整屏光斑画布 ---------- */
+#fxCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s;mix-blend-mode:screen}
+#fxCanvas.on{opacity:calc(var(--fxl,1) * .55)}
+html.light #fxCanvas,html[data-theme="light"] #fxCanvas{mix-blend-mode:normal}
+html.light #fxCanvas.on,html[data-theme="light"] #fxCanvas.on{opacity:calc(var(--fxl,1) * .34)}
+html:not(.maxfx) #fxCanvas{opacity:0 !important}
+html.fxl-off #fxCanvas,html.fxl-off .fx-deco{display:none !important}
+
+/* ---------- 满血模式额外的屏幕特效 ---------- */
+.fx-deco{display:none;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:var(--fxl,1)}
+html.maxfx .fx-deco{display:block}
+.fx-deco span{position:absolute;display:block}
+.fx-edge{inset:0;box-shadow:inset 0 0 60px -24px rgba(53,211,154,.42),inset 0 0 130px -54px rgba(74,168,255,.34);animation:edgePulse 5.5s ease-in-out infinite}
+@keyframes edgePulse{0%,100%{opacity:.55}50%{opacity:1}}
+.fx-stars{inset:0;opacity:.34;
+  background-image:
+    radial-gradient(1.5px 1.5px at 18% 22%,rgba(255,255,255,.95),transparent 60%),
+    radial-gradient(1.2px 1.2px at 72% 34%,rgba(185,255,238,.9),transparent 60%),
+    radial-gradient(1.7px 1.7px at 42% 78%,rgba(255,255,255,.85),transparent 60%),
+    radial-gradient(1.2px 1.2px at 88% 66%,rgba(160,220,255,.85),transparent 60%);
+  background-size:320px 320px,260px 260px,380px 380px,300px 300px;
+  animation:starTwinkle 4.6s ease-in-out infinite}
+@keyframes starTwinkle{0%,100%{opacity:.3;transform:translate3d(0,0,0)}50%{opacity:.78;transform:translate3d(0,-10px,0)}}
+.fx-scan{left:-10%;right:-10%;height:16vh;top:-20vh;
+  background:linear-gradient(180deg,rgba(53,211,154,0),rgba(53,211,154,.09) 45%,rgba(160,255,224,.17) 62%,rgba(53,211,154,0));
+  animation:scanSweep 9.5s linear infinite}
+@keyframes scanSweep{0%{transform:translateY(0)}100%{transform:translateY(150vh)}}
+.fx-comet{width:22vw;height:1.5px;top:12%;left:-30%;opacity:0;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(200,255,240,.95),rgba(255,255,255,0));
+  filter:blur(1px);animation:cometRun 8s ease-in infinite}
+.fx-comet.c2{top:62%;animation-duration:11.5s;animation-delay:3.4s;opacity:.6}
+@keyframes cometRun{
+  0%{transform:translate3d(0,0,0) rotate(16deg);opacity:0}
+  10%{opacity:1}
+  72%{opacity:.85}
+  100%{transform:translate3d(150vw,28vh,0) rotate(16deg);opacity:0}
+}
+html.light .fx-edge,html[data-theme="light"] .fx-edge{box-shadow:inset 0 0 70px -24px rgba(15,156,109,.35),inset 0 0 140px -50px rgba(47,127,208,.28)}
+html.light .fx-stars,html[data-theme="light"] .fx-stars{opacity:.30;
+  background-image:
+    radial-gradient(1.5px 1.5px at 18% 22%,rgba(15,120,88,.85),transparent 60%),
+    radial-gradient(1.2px 1.2px at 72% 34%,rgba(30,130,190,.8),transparent 60%),
+    radial-gradient(1.7px 1.7px at 42% 78%,rgba(15,120,88,.7),transparent 60%),
+    radial-gradient(1.2px 1.2px at 88% 66%,rgba(40,110,180,.7),transparent 60%)}
+html.light .fx-comet,html[data-theme="light"] .fx-comet{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(40,170,140,.65),rgba(255,255,255,0))}
+
+/* ---------- 低帧率救援条 ---------- */
+.fps-alert{
+  position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:80;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;
+  max-width:calc(100vw - 24px);padding:11px 13px 11px 16px;
+  border-radius:999px;background:#0b131b;border:1px solid rgba(53,211,154,.38);
+  box-shadow:0 16px 44px -20px rgba(0,0,0,.9),0 0 0 1px rgba(53,211,154,.08);
+  transform:translate(-50%,150%);opacity:0;pointer-events:none;
+  transition:transform .38s cubic-bezier(.22,.75,.3,1),opacity .3s;
+}
+.fps-alert.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.fps-alert .fa-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.fps-alert .fa-txt b{font-size:13.5px;font-weight:600;color:var(--text)}
+.fps-alert .fa-txt span{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fps-alert button{
+  appearance:none;cursor:pointer;font:inherit;font-size:13px;font-weight:600;color:#05130d;
+  padding:8px 16px;border-radius:999px;border:0;white-space:nowrap;
+  background:linear-gradient(140deg,#35d39a,#7cf0c4);
+  box-shadow:0 8px 20px -10px rgba(53,211,154,.85);
+}
+.fps-alert button:active{transform:scale(.97)}
+html.turbo .fps-alert{display:none}
+
+/* ---------- 省电模式压到底 ---------- */
+html.turbo{scroll-behavior:auto}
+html.turbo *,html.turbo *::before,html.turbo *::after{animation:none !important;transition:none !important;box-shadow:none !important;text-shadow:none !important;filter:none !important}
+html.turbo body::before,html.turbo .fx-deco,html.turbo #fxCanvas{display:none !important}
+html.turbo header{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background:var(--bg) !important}
+html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:currentColor !important;color:var(--text) !important}
+html.turbo #fxCanvas{display:none}
+@media (prefers-reduced-motion: reduce){#fxCanvas{display:none}}
 </style>
 </head>
 <body data-view="home">
+
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+<div class="fps-alert" id="fpsAlert" role="alertdialog" aria-live="assertive" aria-labelledby="faTitle">
+  <div class="fa-txt"><b id="faTitle">检测到设备帧率不稳定</b><span id="fpsAlertMsg">当前 -- 帧 · 3 秒后自动关闭</span></div>
+  <button id="fpsAlertGo">一键优化</button>
+</div>
+<div class="fx-deco" aria-hidden="true"><span class="fx-edge"></span><span class="fx-stars"></span><span class="fx-scan"></span><span class="fx-comet"></span><span class="fx-comet c2"></span></div>
 
 <header>
   <div class="head-left">
@@ -798,17 +1069,28 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
   </nav>
 </header>
 
-<div class="fps-chip" id="fpsChip" aria-live="off" title="点一下看优化建议 · 长按拖动"><i></i><b id="fpsNum">FPS --</b></div>
+<div class="fps-chip" id="fpsChip" aria-live="off" title="点一下看优化建议 · 长按拖动"><i></i><b id="fpsNum">FPS --</b><span class="fps-meta" id="fpsMeta"><span class="sep"></span><span id="fpsClock">--:--</span><span class="sep"></span><span class="fps-bat" id="fpsBat"><i></i><span id="fpsBatTxt">--%</span></span></span><span class="fps-icon" id="fpsIcon" title="满血特效开着">🚀</span></div>
 
 <div class="fps-pop" id="fpsPop" role="dialog" aria-label="帧率详情">
-  <h4>当前设备帧率</h4>
-  <div class="fps-big" id="fpsBig">--</div>
+  <div class="fps-head">
+    <div class="fps-big" id="fpsBig">--</div>
+    <button class="fps-x" id="fpsX" aria-label="关闭">×</button>
+  </div>
   <div class="fps-sub" id="fpsVerdict">正在测…</div>
-  <div class="fps-rows" id="fpsSpecs"></div>
-  <h4 style="font-size:13.5px;margin-bottom:2px">给你的建议</h4>
-  <ul id="fpsTips"></ul>
+
+  <div class="fps-fold" data-fold>
+    <button class="fps-fold-h" aria-expanded="false"><span>设备信息</span><i></i></button>
+    <div class="fps-rows" id="fpsSpecs"></div>
+  </div>
+
+  <div class="fps-fold" data-fold>
+    <button class="fps-fold-h" aria-expanded="false"><span>优化建议</span><i></i></button>
+    <ul id="fpsTips"></ul>
+  </div>
+
   <div class="fps-acts">
     <button class="primary" id="fpsBoost">一键提到最流畅</button>
+    <button class="maxperf" id="fpsMax">最大性能模式 🚀</button>
     <button id="fpsClose">知道啦</button>
   </div>
 </div>
@@ -841,7 +1123,11 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
       </div>
 
       <p class="home-foot">Mod 首页　·　<a href="https://github.com/MmLM-1/MmLM-jian-" target="_blank" rel="noopener">GitHub</a></p>
-      <p class="home-ver"><i></i>网站版本 <b>v12.21-18</b></p>
+      <p class="home-ver"><i></i>网站版本 <b>v12.21-30</b></p>
+      <div class="home-upd">
+        <button id="homeCheckUpd">检查更新</button>
+        <span class="upd-note" id="homeUpdState"></span>
+      </div>
     </div>
   </section>
 
@@ -1205,6 +1491,24 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
         </div>
       </div>
       <div class="set-row">
+        <div><h3>胶囊动画速度</h3><p>只管右上角 FPS 胶囊的进场动画，跟上面的全站速度分开调</p></div>
+        <div class="seg" data-key="chipSpeed">
+          <button data-val="slow">慢</button>
+          <button data-val="normal">标准</button>
+          <button data-val="fast">快</button>
+          <button data-val="off">关闭</button>
+        </div>
+      </div>
+      <div class="set-row">
+        <div><h3>详情面板显示速度</h3><p>点胶囊弹出那块面板一步步显示完的快慢，跟胶囊、全站的动画速度都分开</p></div>
+        <div class="seg" data-key="panelSpeed">
+          <button data-val="slow">慢</button>
+          <button data-val="normal">标准</button>
+          <button data-val="fast">快</button>
+          <button data-val="off">关闭</button>
+        </div>
+      </div>
+      <div class="set-row">
         <div><h3>自定义颜色</h3><p>用调色盘挑任意主色，全站跟着换</p></div>
         <div class="pick">
           <input type="color" id="colorPick" value="#35d39a" aria-label="自定义主题色">
@@ -1233,6 +1537,13 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
         </div>
       </div>
       <div class="set-row">
+        <div><h3>性能模式特效显示度</h3><p>只管 🚀 性能模式里的光斑和屏幕特效；拉到 0 就只剩胶囊本身，最省帧</p></div>
+        <div class="range">
+          <input type="range" id="fxRange" min="0" max="100" step="5" value="60" aria-label="性能模式特效显示度">
+          <span id="fxVal">60%</span>
+        </div>
+      </div>
+      <div class="set-row">
         <div><h3>记住停留位置</h3><p>下次打开直接回到上次看的页面</p></div>
         <div class="seg" data-key="remember">
           <button data-val="on">开启</button>
@@ -1244,7 +1555,7 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
         <button class="btn-sub" id="openNotice">查看</button>
       </div>
       <div class="set-row">
-        <div><h3>检查更新</h3><p id="updState">当前版本 v12.21-18</p></div>
+        <div><h3>检查更新</h3><p id="updState">当前版本 v12.21-30</p></div>
         <button class="btn-sub" id="checkUpd">检查更新</button>
       </div>
     </div>
@@ -1257,7 +1568,7 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
 
   <footer>
     <span>Mod 首页</span>
-    <span><a href="https://github.com/MmLM-1/MmLM-jian-" target="_blank" rel="noopener">GitHub</a>　·　<a href="https://modrinth.com/mod/quietcmd" target="_blank" rel="noopener">Modrinth</a>　·　<b style="color:var(--muted);font-weight:400">v12.21-18</b></span>
+    <span><a href="https://github.com/MmLM-1/MmLM-jian-" target="_blank" rel="noopener">GitHub</a>　·　<a href="https://modrinth.com/mod/quietcmd" target="_blank" rel="noopener">Modrinth</a>　·　<b style="color:var(--muted);font-weight:400">v12.21-30</b></span>
   </footer>
 </div>
 
@@ -1276,7 +1587,7 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
   <div class="upd-box">
     <div class="upd-top">
       <span class="upd-badge">新版本</span>
-      <h2 id="updTitle">网站更新到 <b id="updVer">v12.21-18</b></h2>
+      <h2 id="updTitle">网站更新到 <b id="updVer">v12.21-30</b></h2>
       <p id="updFrom">你上次看的是旧版，这次改了这些：</p>
     </div>
     <ul class="upd-list" id="updList"></ul>
@@ -1292,7 +1603,7 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
   <div class="notice-box">
     <div class="notice-top">
       <h2 id="nTitle">免责声明 · 使用前请读一遍</h2>
-      <p>v12.21-18　·　本站全部内容和这里下载的每个模组都适用。往下滑看完，再决定同不同意（5 秒后按钮才能点）。</p>
+      <p>v12.21-30　·　本站全部内容和这里下载的每个模组都适用。往下滑看完，再决定同不同意（5 秒后按钮才能点）。</p>
     </div>
     <div class="notice-body">
       <h4>先看这一句</h4>
@@ -1366,6 +1677,14 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
       <p>点「同意并继续」，说明你已经看完并接受上面全部内容；如果不同意，就点旁边的「退出网站」直接离开，不要下载任何文件。</p>
     </div>
 
+    <div class="notice-opt">
+      <label class="chk" for="noticeHide">
+        <input type="checkbox" id="noticeHide">
+        <span class="box" aria-hidden="true"></span>
+        <span class="txt">以后进站不再显示这份声明（想再看随时到设置里点「免责声明 · 查看」）</span>
+      </label>
+    </div>
+
     <div class="notice-foot">
       <span class="notice-msg" id="noticeMsg"></span>
       <span class="cd" id="cd">5s</span>
@@ -1387,10 +1706,13 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
   var current = 'home';
   var stack = [];
 
-  var state = { theme:'dark', accent:'green', custom:'#35d39a', speed:'normal', glass:'on', glassAlpha:0, round:100, anim:'on', remember:'off' };
+  var state = { theme:'dark', accent:'green', custom:'#35d39a', speed:'normal', glass:'on', glassAlpha:0, round:100, anim:'on', remember:'off', fxLevel:60, chipSpeed:'normal', panelSpeed:'normal' };
   try{
     var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
-    Object.keys(state).forEach(function(k){ if(saved[k]) state[k] = saved[k]; });
+    Object.keys(state).forEach(function(k){
+      if(saved[k] === undefined || saved[k] === null) return;
+      if(saved[k] === 0 || saved[k] === '0' || saved[k]) state[k] = saved[k];
+    });
   }catch(e){}
 
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
@@ -1492,6 +1814,9 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
   }catch(e){}
   try{ if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ perfLow = true; } }catch(e){}
   root.classList.toggle('perf-low', perfLow);
+  try{ if(localStorage.getItem('mmlm_maxperf') === '1'){ root.classList.add('perf-low'); } }catch(e){}
+  try{ if(localStorage.getItem('mmlm_maxfx') === '1'){ root.classList.add('maxfx'); } }catch(e){}
+  try{ if(localStorage.getItem('mmlm_turbo') === '1'){ root.classList.add('turbo', 'perf-low'); } }catch(e){}
 
   function applyGlass(){
     var on = (state.glass === 'on');
@@ -1520,8 +1845,42 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
     if(rr && String(rr.value) !== String(pct)){ rr.value = pct; }
   }
 
+  /* 性能模式特效显示度：0 → 全关，100 → 最满 */
+  function applyFxLevel(){
+    var pct = parseInt(state.fxLevel, 10);
+    if(isNaN(pct)) pct = 60;
+    pct = Math.max(0, Math.min(100, pct));
+    root.style.setProperty('--fxl', (pct / 100).toFixed(2));
+    root.classList.toggle('fxl-off', pct <= 0);
+    var fv = document.getElementById('fxVal'), fr = document.getElementById('fxRange');
+    if(fv){ fv.textContent = pct + '%'; }
+    if(fr && String(fr.value) !== String(pct)){ fr.value = pct; }
+  }
+
+  var CSPD = { slow:'1.7', normal:'1', fast:'0.55', off:'0' };
+  function applyChipSpeed(){
+    var v = CSPD[state.chipSpeed];
+    if(v === undefined) v = '1';
+    root.style.setProperty('--cspd', v);
+    var chipEl = document.getElementById('fpsChip');
+    if(chipEl) chipEl.style.setProperty('--cspd', v);
+  }
+
+  var PSPD = { slow:'3.2', normal:'1', fast:'0.45', off:'0' };
+  function applyPanelSpeed(){
+    var v = PSPD[state.panelSpeed];
+    if(v === undefined) v = '1';
+    root.style.setProperty('--pspd', v);
+    var popEl = document.getElementById('fpsPop');
+    if(popEl) popEl.style.setProperty('--pspd', v);
+    root.classList.toggle('no-pop-anim', v === '0');
+  }
+
   function applySettings(){
     applyTheme();
+    applyFxLevel();
+    applyChipSpeed();
+    applyPanelSpeed();
     applyRound();
     applyAccent();
     applySpeed();
@@ -1531,6 +1890,23 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
       if(pickHex){ pickHex.textContent = (state.accent === 'custom') ? state.custom : '未启用'; }
     }
     root.classList.toggle('no-anim', state.anim === 'off');
+    if(state.glass === 'on'){
+      try{ localStorage.removeItem('mmlm_maxperf'); }catch(e){}
+      if(!perfLow){ root.classList.remove('perf-low'); }
+    }
+    if(state.glass === 'on' && root.classList.contains('turbo')){
+      root.classList.remove('turbo');
+      try{ localStorage.removeItem('mmlm_turbo'); }catch(e){}
+      var bb = document.getElementById('fpsBoost');
+      if(bb){ bb.textContent = '一键提到最流畅'; }
+    }
+    /* 玻璃关 / 动画关 / 圆角没到 100，任一破掉就不再算满血 */
+    if(state.glass === 'off' || state.anim === 'off' || Number(state.round) < 100){
+      if(root.classList.contains('maxfx')){
+        root.classList.remove('maxfx');
+        try{ localStorage.removeItem('mmlm_maxfx'); }catch(e){}
+      }
+    }
     Array.prototype.forEach.call(document.querySelectorAll('.seg, .swatches'), function(box){
       var key = box.dataset.key;
       Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){
@@ -1575,6 +1951,7 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
     if(push && location.hash !== '#' + name){ history.pushState({ view: name }, '', '#' + name); }
     if(state.remember === 'on'){ state.last = name; save(); }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    try{ document.dispatchEvent(new CustomEvent('chipin')); }catch(e){}
   }
 
   function exitSite(labelEl){
@@ -1661,6 +2038,14 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
     var key = b.parentElement.dataset.key;
     state[key] = b.dataset.val;
     save(); applySettings();
+    /* 调胶囊速度时当场播一遍，直接看快慢 */
+    if(key === 'chipSpeed'){
+      setTimeout(function(){ try{ document.dispatchEvent(new CustomEvent('chipin')); }catch(err){} }, 30);
+    }
+    /* 调面板速度时把面板打开再重播一次，直接看效果 */
+    if(key === 'panelSpeed'){
+      setTimeout(function(){ try{ document.dispatchEvent(new CustomEvent('panelpreview')); }catch(err){} }, 30);
+    }
   });
 
   var colorPick = document.getElementById('colorPick');
@@ -1680,7 +2065,7 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
     var pop = document.getElementById('fpsPop');
     if(!num || !window.requestAnimationFrame) return;
     var frames = 0, last = performance.now(), running = false, raf = 0;
-    var cur = 0, low = 999, samples = [];
+    var cur = 0, peak = 0, low = 999, samples = [];
 
     function tick(now){
       frames++;
@@ -1691,6 +2076,7 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
         num.textContent = 'FPS ' + cur;
         if(cur > 0){
           low = Math.min(low, cur);
+          if(cur > peak){ peak = cur; }
           samples.push(cur);
           if(samples.length > 24){ samples.shift(); }
         }
@@ -1726,8 +2112,12 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
         '<b>CPU 核心</b><span>' + (sp.cores ? sp.cores + ' 核' : '读不到（Safari 不提供）') + '</span>' +
         '<b>内存</b><span>' + (sp.mem ? sp.mem + ' GB' : '读不到（Safari 不提供）') + '</span>' +
         '<b>最低帧</b><span>' + (low === 999 ? '—' : 'FPS ' + low) + '</span>' +
+        '<b>峰值</b><span>' + (peak ? 'FPS ' + peak : '—') + '</span>' +
+        '<b>电量</b><span>' + batText + '</span>' +
         '<b>液态玻璃</b><span>' + (state.glass === 'on' ? '开着（吃性能）' : '已关') + '</span>' +
-        '<b>切换动画</b><span>' + (state.anim === 'on' ? '开着' : '已关') + '</span>';
+        '<b>切换动画</b><span>' + (state.anim === 'on' ? '开着' : '已关') + '</span>' +
+        '<b>性能模式</b><span>' + (document.documentElement.classList.contains('maxfx') ? '满血特效（全开拉到最大）' : (document.documentElement.classList.contains('perf-low') ? '已省电（背景光效停）' : '标准')) + '</span>' +
+        (document.documentElement.classList.contains('maxfx') ? '<b>压力档</b><span>' + fxN + ' 层光斑　·　目标 23 帧（自动加/减）</span>' : '');
 
       var tips = [];
       if(avg >= 55){ tips.push('现在这个状态已经满帧，什么都不用改。'); }
@@ -1742,31 +2132,196 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
       document.getElementById('fpsTips').innerHTML = tips.map(function(t){ return '<li>' + t + '</li>'; }).join('');
     }
 
+    /* ---- 满血胶囊里的小信息：当前时间 + 设备电量 ---- */
+    var clockEl = document.getElementById('fpsClock');
+    var batWrap = document.getElementById('fpsBat');
+    var batTxt = document.getElementById('fpsBatTxt');
+    var batText = '读不到（这台设备的浏览器不开放电量接口）';
+    function pad2(n){ return (n < 10 ? '0' : '') + n; }
+    /* 时间：每秒对一次，永远和系统时间同分钟 */
+    var lastClock = '';
+    function tickClock(){
+      if(!clockEl) return;
+      var d = new Date(), t = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+      if(t !== lastClock){ clockEl.textContent = t; lastClock = t; }
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) tickClock(); });
+
+    /* 电量：能读就跟着变，读不到就显示 -- 并说明原因 */
+    (function(){
+      function noBat(){ if(batWrap){ batWrap.classList.add('on'); } if(batTxt){ batTxt.textContent = '--'; } }
+      if(!navigator.getBattery){ noBat(); return; }
+      navigator.getBattery().then(function(bat){
+        if(batWrap) batWrap.classList.add('on');
+        function paintBat(){
+          var p = Math.round(bat.level * 100);
+          batText = p + '%' + (bat.charging ? ' · 充电中' : '');
+          if(batTxt) batTxt.textContent = p + '%';
+          if(batWrap){
+            batWrap.style.setProperty('--lvl', Math.max(6, p) + '%');
+            batWrap.classList.toggle('low', !bat.charging && p <= 20);
+            batWrap.classList.toggle('chg', !!bat.charging);
+          }
+          if(pop && pop.classList.contains('show')){ paint(); }
+        }
+        paintBat();
+        bat.addEventListener('levelchange', paintBat);
+        bat.addEventListener('chargingchange', paintBat);
+        setInterval(paintBat, 15000);       /* 有些浏览器不发事件，隔一会儿自己同步 */
+      }).catch(noBat);
+    })();
+
+    /* ---- 满血压力阀：自动加/减光斑层数，把帧率压到 23 帧左右 ---- */
+    var fxCanvas = document.getElementById('fxCanvas');
+    var fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
+    var FX_TARGET = 23, fxN = 10, fxMax = 20, fxRunning = false, fxRAF = 0, fxT0 = 0, fxSprite = null, fxBlobs = [];
+    function fxSpriteMake(){
+      var cv = document.createElement('canvas'); cv.width = cv.height = 256;
+      var c = cv.getContext('2d');
+      var g = c.createRadialGradient(128, 128, 0, 128, 128, 128);
+      g.addColorStop(0, 'rgba(160,255,225,.95)');
+      g.addColorStop(.30, 'rgba(53,211,154,.55)');
+      g.addColorStop(.64, 'rgba(74,168,255,.20)');
+      g.addColorStop(1, 'rgba(53,211,154,0)');
+      c.fillStyle = g; c.fillRect(0, 0, 256, 256);
+      return cv;
+    }
+    function fxResize(){
+      if(!fxCanvas) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      fxCanvas.width = Math.round(window.innerWidth * dpr);
+      fxCanvas.height = Math.round(window.innerHeight * dpr);
+    }
+    function fxMakeBlobs(){
+      fxBlobs = [];
+      for(var i = 0; i < 44; i++){
+        fxBlobs.push({ a: Math.random() * 6.2832, sp: .10 + Math.random() * .24,
+                       rad: .13 + Math.random() * .22, sz: .24 + Math.random() * .34 });
+      }
+    }
+    function fxDraw(now){
+      if(!fxRunning) return;
+      var w = fxCanvas.width, h = fxCanvas.height, t = (now - fxT0) / 1000, mn = Math.min(w, h);
+      fxCtx.globalCompositeOperation = 'source-over';
+      fxCtx.clearRect(0, 0, w, h);
+      fxCtx.globalCompositeOperation = 'lighter';
+      for(var i = 0; i < fxN; i++){
+        var b = fxBlobs[i], ang = b.a + t * b.sp;
+        var cx = w / 2 + Math.cos(ang) * w * b.rad * (.55 + .45 * Math.sin(t * .5 + i));
+        var cy = h / 2 + Math.sin(ang * 1.17) * h * b.rad * (.55 + .45 * Math.cos(t * .42 + i));
+        var sz = mn * b.sz * (.85 + .15 * Math.sin(t * .8 + i));
+        fxCtx.drawImage(fxSprite, cx - sz / 2, cy - sz / 2, sz, sz);
+      }
+      fxRAF = requestAnimationFrame(fxDraw);
+    }
+    function fxStart(){
+      if(!fxCtx || fxRunning) return;
+      if(!fxSprite){ fxSprite = fxSpriteMake(); fxMakeBlobs(); fxResize(); }
+      fxRunning = true; fxT0 = performance.now();
+      fxCanvas.classList.add('on');
+      fxRAF = requestAnimationFrame(fxDraw);
+    }
+    function fxStop(){
+      fxRunning = false;
+      if(fxRAF) cancelAnimationFrame(fxRAF);
+      fxRAF = 0;
+      if(fxCanvas){
+        fxCanvas.classList.remove('on');
+        if(fxCtx) fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      }
+    }
+    function fxShown(){
+      var lvl = parseFloat(getComputedStyle(root).getPropertyValue('--fxl'));
+      if(isNaN(lvl)) lvl = .6;
+      return Math.max(0, Math.min(1, lvl));
+    }
+    function fxGovern(){
+      if(!document.documentElement.classList.contains('maxfx') || turboOn()){ if(fxRunning) fxStop(); return; }
+      var lvl = fxShown();
+      if(lvl <= 0){ if(fxRunning) fxStop(); return; }        /* 显示度 0：整层不画 */
+      if(!fxRunning){ fxStart(); return; }
+      fxMax = Math.max(4, Math.round(5 + 25 * lvl));          /* 60% → 20 层，100% → 30 层 */
+      if(fxN > fxMax){ fxN = fxMax; }
+      var a = samples.slice(-3);
+      if(a.length < 3) return;
+      var avg = 0, i;
+      for(i = 0; i < a.length; i++){ avg += a[i]; }
+      avg = avg / a.length;
+      if(avg > FX_TARGET + 2 && fxN < fxMax){ fxN = Math.min(fxMax, fxN + 2); }
+      else if(avg < FX_TARGET - 2 && fxN > 3){ fxN = Math.max(3, fxN - 2); }
+      if(pop && pop.classList.contains('show')){ paint(); }
+    }
+    setInterval(fxGovern, 1600);
+    window.addEventListener('resize', fxResize);
+    if(document.documentElement.classList.contains('maxfx') && !turboOn()){ fxStart(); }
+
     /* ---- 点按开面板 / 长按拖动 ---- */
     var dragTimer = null, dragging = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
     var POSKEY = 'mmlm_fps_pos';
     function placePanel(){
       var r = chip.getBoundingClientRect();
-      var w = Math.min(330, window.innerWidth - 20);
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var w = Math.min(330, vw - 16);
       pop.style.width = w + 'px';
-      var left = Math.min(Math.max(10, r.right - w), window.innerWidth - w - 10);
-      var top = r.bottom + 10;
-      if(top + 320 > window.innerHeight){ top = Math.max(10, r.top - 320 - 10); }
+      var left = Math.min(Math.max(8, r.right - w), vw - w - 8);
+      var h = pop.offsetHeight || 220;
+      var top = r.bottom + 8;
+      if(top + h > vh - 8){
+        top = r.top - h - 8;                       /* 上面放得下就翻上去 */
+      }
+      if(top + h > vh - 8){                        /* 上下都塞不下：贴顶，靠内部滚动 */
+        pop.style.maxHeight = Math.max(200, vh - 16) + 'px';
+        h = pop.offsetHeight || h;
+        top = Math.max(8, Math.min(vh - h - 8, top));
+      }
+      if(top < 8){ top = 8; }
       pop.style.left = left + 'px';
       pop.style.top = top + 'px';
     }
-    function openPop(){ paint(); placePanel(); pop.classList.add('show'); }
+    function openPop(){
+      paint();
+      pop.style.visibility = 'hidden';
+      pop.classList.add('show');
+      placePanel();
+      pop.style.visibility = '';
+    }
     function closePop(){ pop.classList.remove('show'); }
 
+    var userMoved = false;
+
+    /* 默认摆在 MmLM 和「获取模组」中间那段空位里 */
+    function placeDefaultChip(){
+      var head = document.querySelector('header');
+      var brand = document.querySelector('.head-left .brand');
+      var nav = document.querySelector('nav.tabs');
+      if(!head || !brand || !nav) return false;
+      var hr = head.getBoundingClientRect();
+      var br = brand.getBoundingClientRect();
+      var nr = nav.getBoundingClientRect();
+      var cw = chip.offsetWidth || 96, chh = chip.offsetHeight || 34;
+      if(nr.left - br.right < cw + 28) return false;      /* 太窄就留在右上角 */
+      var x = br.right + (nr.left - br.right - cw) / 2;
+      var y = hr.top + (hr.height - chh) / 2;
+      chip.style.right = 'auto';
+      chip.style.left = Math.round(x) + 'px';
+      chip.style.top = Math.round(Math.max(6, y)) + 'px';
+      return true;
+    }
+
     // 恢复上次拖动的位置
+    var restored = false;
     try{
       var saved = JSON.parse(localStorage.getItem(POSKEY) || 'null');
       if(saved && typeof saved.x === 'number'){
         chip.style.left = Math.max(4, Math.min(saved.x, window.innerWidth - 110)) + 'px';
         chip.style.top  = Math.max(4, Math.min(saved.y, window.innerHeight - 44)) + 'px';
         chip.style.right = 'auto';
+        restored = true; userMoved = true;
       }
     }catch(e){}
+    if(!restored){ placeDefaultChip(); }
 
     chip.addEventListener('pointerdown', function(e){
       if(pop.classList.contains('show')){ return; }
@@ -1798,7 +2353,7 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
       clearTimeout(dragTimer); dragTimer = null;
       chip.classList.remove('dragging');
       if(dragging){
-        dragging = false;
+        dragging = false; userMoved = true;
         try{ localStorage.setItem(POSKEY, JSON.stringify({ x: chip.offsetLeft, y: chip.offsetTop })); }catch(e){}
         return;
       }
@@ -1806,20 +2361,230 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
     });
     chip.addEventListener('pointercancel', function(){ clearTimeout(dragTimer); dragTimer = null; dragging = false; chip.classList.remove('dragging'); });
 
+    /* 折叠：设备信息 / 优化建议，默认收起，小屏才不会超出屏幕 */
+    var foldHeads = pop.querySelectorAll('.fps-fold-h');
+    for(var fi = 0; fi < foldHeads.length; fi++){
+      foldHeads[fi].addEventListener('click', function(){
+        var box = this.parentNode;
+        var open = box.classList.toggle('open');
+        this.setAttribute('aria-expanded', open ? 'true' : 'false');
+        placePanel();
+      });
+    }
+    var fpsX = document.getElementById('fpsX');
+    if(fpsX){ fpsX.addEventListener('click', closePop); }
+
     document.getElementById('fpsClose').addEventListener('click', closePop);
-    document.getElementById('fpsBoost').addEventListener('click', function(){
-      state.glass = 'off'; state.anim = 'off';
+    var TURBO_KEY = 'mmlm_turbo';
+    var boostBtn = document.getElementById('fpsBoost');
+    function turboOn(){ return document.documentElement.classList.contains('turbo'); }
+    function setTurbo(on){
+      root.classList.toggle('turbo', on);
+      root.classList.toggle('perf-low', on || perfLow);
+      try{ if(on){ localStorage.setItem(TURBO_KEY, '1'); } else { localStorage.removeItem(TURBO_KEY); } }catch(e){}
+      if(boostBtn){ boostBtn.textContent = on ? '已提到最流畅 ✓' : '一键提到最流畅'; }
+    }
+    if(boostBtn){ boostBtn.addEventListener('click', function(){
+      /* 能省的全省：玻璃关、动画关、透明度 0、大模糊背景停、阴影和位移全去掉 */
+      state.glass = 'off';
+      state.anim = 'off';
+      state.glassAlpha = 0;
+      state.speed = 'fast';
       applySettings(); save();
-      low = 999; samples = [];
+      setTurbo(true);
+      try{ localStorage.removeItem('mmlm_maxfx'); }catch(e){}
+      root.classList.remove('maxfx');
+      fxStop();
+      var mBtn = document.getElementById('fpsMax');
+      if(mBtn){ mBtn.textContent = '最大性能模式 🚀'; }
+      low = 999; samples = []; peak = 0;
       openPop();
-    });
+      /* 过一会儿再看一眼，还是不够就再压一层：彻底停掉胶囊自身的动画 */
+      setTimeout(function(){
+        if(pop.classList.contains('show')){ paint(); }
+      }, 1200);
+    }); }
+
+    /* 满血特效：液态玻璃 / 动画 / 圆角 全部开启并拉满，胶囊加流光动画和 🚀 图标 */
+    var MAXFX_KEY = 'mmlm_maxfx';
+    function maxfxOn(){ return document.documentElement.classList.contains('maxfx'); }
+    function setMaxfx(on){
+      root.classList.toggle('maxfx', on);
+      if(on){ fxN = 10; alertEndAt = 0; fxStart(); warmDownloads(); } else { fxStop(); }
+      try{ if(on){ localStorage.setItem(MAXFX_KEY, '1'); } else { localStorage.removeItem(MAXFX_KEY); } }catch(e){}
+    }
+    var maxBtn = document.getElementById('fpsMax');
+    function paintMaxBtn(){ if(maxBtn){ maxBtn.textContent = maxfxOn() ? '已全开最大 ✓' : '最大性能模式 🚀'; } }
+    if(maxBtn){ maxBtn.addEventListener('click', function(){
+      if(maxfxOn()){
+        setMaxfx(false);
+        paintMaxBtn();
+        openPop();
+        return;
+      }
+      state.glass = 'on';
+      state.anim = 'on';
+      state.round = 100;
+      state.glassAlpha = 100;
+      state.speed = 'normal';
+      applySettings(); save();
+      document.documentElement.classList.remove('perf-low');
+      try{ localStorage.removeItem('mmlm_maxperf'); }catch(e){}
+      setMaxfx(true);
+      low = 999; samples = []; peak = 0;
+      paintMaxBtn();
+      openPop();
+    }); paintMaxBtn(); }
+
+    /* ---- 低帧率救援条：<5 帧弹一次，3 秒倒计时，之后隔 20 秒才再弹 ---- */
+    var alertEl = document.getElementById('fpsAlert');
+    var alertMsg = document.getElementById('fpsAlertMsg');
+    var alertOpen = false, alertCd = 0, alertEndAt = 0;
+    var ALERT_GAP = 20000, ALERT_SEC = 3;
+    function hideAlert(){
+      if(!alertOpen) return;
+      alertOpen = false;
+      if(alertEl) alertEl.classList.remove('show');
+      alertEndAt = Date.now();
+      if(alertCd){ clearInterval(alertCd); alertCd = 0; }
+    }
+    function showAlert(){
+      if(alertOpen || !alertEl) return;
+      alertOpen = true;
+      alertEl.classList.add('show');
+      var left = ALERT_SEC;
+      function paintCd(){
+        var shown = cur || parseInt((num.textContent || '').replace(/\D/g, ''), 10) || 0;
+        if(alertMsg) alertMsg.textContent = '当前 ' + shown + ' 帧 · ' + left + ' 秒后自动关闭';
+      }
+      paintCd();
+      alertCd = setInterval(function(){
+        left--;
+        if(left <= 0){ hideAlert(); return; }
+        paintCd();
+      }, 1000);
+    }
+    function lowFpsWatch(){
+      if(!document.documentElement.classList.contains('maxfx') || turboOn()){ hideAlert(); return; }
+      if(alertOpen) return;
+      if(Date.now() - alertEndAt < ALERT_GAP) return;
+      var a = samples.slice(-2);
+      if(a.length < 2) return;
+      if((a[0] + a[1]) / 2 < 5){ showAlert(); }
+    }
+    setInterval(lowFpsWatch, 1200);
+    var alertGo = document.getElementById('fpsAlertGo');
+    if(alertGo){ alertGo.addEventListener('click', function(){
+      hideAlert();
+      alertEndAt = Date.now() + 300000;      /* 已经优化过了，5 分钟内不再打扰 */
+      var bb = document.getElementById('fpsBoost');
+      if(bb) bb.click();
+    }); }
+
+    /* ---- 性能模式：站内下载提速（Range 分段并发 + 提前预热） ---- */
+    var DL_SEL = 'a[href^="downloads/"]';
+    function dlLinks(){ return Array.prototype.slice.call(document.querySelectorAll(DL_SEL)); }
+    function warmDownloads(){
+      dlLinks().forEach(function(a){
+        if(a.dataset.warm) return;
+        a.dataset.warm = '1';
+        try{ fetch(a.href, { cache:'force-cache' }).catch(function(){}); }catch(e){}
+      });
+    }
+    function segFetch(url, from, to){
+      return fetch(url, { headers:{ 'Range':'bytes=' + from + '-' + to }, cache:'no-store' }).then(function(r){
+        if(r.status !== 206) throw new Error('不支持分段');
+        return r.arrayBuffer();
+      });
+    }
+    function fastDownload(link){
+      var url = link.href;
+      var label = link.querySelector('.dl-go');
+      var oldTxt = label ? label.textContent : '';
+      if(label) label.textContent = '加速下载中…';
+      var t0 = Date.now();
+      return fetch(url, { method:'HEAD', cache:'no-store' }).then(function(r){
+        var len = parseInt(r.headers.get('content-length') || '0', 10);
+        var ranges = (r.headers.get('accept-ranges') || '').toLowerCase();
+        if(!len || ranges.indexOf('bytes') < 0) throw new Error('服务器不支持分段');
+        var parts = Math.min(4, Math.max(2, Math.ceil(len / 8192)));   /* 小文件也切 4 段并发 */
+        var chunk = Math.ceil(len / parts), jobs = [], i;
+        for(i = 0; i < parts; i++){
+          var from = i * chunk, to = Math.min(len - 1, from + chunk - 1);
+          jobs.push(segFetch(url, from, to));
+        }
+        return Promise.all(jobs).then(function(bufs){
+          var got = 0, k;
+          for(k = 0; k < bufs.length; k++){ got += bufs[k].byteLength; }
+          if(got !== len) throw new Error('分段大小对不上');
+          var blob = new Blob(bufs, { type:'application/java-archive' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = url.split('/').pop();
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000);
+          if(label){
+            label.textContent = '已下载 · ' + parts + ' 段并发 · ' + Math.max(1, Date.now() - t0) + 'ms ↓';
+            setTimeout(function(){ label.textContent = oldTxt; }, 3000);
+          }
+        });
+      }).catch(function(){
+        if(label) label.textContent = oldTxt;
+        location.href = url;          /* 加速失败就走原来的普通下载 */
+      });
+    }
+    document.addEventListener('click', function(e){
+      var a = e.target && e.target.closest ? e.target.closest(DL_SEL) : null;
+      if(!a || !maxfxOn() || turboOn()) return;
+      if(location.protocol !== 'http:' && location.protocol !== 'https:') return;
+      e.preventDefault();
+      fastDownload(a);
+    }, true);
+
+    /* ---- 胶囊进场动画：切页面时跟首页内容一样淡入上浮 ---- */
+    var chipInT = 0;
+    function chipInPlay(){
+      if(state.chipSpeed === 'off'){
+        chip.classList.remove('chip-in');
+        if(chipInT){ clearTimeout(chipInT); chipInT = 0; }
+        return;
+      }
+      var sp = parseFloat(getComputedStyle(root).getPropertyValue('--cspd'));
+      if(isNaN(sp) || sp <= 0) return;
+      chip.classList.remove('chip-in');
+      void chip.offsetWidth;
+      chip.classList.add('chip-in');
+      if(chipInT) clearTimeout(chipInT);
+      chipInT = setTimeout(function(){
+        chip.classList.remove('chip-in');
+        chipInT = 0;
+      }, 900 * sp + 260);
+    }
+    document.addEventListener('chipin', chipInPlay);
+    setTimeout(chipInPlay, 260);      /* 第一次进站也来一下 */
+
+    /* 设置里调面板速度时：打开并重播一次详情面板 */
+    function popReplay(){
+      var wasOpen = pop.classList.contains('show');
+      if(wasOpen){ pop.classList.remove('show'); void pop.offsetWidth; }
+      openPop();
+      if(!wasOpen){
+        var sp = parseFloat(getComputedStyle(root).getPropertyValue('--pspd')) || 1;
+        setTimeout(function(){ if(pop.classList.contains('show')) closePop(); }, 1500 * Math.max(1, sp) + 500);
+      }
+    }
+    document.addEventListener('panelpreview', popReplay);
+
     document.addEventListener('click', function(e){
       if(!pop.classList.contains('show')) return;
       if(pop.contains(e.target) || chip.contains(e.target)) return;
       closePop();
     });
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closePop(); });
-    window.addEventListener('resize', function(){ if(pop.classList.contains('show')) placePanel(); });
+    window.addEventListener('resize', function(){
+      if(pop.classList.contains('show')) placePanel();
+      if(!userMoved){ placeDefaultChip(); }
+    });
   })();
 
   var glassRange = document.getElementById('glassRange');
@@ -1828,6 +2593,14 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
       state.glassAlpha = parseInt(glassRange.value, 10) || 0;
       if(state.glass !== 'on'){ state.glass = 'on'; }
       save(); applySettings();
+    });
+  }
+
+  var fxRange = document.getElementById('fxRange');
+  if(fxRange){
+    fxRange.addEventListener('input', function(){
+      state.fxLevel = parseInt(fxRange.value, 10) || 0;
+      save(); applyFxLevel();
     });
   }
 
@@ -1879,6 +2652,11 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
   var nClose = document.getElementById('noticeClose');
   var nBody = notice ? notice.querySelector('.notice-body') : null;
 
+  var nHide = document.getElementById('noticeHide');
+  var NOTICE_HIDE_KEY = 'mmlm_notice_hide';
+  function noticeHidden(){ try{ return localStorage.getItem(NOTICE_HIDE_KEY) === '1'; }catch(e){ return false; } }
+  function setNoticeHidden(on){ try{ if(on){ localStorage.setItem(NOTICE_HIDE_KEY, '1'); } else { localStorage.removeItem(NOTICE_HIDE_KEY); } }catch(e){} }
+
   var cdEl = document.getElementById('cd');
   var cdTimer = null;
 
@@ -1922,6 +2700,7 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
     nClose.style.display = gate ? 'none' : '';
     nNo.style.display = gate ? '' : 'none';
     nOk.textContent = gate ? '同意并继续' : '我已阅读';
+    if(nHide){ nHide.checked = noticeHidden(); }
     if(gate){
       startCountdown(5);
       if(nMsg) nMsg.textContent = '请先读一遍，5 秒后可以点同意。';
@@ -1941,17 +2720,78 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
   }
   if(nOk){ nOk.addEventListener('click', function(){
     if(nOk.disabled) return;
+    if(nHide){ setNoticeHidden(nHide.checked); }
     closeNotice();
   }); }
   if(nNo){ nNo.addEventListener('click', function(){ exitSite(nNo); }); }
-  if(nClose){ nClose.addEventListener('click', closeNotice); }
+  if(nClose){ nClose.addEventListener('click', function(){
+    if(nHide){ setNoticeHidden(nHide.checked); }
+    closeNotice();
+  }); }
   var reOpen = document.getElementById('openNotice');
   if(reOpen){ reOpen.addEventListener('click', function(){ openNotice(false); }); }
 
   /* ---------- 新版本提示：同意声明后再弹，点重启才换成新版 ---------- */
-  var SITE_VERSION = 'v12.21-18';
+  var SITE_VERSION = 'v12.21-30';
   var SEEN_KEY = 'mmlm_seen_version';
   var CHANGE_LOG = {
+    'v12.21-30': [
+      '详情面板慢了整整一档：标准从 0.42 秒放到 0.52 秒，慢档直接放到 1.66 秒',
+      '选「关闭」就真的零动画：面板和里面每一块都不再有任何过渡，点一下立刻完整出现',
+      '顺手修掉面板弹出的位置跳变：现在先算好位置再显示，不会先闪一下再挪过去'
+    ],
+    'v12.21-29': [
+      '点胶囊弹出来的详情面板改成像首页那样「一层层显示完」：面板淡入上浮 + 内容依次落下',
+      '设置里加「详情面板显示速度」：慢 / 标准 / 快 / 关闭，跟胶囊、全站动画完全分开调'
+    ],
+    'v12.21-28': [
+      '胶囊进场动作放大了一档：从下往上 26px、先缩到 0.86 再弹回 1.03，看得清了',
+      '省电模式和系统「减弱动态效果」都不再吃掉胶囊这一个动作',
+      '在设置里点慢 / 标准 / 快，胶囊当场就播一遍给你看，不用切页面试'
+    ],
+    'v12.21-27': [
+      'FPS 胶囊也有进场动作了：切页面回来时跟首页内容一样从下往上淡入',
+      '设置里多了「胶囊动画速度」，慢 / 标准 / 快 / 关闭，跟全站动画速度分开调'
+    ],
+    'v12.21-26': [
+      '性能模式里帧率掉到 5 帧以下会弹救援条：点绿色「一键优化」直接进最流畅模式，不点就 3 秒倒计时自动关，20 秒后还卡才再弹一次',
+      '性能模式的特效整体收敛了一档：光斑变小变少、彗星变细、扫描带变窄，不再糊屏',
+      '设置里多了「性能模式特效显示度」滑块，0 到 100 自己定；拉到 0 就只剩胶囊',
+      '性能模式下站内下载改成 4 段并发（Range 分段）+ 提前预热缓存，下载更快'
+    ],
+    'v12.21-25': [
+      '胶囊的时间改成每秒对一次，不会再慢一分钟；电量一秒一刷，读不到的设备显示 --',
+      '满血模式又加了四层屏幕特效：边缘霓虹呼吸、漂浮星点、扫描光带、两道彗星划过',
+      '「一键提到最流畅」压到底了：动画、过渡、阴影、文字发光、背景模糊、滚动平滑全停，帧率能拉多高拉多高'
+    ],
+    'v12.21-24': [
+      '首页版本号下面直接放了「检查更新」，不用再进设置里点，查完结果就显示在按钮旁边',
+      '满血模式的胶囊会显示现在几点 + 电池还剩多少（读不到电量的设备只显示时间）',
+      '满血模式加了压力阀：实时盯帧率，自动加/减光斑层数，把帧率压到 23 帧附近'
+    ],
+    'v12.21-23': [
+      '满血消息的胶囊更好看：外圈旋转光环 + 光泽扫过 + 数字流光渐变 + 图标闪星 + 绿点呼吸',
+      '「一键提到最流畅」真往 60 帧压：玻璃关、动画关、大模糊背景停、卡片阴影和悬停位移全去掉'
+    ],
+    'v12.21-22': [
+      '「最大性能模式 🚀」改成满血特效：液态玻璃、切换动画全部开启，圆角拉到 100%，玻璃拉到最实',
+      '开了满血后，FPS 胶囊右边多一个 🚀 性能图标，胶囊带流光 + 呼吸光晕 + 数字脉动',
+      '再点一次按钮就退出满血；手动关掉玻璃 / 动画 / 圆角不到 100，也会自动退出'
+    ],
+    'v12.21-21': [
+      'FPS 面板加了「最大性能模式 🚀」：液态玻璃、切换动画、背景漂移彩光一起关掉，帧率能拉多高拉多高',
+      '面板里的设备信息会显示当前是否处于最大性能模式',
+      '帧率胶囊的默认位置改到 MmLM 和「获取模组」中间，拖过之后还是记你自己的位置'
+    ],
+    'v12.21-20': [
+      'FPS 面板改成折叠式：默认只显示大数字和结论，设备信息 / 优化建议点开才展开，小屏也放得下',
+      '展开后按真实高度自动定位，上下都放不下时贴顶并内部滚动，不会再超出屏幕',
+      '设备信息多了一行「峰值」，帧率读数本身不封顶，实测多少显示多少'
+    ],
+    'v12.21-19': [
+      '声明页加了「以后进站不再显示」勾选框：勾上就真的不再弹，没勾就每次进站都弹',
+      '勾选状态存在这台设备里，想取消就去设置 ▸ 免责声明 ▸ 查看，取消勾选再关掉'
+    ],
     'v12.21-18': [
       '仓库改名成 MmLM-jian-Mod 也能用了：页脚 GitHub 链接和检查更新都跟着网址自动认仓库',
       '「检查更新」更稳了：本站线路被挡（HTTP 403）会自动换 raw / jsDelivr 再读',
@@ -2002,10 +2842,13 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
   function pendingUpdate(){ var seen = seenVersion(); return !!seen && seen !== SITE_VERSION; }
 
   function setCheck(text, cls){
-    var el = document.getElementById('updState');
-    if(!el) return;
-    el.textContent = text;
-    el.className = cls || '';
+    var ids = ['updState', 'homeUpdState'], i, el;
+    for(i = 0; i < ids.length; i++){
+      el = document.getElementById(ids[i]);
+      if(!el) continue;
+      el.textContent = text;
+      el.className = (ids[i] === 'homeUpdState' ? 'upd-note ' : '') + (cls || '');
+    }
   }
 
   function cmpVer(a, b){
@@ -2062,7 +2905,7 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
   }
   var REPO = GH_USER + '/' + repoSlug();
   var BRANCH = 'main';
-  var SITE_BUILD = '2026-12-21T23:25+08:00';   /* 这一版打包的时间，用来跟 GitHub 上的提交时间比 */
+  var SITE_BUILD = '2026-12-22T14:45+08:00';   /* 这一版打包的时间，用来跟 GitHub 上的提交时间比 */
 
   function grabVersion(url){
     return fetch(url, { cache:'no-store', credentials:'omit' }).then(function(r){
@@ -2115,16 +2958,18 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
     return (d.getMonth() + 1) + '-' + d.getDate() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
   }
 
-  function endCheck(){ checkBtn.disabled = false; checkBtn.textContent = '检查更新'; }
+  function endCheck(btn){
+    if(btn){ btn.disabled = false; btn.textContent = '检查更新'; }
+  }
 
-  function doCheck(){
-    if(!checkBtn) return;
+  function doCheck(btn){
+    if(!btn) return;
     if(location.protocol === 'file:'){
       setCheck('本地双击打开的文件查不到线上，先传到 GitHub Pages 再点', 'warn');
       return;
     }
-    checkBtn.disabled = true;
-    checkBtn.textContent = '检查中…';
+    btn.disabled = true;
+    btn.textContent = '检查中…';
     setCheck('正在读线上的版本号…');
 
     firstOk(sourceList())
@@ -2159,9 +3004,12 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
           setCheck('检查失败：' + (err && err.message ? err.message : '网络不通') + '，可能没网或被网络挡了', 'warn');
         });
       })
-      .then(endCheck, endCheck);
+      .then(function(){ endCheck(btn); }, function(){ endCheck(btn); });
   }
-  if(checkBtn){ checkBtn.addEventListener('click', doCheck); }
+  if(checkBtn){ checkBtn.addEventListener('click', function(){ doCheck(checkBtn); }); }
+  var homeCheck = document.getElementById('homeCheckUpd');
+  if(homeCheck){ homeCheck.addEventListener('click', function(){ doCheck(homeCheck); }); }
+  /* 点首页的按钮时，设置页那份文字也同步，反过来也一样 */
 
   /* 页脚、首页的 GitHub 链接也改成当前仓库 */
   (function(){
@@ -2185,7 +3033,12 @@ html.perf-low .view.is-active,html.perf-low .mbtn,html.perf-low .home-title{anim
   if(h && document.getElementById(h)){ current = h; }
   else if(state.remember === 'on' && state.last && document.getElementById(state.last)){ current = state.last; }
   show(current, false);
-  openNotice(true);
+  if(noticeHidden()){
+    /* 勾过“不再显示”：这次就不弹了，但如果有新版本还是要提醒 */
+    if(pendingUpdate()){ setTimeout(showUpdate, 420); }
+  }else{
+    openNotice(true);
+  }
   window.addEventListener('load', placePill);
   window.addEventListener('resize', placePill);
 })();
