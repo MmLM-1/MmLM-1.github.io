@@ -12,9 +12,10 @@ html.light,html[data-theme="light"]{color-scheme:only light;--bg:#f2f6fa;--head-
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg);overflow-x:hidden}
 body{margin:0;min-height:100dvh;min-height:100vh;overflow-x:clip;position:relative;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;transition:background .4s,color .4s;}
-body::before{content:"";position:fixed;inset:-20% -10% auto -10%;height:70vh;z-index:0;pointer-events:none;background:radial-gradient(46% 52% at 22% 18%,rgba(53,211,154,.16),transparent 70%), radial-gradient(42% 48% at 78% 8%,rgba(74,168,255,.17),transparent 72%), radial-gradient(60% 46% at 6% 92%,rgba(74,168,255,.10),transparent 78%);filter:blur(10px);animation:drift 18s ease-in-out infinite alternate;}
+body::before{content:"";position:fixed;inset:-30% -10% auto -10%;height:135vh;z-index:0;pointer-events:none;background:radial-gradient(46% 52% at 22% 18%,rgba(53,211,154,.13),rgba(53,211,154,.055) 34%,rgba(53,211,154,.018) 60%,rgba(53,211,154,0) 92%), radial-gradient(42% 48% at 78% 8%,rgba(74,168,255,.14),rgba(74,168,255,.06) 34%,rgba(74,168,255,.02) 60%,rgba(74,168,255,0) 94%), radial-gradient(60% 46% at 6% 92%,rgba(74,168,255,.085),rgba(74,168,255,.036) 36%,rgba(74,168,255,.012) 62%,rgba(74,168,255,0) 95%);animation:drift 18s ease-in-out infinite alternate;}
 html.light body{background:#f2f6fa!important;color:#101c28!important}
 html.light body::before{opacity:.45}
+
 @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(0,26px,0) scale(1.06)}}
 .wrap{position:relative;z-index:1;width:100%;max-width:1080px;margin:0 auto;padding:0 22px 26px;display:flex;flex-direction:column;flex:1 1 auto}
 header{position:sticky;top:8px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:8px 14px 0;padding:12px 16px;border-radius:calc(22px * var(--rs));background:var(--head-bg);border:1px solid var(--line-soft);box-shadow:0 8px 24px -16px rgba(0,0,0,.5);transition:background .4s,border-color .4s;}
@@ -120,6 +121,11 @@ h2{font-size:18.5px;margin:40px 0 6px;letter-spacing:.2px}
 .dl-card.here .badge{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
 .dl-card:hover{transform:translateY(-4px);border-color:var(--accent-line)}
 .dl-card.alt::after{background:radial-gradient(circle,rgba(74,168,255,.20),transparent 68%)}
+.dl-card.soon{cursor:default;border-style:dashed}
+.dl-card.soon:hover{transform:none;border-color:var(--line)}
+.dl-card.soon .dl-go{color:var(--muted);font-weight:600}
+.dl-card.soon .badge{color:var(--muted)}
+.dl-card.soon::after{opacity:.45}
 .dl-card.alt:hover{border-color:rgba(74,168,255,.44)}
 .dl-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
 .dl-name{font-size:17px;font-weight:700;letter-spacing:.2px}
@@ -143,8 +149,9 @@ tr:last-child td{border-bottom:0}
 .spon h3{font-size:15px;margin:0 0 4px;font-weight:600}
 .spon p{margin:0;font-size:12.8px;color:var(--muted)}
 .set{margin-top:18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);overflow:hidden}
-.set-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:19px 20px;border-bottom:1px solid var(--line-soft);}
-.set-row:last-child{border-bottom:0}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:19px 20px;position:relative}
+.set-row::after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:1px;background:var(--line-soft);pointer-events:none}
+.set-row:last-child::after{display:none}
 .set-row h3{margin:0;font-size:15px;font-weight:600}
 .set-row p{margin:2px 0 0;font-size:12.6px;color:var(--muted)}
 .seg{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--inset);border:1px solid var(--line);flex:none}
@@ -407,9 +414,9 @@ details.faq p{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.8}
   .btn-main,.btn-sub{padding:10px 14px;font-size:13.5px}
   .cd{min-width:50px;height:34px;font-size:12px}
 }
-html.glass{--glass-rgb:10,16,24;--glass-a:.30;--glass-rim:linear-gradient(140deg,rgba(255,255,255,.85),rgba(255,255,255,.18) 22%,rgba(255,255,255,0) 46%,rgba(255,255,255,.10) 68%,rgba(255,255,255,.62));--glass-edge:rgba(255,255,255,.20);--glass-sh:0 22px 48px -14px rgba(0,0,0,.62),0 3px 10px rgba(0,0,0,.22);--glass-top:rgba(255,255,255,.62);}
+html.glass{--arc-a:color-mix(in srgb,var(--accent) 21%,transparent);--arc-a2:color-mix(in srgb,var(--accent) 8%,transparent);--arc-b:color-mix(in srgb,var(--blue) 24%,transparent);--arc-b2:color-mix(in srgb,var(--blue) 9%,transparent);--glass-rgb:10,16,24;--glass-a:.30;--glass-rim:linear-gradient(140deg,rgba(255,255,255,.85),rgba(255,255,255,.18) 22%,rgba(255,255,255,0) 46%,rgba(255,255,255,.10) 68%,rgba(255,255,255,.62));--glass-edge:rgba(255,255,255,.20);--glass-sh:0 22px 48px -14px rgba(0,0,0,.62),0 3px 10px rgba(0,0,0,.22);--glass-top:rgba(255,255,255,.62);}
 html.glass.light{--glass-rgb:255,255,255;--glass-a:.52;--glass-rim:linear-gradient(140deg,rgba(255,255,255,1),rgba(255,255,255,.55) 22%,rgba(255,255,255,.15) 46%,rgba(255,255,255,.55) 70%,rgba(255,255,255,1));--glass-edge:rgba(255,255,255,.9);--glass-sh:0 18px 40px -14px rgba(15,30,45,.26),0 2px 8px rgba(15,30,45,.10);--glass-top:rgba(255,255,255,.95);}
-html.glass body{background-image:radial-gradient(46% 52% at 12% 16%,var(--accent-line),transparent 72%), radial-gradient(50% 56% at 88% 10%,var(--blue-line),transparent 74%), radial-gradient(58% 52% at 78% 94%,var(--accent-line),transparent 76%), radial-gradient(52% 50% at 22% 100%,var(--blue-line),transparent 74%);background-repeat:no-repeat;background-size:100% 100%;}
+html.glass body{background-image:radial-gradient(50% 56% at 12% 16%,var(--arc-a),var(--arc-a2) 36%,transparent 94%), radial-gradient(54% 60% at 88% 10%,var(--arc-b),var(--arc-b2) 36%,transparent 95%), radial-gradient(62% 56% at 78% 94%,var(--arc-a),var(--arc-a2) 36%,transparent 96%), radial-gradient(58% 54% at 22% 100%,var(--arc-b),var(--arc-b2) 36%,transparent 95%);background-repeat:no-repeat;background-size:100% 100%;}
 html.glass .mbtn,
 html.glass .mod-card,
 html.glass .card,
@@ -555,6 +562,41 @@ html.turbo body::before,html.turbo .fx-deco,html.turbo #fxCanvas{display:none !i
 html.turbo header{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background:var(--bg) !important}
 html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:currentColor !important;color:var(--text) !important}
 @media (prefers-reduced-motion: reduce){#fxCanvas{display:none}}
+
+/* ================= 新手指南 ================= */
+.tour{position:fixed;inset:0;z-index:150;display:none}
+.tour.show{display:block;animation:tourFade calc(.34s * var(--spd)) ease both}
+@keyframes tourFade{from{opacity:0}to{opacity:1}}
+@keyframes tourTipIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes tourPop{0%{transform:scale(.8);opacity:0}55%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes tourBreath{0%,100%{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.42),0 0 0 1px rgba(0,0,0,.25),0 0 0 0 rgba(53,211,154,0)}50%{box-shadow:inset 0 0 0 2px rgba(255,255,255,.72),0 0 0 1px rgba(0,0,0,.25),0 0 28px -4px rgba(53,211,154,.5)}}
+.tour-mask{position:absolute;inset:0;pointer-events:none}
+.tour-mask i{position:absolute;display:block;left:0;top:0;width:0;height:0;background:rgba(4,8,12,.62);transition:left .34s cubic-bezier(.22,.75,.3,1),top .34s cubic-bezier(.22,.75,.3,1),width .34s cubic-bezier(.22,.75,.3,1),height .34s cubic-bezier(.22,.75,.3,1)}
+.tour-hole{position:absolute;left:0;top:0;width:0;height:0;border-radius:calc(12px * var(--rs));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45),0 0 0 1px rgba(0,0,0,.25);animation:tourBreath calc(2.8s * var(--spd)) ease-in-out infinite;pointer-events:none;transition:left .34s cubic-bezier(.22,.75,.3,1),top .34s cubic-bezier(.22,.75,.3,1),width .34s cubic-bezier(.22,.75,.3,1),height .34s cubic-bezier(.22,.75,.3,1)}
+.tour-tip{position:absolute;z-index:2;width:min(340px,calc(100vw - 28px));padding:15px 17px 13px;border-radius:calc(16px * var(--rs));overflow:hidden;border:1.5px solid transparent;background:linear-gradient(100deg,var(--tour-bg,#0d141c) 0%,var(--tour-bg2,#13241d) 35%,var(--tour-bg2,#13241d) 65%,var(--tour-bg,#0d141c) 100%) padding-box,conic-gradient(from -35deg,var(--accent),var(--accent-line) 14%,var(--accent-lighter) 20%,var(--blue-2) 26%,var(--accent-line) 34%,var(--accent-soft) 62%,var(--accent) 78%,var(--accent-line) 90%,var(--accent) 100%) border-box;background-size:240% 100%,100% 100%;box-shadow:0 0 0 1px rgba(53,211,154,.14),0 0 36px -10px rgba(53,211,154,.5),0 20px 50px -20px rgba(0,0,0,.85);transition:left .3s cubic-bezier(.22,.75,.3,1),top .3s cubic-bezier(.22,.75,.3,1);animation:tourTipIn calc(.34s * var(--spd)) cubic-bezier(.22,.75,.3,1) both,chipFlow2 4.5s linear infinite}
+.tour-tip::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.12) 48%,transparent 64%);background-size:260% 100%;mix-blend-mode:screen;animation:sheenSweep 3.8s ease-in-out infinite}
+html.perf-low .tour-tip,html.turbo .tour-tip,html.no-anim .tour-tip{animation:none !important}
+html.perf-low .tour-tip::after,html.turbo .tour-tip::after,html.no-anim .tour-tip::after{display:none}
+html.perf-low .tour-hole,html.turbo .tour-hole,html.no-anim .tour-hole{animation:none !important}
+.tour-step.pop{animation:tourPop calc(.42s * var(--spd)) cubic-bezier(.22,.75,.3,1) both}
+html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
+.tour-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.tour-step{font-size:11.5px;font-weight:700;letter-spacing:.03em;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);padding:2px 9px;border-radius:999px}
+.tour-x{font:inherit;font-size:12.5px;color:var(--muted);background:none;border:0;padding:2px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.tour-x:hover{color:var(--text)}
+.tour-tip h3{margin:0 0 6px;font-size:16px;line-height:1.4}
+.tour-tip p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.72}
+.tour-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.tour-foot button{font:inherit;font-size:13px;padding:7px 15px;border-radius:calc(9px * var(--rs));border:1px solid var(--line);background:var(--surface2);color:var(--text);cursor:pointer}
+.tour-foot button:hover{background:var(--inset)}
+.tour-next{background:var(--accent) !important;color:#04120c !important;border-color:transparent !important;font-weight:600}
+.tour-next:hover{filter:brightness(1.06)}
+.tour-prev[disabled]{opacity:.38;cursor:default}
+.tour.jump .tour-hole,.tour.jump .tour-mask i,.tour.jump .tour-tip{transition:none !important}
+@media (max-width:640px){
+  .tour-tip{left:12px !important;right:12px;width:auto;top:auto !important;bottom:14px}
+  .tour.tip-top .tour-tip{top:calc(14px + env(safe-area-inset-top)) !important;bottom:auto !important}
+}
 </style>
 </head>
 <body data-view="home">
@@ -636,8 +678,8 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
         </button>
       </div>
 
-      <p class="home-foot">Mod 首页　·　<a href="https://github.com/MmLM-1/MmLM-jian-" target="_blank" rel="noopener">GitHub</a></p>
-      <p class="home-ver"><i></i>网站版本 <b>v12.22-47</b></p>
+      <p class="home-foot">Mod 首页　·　<a href="https://github.com/MmLM-1/MmLM-1.github.io" target="_blank" rel="noopener">GitHub</a></p>
+      <p class="home-ver"><i></i>网站版本 <b>v12.23-02</b></p>
       <div class="home-upd">
         <button id="homeCheckUpd">检查更新</button>
         <button id="homeDiag">外观诊断</button>
@@ -676,7 +718,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
       </button>
     </div>
 
-    <p class="sub" style="margin-top:22px">点进去就能直接下载 jar，不用再跳 Modrinth。刷新 = 重新载入这个页面，看版本号有没有变。</p>
+    <p class="sub" style="margin-top:22px">点进去就能直接下载 jar，不用跳第三方站点。刷新 = 重新载入这个页面，看版本号有没有变。</p>
   </section>
 
 <section class="view" id="mod-quietcmd" role="tabpanel">
@@ -690,11 +732,11 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
         <p class="dl-desc">点一下就下，不用跳走。28 KB · Fabric 1.20+ 通用 · SHA-1 <b>6867fba6…</b></p>
         <div class="dl-go">下载 QuietCmd-1.3.5.jar ↓</div>
       </a>
-      <a class="dl-card" href="https://modrinth.com/mod/quietcmd" target="_blank" rel="noopener">
-        <div class="dl-top"><span class="dl-name">Modrinth</span><span class="badge">备用</span></div>
-        <p class="dl-desc">PCL2 的「下载 → Mod」也是从这儿取的文件。</p>
-        <div class="dl-go">前往 Modrinth →</div>
-      </a>
+      <div class="dl-card soon" aria-disabled="true">
+        <div class="dl-top"><span class="dl-name">Modrinth</span><span class="badge">即将上架</span></div>
+        <p class="dl-desc">项目还在审核，过审后这里会变成第二个下载入口，PCL2 的「下载 → Mod」也能直接搜到。现在先用左边那张站内直下。</p>
+        <div class="dl-go">审核中，暂时点不了</div>
+      </div>
     </div>
 
     <h2>六个核心机制</h2>
@@ -1074,7 +1116,11 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
         <button class="btn-sub" id="openNotice">查看</button>
       </div>
       <div class="set-row">
-        <div><h3>检查更新</h3><p id="updState">当前版本 v12.22-47</p></div>
+        <div><h3>新手教程</h3><p>回到首页，带你看一遍：在哪下模组、怎么开性能模式、胶囊怎么拖</p></div>
+        <button class="btn-sub" id="tourStart">开始</button>
+      </div>
+      <div class="set-row">
+        <div><h3>检查更新</h3><p id="updState">当前版本 v12.23-02</p></div>
         <button class="btn-sub" id="checkUpd">检查更新</button>
       </div>
     </div>
@@ -1088,7 +1134,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
 
   <footer>
     <span>Mod 首页</span>
-    <span><a href="https://github.com/MmLM-1/MmLM-jian-" target="_blank" rel="noopener">GitHub</a>　·　<a href="https://modrinth.com/mod/quietcmd" target="_blank" rel="noopener">Modrinth</a>　·　<a href="LICENSE.txt" target="_blank" rel="noopener">ARR 许可证</a>　·　<b style="color:var(--muted);font-weight:400">v12.22-47</b></span>
+    <span><a href="https://github.com/MmLM-1/MmLM-1.github.io" target="_blank" rel="noopener">GitHub</a>　·　<a href="https://modrinth.com/user/jian661429" target="_blank" rel="noopener">Modrinth</a>　·　<a href="LICENSE.txt" target="_blank" rel="noopener">ARR 许可证</a>　·　<b style="color:var(--muted);font-weight:400">v12.23-02</b></span>
   </footer>
 </div>
 
@@ -1113,7 +1159,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
   <div class="upd-box">
     <div class="upd-top">
       <span class="upd-badge">新版本</span>
-      <h2 id="updTitle">网站更新到 <b id="updVer">v12.22-47</b></h2>
+      <h2 id="updTitle">网站更新到 <b id="updVer">v12.23-02</b></h2>
       <p id="updFrom">你上次看的是旧版，这次改了这些：</p>
     </div>
     <ul class="upd-list" id="updList"></ul>
@@ -1124,11 +1170,28 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
   </div>
 </div>
 
+<div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+  <div class="tour-mask" id="tourMask" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="tour-hole" id="tourHole"></div>
+  <div class="tour-tip" id="tourTip">
+    <div class="tour-head">
+      <span class="tour-step" id="tourStep">1 / 5</span>
+      <button class="tour-x" id="tourExit" type="button">退出教程</button>
+    </div>
+    <h3 id="tourTitle">新手指南</h3>
+    <p id="tourText"></p>
+    <div class="tour-foot">
+      <button class="tour-prev" id="tourPrev" type="button">上一步</button>
+      <button class="tour-next" id="tourNext" type="button">下一步</button>
+    </div>
+  </div>
+</div>
+
 <div class="notice" id="notice" role="dialog" aria-modal="true" aria-labelledby="nTitle">
   <div class="notice-box">
     <div class="notice-top">
       <h2 id="nTitle">免责声明 · 使用前请读一遍</h2>
-      <p>v12.22-47　·　本站全部内容和这里下载的每个模组都适用。往下滑看完，再决定同不同意（5 秒后按钮才能点）。</p>
+      <p>v12.23-02　·　本站全部内容和这里下载的每个模组都适用。往下滑看完，再决定同不同意（5 秒后按钮才能点）。</p>
     </div>
     <div class="notice-body">
       <h4>先看这一句</h4>
@@ -1139,8 +1202,8 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
       <ul>
         <li><b>一起做的：</b>Mokeidu（同为学生，参与本站和模组的开发）</li>
         <li><b>站内名字 / 游戏内名字：</b>MmLM_1（服务器里的房主名，QuietCmd 的豁免名单里就是它）</li>
-        <li><b>GitHub：</b>MmLM-1　·　仓库 MmLM-jian-</li>
-        <li><b>Modrinth：</b>jian661429　·　项目 quietcmd</li>
+        <li><b>GitHub：</b>MmLM-1　·　仓库 MmLM-1.github.io</li>
+        <li><b>Modrinth：</b>jian661429　·　项目 quietcmd（还在审核，没过之前搜不到）</li>
         <li><b>找我：</b>GitHub 上开 Issue 留言（最稳），或 Modrinth 项目页留言。<b>我不公开私人邮箱和住址</b>，也不做私人定制开发。</li>
       </ul>
       <p>本站不是商店、不是平台、没有客服、没有付费项目，模组也不收费。</p>
@@ -2584,9 +2647,38 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
   var reOpen = document.getElementById('openNotice');
   if(reOpen){ reOpen.addEventListener('click', function(){ openNotice(false); }); }
 
-  var SITE_VERSION = 'v12.22-47';
+  /* 版本号规则：v主.次-序号。序号写到 -30 就进位一次（v12.23-30 → v12.24-01），主号长期不动。 */
+  var SITE_VERSION = 'v12.23-02';
   var SEEN_KEY = 'mmlm_seen_version';
   var CHANGE_LOG = {
+    'v12.23-02': [
+      '站内 5 处 GitHub 链接换成改名后的新仓库 MmLM-1.github.io，点进去不会再被跳转一次',
+      'QuietCmd 那张 Modrinth 卡片先改成「即将上架」的占位：项目还没过审，原来点进去是 Project not found，现在直接标出来、点不了，免得白跑',
+      '页脚的 Modrinth 先指向作者页，关于页也注明了项目状态'
+    ],
+    'v12.23-01': [
+      '新手指南点「下一步」不再干等：原来切到「我的模组」那页要等半秒框才跳过去，现在点下去立刻就滑到目标，后面几帧只做微调',
+      '新手指南的卡片改成和 FPS 胶囊同一套观感：流动的描边、边框外一圈呼吸光、还有一道光每几秒横着扫过；框住目标的白框也会一呼一吸',
+      '版本号换成新规则：v主.次-序号，序号到 -30 自动进位（这一版是 v12.23-01，用到 -30 之后就是 v12.24-01）',
+      '性能模式 / 关掉动画时，上面这些流光会自动停掉，只留静态边框'
+    ],
+    'v12.22-50': [
+      '修好首页那条莫名其妙的斜线/弧线：顶上那层光晕原来只有 70% 屏高，渐变在屏幕中间被硬切了一刀，深色底上就显出一道边界；现在光晕铺满整屏让它自己淡到 0，边界没了',
+      '顺手把玻璃模式的整页底纹调柔（同样是深色底上会露出弧形分层），现在过渡是连续的一段，不再一刀切',
+      '设置页行与行之间的分隔线改成左右各内缩 20px、跟文字左对齐，不再从卡片这头直通到那头'
+    ],
+    'v12.22-49': [
+      '新手指南从 5 步扩到 8 步：加了「怎么刷新模组列表」「怎么检测版本更新」「怎么检测外观问题」三步，其中说清楚刷新是整页重载、会重新读版本号，不是下载按钮',
+      '导览加了动画：暗幕从被框的按钮往四周铺开、每步卡片上移淡入、编号弹一下，框跟着目标平滑移动',
+      '修好一个点不到的问题：手机上「退出教程」原来被右上角 FPS 胶囊压住，现在导览在最上层；被框住的胶囊照样看得见',
+      '暗幕重做：原来靠一个大范围阴影蒙层，有些位置蒙不全；现在换成四块独立遮罩，整屏都会变暗，只留被框的那个按钮亮着'
+    ],
+    'v12.22-48': [
+      '加了新手指南：第一次打开网站（同意免责声明之后、或者更新重启之后）会自动走一遍 5 步导览',
+      '导览会框出对应按钮，依次讲：在哪下模组、在哪赞助作者、在哪改外观、怎么开性能模式、胶囊怎么拖',
+      '每一步右上角都有「退出教程」，点一下立刻退出，之后不再自动弹出（按 Esc 也能退）',
+      '设置页加了「新手教程」按钮：点一下回首页并重新开始导览'
+    ],
     'v12.22-47': [
       '修好 QuietCmd 页「永远放行」那张卡：窄屏幕上长达标点串被撑出卡片，压在旁边卡片上，现在会自动断行',
       '下载入口只留两个：站内直下和 Modrinth，CurseForge 那条连同相关说明一起删掉'
@@ -2702,12 +2794,12 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
       if(seg) return seg;                       /* 项目站：/仓库名/ */
       return GH_USER + '.github.io';            /* 主页站：https://mmlm-1.github.io/ */
     }
-    if(/^localhost$|^127\.0\.0\.1$/.test(host)) return 'MmLM-jian-Mod';
-    return 'MmLM-jian-Mod';                     /* 绑了自定义域名时，想查更新就填 SITE_REPO */
+    if(/^localhost$|^127\.0\.0\.1$/.test(host)) return 'MmLM-1.github.io';
+    return 'MmLM-1.github.io';                  /* 绑了自定义域名时，想查更新就填 SITE_REPO */
   }
   var REPO = GH_USER + '/' + repoSlug();
   var BRANCH = 'main';
-  var SITE_BUILD = '2026-12-23T00:40+08:00';   /* 这一版打包的时间，用来跟 GitHub 上的提交时间比 */
+  var SITE_BUILD = '2026-12-24T00:26+08:00';   /* 这一版打包的时间，用来跟 GitHub 上的提交时间比 */
 
   function grabVersion(url){
     return fetch(url, { cache:'no-store', credentials:'omit' }).then(function(r){
@@ -2821,7 +2913,188 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
   closeNotice = function(){
     _closeNotice();
     if(pendingUpdate()){ setTimeout(showUpdate, 320); }
+    else { maybeTour(700); }
   };
+
+
+  /* ================= 新手指南 ================= */
+  var TOUR_KEY = 'mmlm_tour_done';
+  var tourEl   = document.getElementById('tour');
+  var holeEl   = document.getElementById('tourHole');
+  var maskEl   = document.getElementById('tourMask');
+  var maskPts  = maskEl ? [].slice.call(maskEl.querySelectorAll('i')) : [];
+  var tipEl    = document.getElementById('tourTip');
+  var tStepEl  = document.getElementById('tourStep');
+  var tTitleEl = document.getElementById('tourTitle');
+  var tTextEl  = document.getElementById('tourText');
+  var tNextEl  = document.getElementById('tourNext');
+  var tPrevEl  = document.getElementById('tourPrev');
+  var tExitEl  = document.getElementById('tourExit');
+  var tStartEl = document.getElementById('tourStart');
+  var tourIdx = 0, tourOn = false, tourT1 = null, tourT2 = null, tourT3 = null;
+
+  var TOUR_STEPS = [
+    { view:'home', sel:'[data-go="get"]', title:'① 在哪下载模组',
+      text:'点这张卡进「我的模组」，里面放着 QuietCmd 和 In-Game AI。再点一个进详情页，最上面写着「站内直下」的卡片点一下就开始下载——不用注册、不用跳走，文件就在这个站里。' },
+    { view:'get', sel:'#refreshBtn', title:'② 怎么刷新模组列表',
+      text:'列表右上角这个「刷新」是把整个页面重新载入一遍。你换了新 jar、或者刚看到新版本号，点它就能重新读一遍卡片上的版本和大小。它不是下载按钮，下载要点卡片本身。' },
+    { view:'home', sel:'[data-go="sponsor"]', title:'③ 在哪赞助作者',
+      text:'模组一直免费。想请作者喝瓶水就从这里进，微信、支付宝、爱发电三种方式。赞助不解锁任何功能，所有人功能完全一样。' },
+    { view:'home', sel:'[data-go="settings"]', title:'④ 在哪改外观',
+      text:'设置里能换深色 / 浅色、主题色、玻璃透明度、圆角，还有动画快慢和胶囊里显示什么。改完立刻生效，设置只存在你自己的浏览器里，换设备不跟着走。' },
+    { view:'home', sel:'#fpsChip', title:'⑤ 怎样开启性能模式',
+      text:'点右上角这个小胶囊，面板里第一项就是「最大性能模式 🚀」。开了会关掉光斑、模糊和胶囊流光，设备吃力时开它最有效；设置里的「性能模式特效显示度」还能再单独调低。' },
+    { view:'home', sel:'#fpsChip', title:'⑥ 胶囊位置怎么改',
+      text:'长按这个胶囊就能拖动，拖到顺手的位置松手，下次打开还在原处。如果拖出屏幕、卡在网页边上，下次打开会自动收回默认位置。轻点一下（不长按）是展开面板。' },
+    { view:'home', sel:'#homeCheckUpd', title:'⑦ 怎么检测版本更新',
+      text:'首页最下面这个「检查更新」会去线上比一次版本号：没更新会告诉你已是最新，发现线上有新版本就弹出更新框，点「重启网站继续」直接换成新版。设置页里也有同一个按钮。' },
+    { view:'home', sel:'#homeDiag', title:'⑧ 怎么检测外观问题',
+      text:'旁边这个「外观诊断」会逐项体检：浏览器强制深色、玻璃透明度、圆角、动画这些。页面颜色不对劲、玻璃发灰、看不清楚时点一下，它会指出哪一项有问题、给出改法。' }
+  ];
+
+  function tourDone(){ try{ return localStorage.getItem(TOUR_KEY) === '1'; }catch(e){ return true; } }
+  function markTourDone(){ try{ localStorage.setItem(TOUR_KEY, '1'); }catch(e){} }
+
+  function tourLayout(){
+    if(!tourOn || !holeEl) return;
+    var step = TOUR_STEPS[tourIdx];
+    var el = step ? document.querySelector(step.sel) : null;
+    if(!el) return;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var r = el.getBoundingClientRect();
+    var pad = 7;
+    var x = Math.max(4, Math.min(vw - 8, r.left - pad));
+    var y = Math.max(4, Math.min(vh - 8, r.top - pad));
+    var w = Math.max(24, Math.min(vw - x - 4, r.width + pad * 2));
+    var h = Math.max(24, Math.min(vh - y - 4, r.height + pad * 2));
+    holeEl.style.left = x + 'px';
+    holeEl.style.top = y + 'px';
+    holeEl.style.width = w + 'px';
+    holeEl.style.height = h + 'px';
+    if(maskPts.length === 4){
+      maskPts[0].style.cssText = 'left:0;top:0;width:' + vw + 'px;height:' + y + 'px';
+      maskPts[1].style.cssText = 'left:0;top:' + (y + h) + 'px;width:' + vw + 'px;height:' + Math.max(0, vh - y - h) + 'px';
+      maskPts[2].style.cssText = 'left:0;top:' + y + 'px;width:' + x + 'px;height:' + h + 'px';
+      maskPts[3].style.cssText = 'left:' + (x + w) + 'px;top:' + y + 'px;width:' + Math.max(0, vw - x - w) + 'px;height:' + h + 'px';
+    }
+    if(vw <= 640){
+      /* 手机：卡片默认贴底；目标被卡片挡住时，卡片改贴顶 */
+      var th2 = tipEl.offsetHeight || 0;
+      var cover = (y + h + 18) > (vh - th2 - 16);
+      tourEl.classList.toggle('tip-top', cover);
+      return;
+    }
+    var tw = tipEl.offsetWidth, th = tipEl.offsetHeight;
+    var top;
+    if(y + h + th + 16 <= vh){ top = y + h + 14; }
+    else if(y - th - 14 >= 8){ top = y - th - 14; }
+    else { top = Math.max(12, vh - th - 14); }
+    var left = Math.min(Math.max(12, x), vw - tw - 12);
+    tipEl.style.left = left + 'px';
+    tipEl.style.top = top + 'px';
+  }
+
+  function tourShow(i){
+    if(!tourEl) return;
+    tourIdx = Math.max(0, Math.min(TOUR_STEPS.length - 1, i));
+    var step = TOUR_STEPS[tourIdx];
+    if(tStepEl) tStepEl.textContent = (tourIdx + 1) + ' / ' + TOUR_STEPS.length;
+    if(tTitleEl) tTitleEl.textContent = step.title;
+    if(tTextEl) tTextEl.textContent = step.text;
+    if(tPrevEl) tPrevEl.disabled = tourIdx === 0;
+    if(tNextEl) tNextEl.textContent = tourIdx === TOUR_STEPS.length - 1 ? '完成' : '下一步';
+
+    if(tourT1){ clearTimeout(tourT1); tourT1 = null; }
+    if(tourT2){ clearTimeout(tourT2); tourT2 = null; }
+    if(tourT3){ clearTimeout(tourT3); tourT3 = null; }
+
+    function replay(){
+      if(tStepEl){
+        tStepEl.classList.remove('pop');
+        void tStepEl.offsetWidth;
+        tStepEl.classList.add('pop');
+      }
+      if(tipEl){
+        tipEl.style.animation = 'none';
+        void tipEl.offsetWidth;
+        tipEl.style.animation = '';
+      }
+    }
+    function bring(){
+      var el = document.querySelector(step.sel);
+      if(el && el.scrollIntoView){
+        try{ el.scrollIntoView({ block:'center', inline:'nearest', behavior:'instant' }); }catch(e){ el.scrollIntoView(); }
+      }
+    }
+
+    var needView = step.view && step.view !== current;
+    if(needView){
+      /* 跨页这一下直接瞬移过去，别让框从上一页慢慢爬到这一页 */
+      tourEl.classList.add('jump');
+      show(step.view, false);
+      try{ window.scrollTo({ top:0, left:0, behavior:'instant' }); }catch(e){ window.scrollTo(0,0); }
+    }
+
+    bring();
+    tourLayout();
+    replay();
+    tourT1 = setTimeout(function(){ bring(); tourLayout(); }, 60);
+    tourT2 = setTimeout(tourLayout, 240);
+    tourT3 = setTimeout(function(){
+      tourLayout();
+      /* 等入场那一波动画走完再解除瞬移，免得校正时框又慢慢挪一下 */
+      if(tourEl) tourEl.classList.remove('jump');
+    }, 560);
+  }
+
+  function startTour(){
+    if(!tourEl || tourOn) return;
+    if(typeof current !== 'undefined' && current !== 'home'){ show('home', true); }
+    tourOn = true;
+    tourEl.hidden = false;
+    tourEl.classList.add('show');
+    document.documentElement.style.overflow = 'hidden';
+    tourShow(0);
+  }
+
+  function stopTour(){
+    if(!tourEl || !tourOn) return;
+    tourOn = false;
+    tourEl.classList.remove('show');
+    tourEl.classList.remove('jump');
+    tourEl.hidden = true;
+    document.documentElement.style.overflow = '';
+    if(tourT1){ clearTimeout(tourT1); tourT1 = null; }
+    if(tourT2){ clearTimeout(tourT2); tourT2 = null; }
+    if(tourT3){ clearTimeout(tourT3); tourT3 = null; }
+    markTourDone();
+  }
+
+  function maybeTour(delay){
+    if(tourDone()) return;
+    setTimeout(function(){
+      if(!notice || !notice.classList.contains('show')){
+        if(!upd || !upd.classList.contains('show')) startTour();
+      }
+    }, delay || 0);
+  }
+
+  if(tNextEl){ tNextEl.addEventListener('click', function(){
+    if(tourIdx >= TOUR_STEPS.length - 1){ stopTour(); return; }
+    tourShow(tourIdx + 1);
+  }); }
+  if(tPrevEl){ tPrevEl.addEventListener('click', function(){ tourShow(tourIdx - 1); }); }
+  if(tExitEl){ tExitEl.addEventListener('click', stopTour); }
+  if(tStartEl){ tStartEl.addEventListener('click', function(){ startTour(); }); }
+  window.addEventListener('resize', function(){ if(tourOn) tourLayout(); });
+  window.addEventListener('scroll', function(){ if(tourOn) tourLayout(); });
+  document.addEventListener('keydown', function(e){
+    if(!tourOn) return;
+    if(e.key === 'Escape'){ e.preventDefault(); stopTour(); }
+    else if(e.key === 'ArrowRight' && tNextEl){ e.preventDefault(); tNextEl.click(); }
+    else if(e.key === 'ArrowLeft' && tPrevEl){ e.preventDefault(); tPrevEl.click(); }
+  });
+  /* =============== 新手指南结束 =============== */
 
   applySettings();
   var h = (location.hash || '').replace('#', '');
@@ -2830,6 +3103,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
   show(current, false);
   if(noticeHidden()){
     if(pendingUpdate()){ setTimeout(showUpdate, 420); }
+    else if(!tourDone()){ setTimeout(startTour, 900); }
   }else{
     openNotice(true);
   }
