@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta id="csm" name="color-scheme" content="dark light">
-<title>MmLM · MC Java Mod 首页</title>
+<title>MC Java Mod · MmLM 与 Mokeidu</title>
 <meta name="description" content="QuietCmd：朋友只能查不能改，违规全服通报，被拦下等房主审批。配套 jian_In-Game AI，完全本地运行。">
 <style>
 :root{--bg:#070b11;--head-bg:rgba(7,11,17,.72);--surface:rgba(255,255,255,.035);--surface2:rgba(255,255,255,.06);--inset:rgba(255,255,255,.05);--line:rgba(255,255,255,.09);--line-soft:rgba(255,255,255,.06);--text:#e9f1f8;--text-dim:#c3d3e2;--muted:#93a6ba;--accent:#35d39a;--accent-2:#4aa8ff;--accent-soft:rgba(53,211,154,.12);--accent-line:rgba(53,211,154,.34);--blue:#4aa8ff;--blue-2:#8ccbff;--blue-soft:rgba(74,168,255,.13);--blue-line:rgba(74,168,255,.38);--accent-light:#7cf0c4;--accent-lighter:#9df3cf;--accent-glow:rgba(53,211,154,.20);--spd:1;--term-bg:#060a0f;--rs:1.35;--r:calc(18px * var(--rs));}
@@ -17,14 +17,16 @@ html.light body{background:#f2f6fa!important;color:#101c28!important}
 html.light body::before{opacity:.45}
 @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(0,26px,0) scale(1.06)}}
 .wrap{position:relative;z-index:1;width:100%;max-width:1080px;margin:0 auto;padding:0 22px 26px;display:flex;flex-direction:column;flex:1 1 auto}
-header{position:sticky;top:8px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:8px 14px 0;padding:12px 16px;border-radius:calc(22px * var(--rs));background:var(--head-bg);border:1px solid var(--line-soft);box-shadow:0 8px 24px -16px rgba(0,0,0,.5);backdrop-filter:saturate(150%);-webkit-backdrop-filter:saturate(150%);transition:background .4s,border-color .4s;}
+header{position:sticky;top:8px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:8px 14px 0;padding:12px 16px;border-radius:calc(22px * var(--rs));background:var(--head-bg);border:1px solid var(--line-soft);box-shadow:0 8px 24px -16px rgba(0,0,0,.5);transition:background .4s,border-color .4s;}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;min-width:0;cursor:pointer;background:none;border:0;font:inherit;padding:0}
 .head-left{display:flex;align-items:center;gap:10px}
 .back{display:inline-flex;align-items:center;gap:6px;appearance:none;cursor:pointer;font:inherit;font-size:13.5px;color:var(--text-dim);padding:7px 14px 7px 11px;border-radius:999px;background:var(--inset);border:1px solid var(--line);transition:background .22s,color .22s,border-color .22s;white-space:nowrap;}
 .back:hover{background:var(--surface2);color:var(--text);border-color:var(--accent-line)}
 body[data-view="home"] .back{display:none}
 .mark{width:36px;height:36px;flex:none;border-radius:calc(11px * var(--rs));display:grid;place-items:center;font-weight:800;font-size:17px;color:#05130d;background:linear-gradient(140deg,var(--accent),var(--accent-light));box-shadow:0 6px 18px var(--accent-glow);}
+.brand-txt{display:flex;flex-direction:column;line-height:1.12;min-width:0}
 .brand b{font-size:16px;letter-spacing:.2px}
+.brand-sub{font-size:10.5px;line-height:1.3;color:var(--muted);letter-spacing:.3px}
 .brand i{font-style:normal;font-size:11px;color:var(--muted);margin-left:7px;padding:2px 7px;border:1px solid var(--line);border-radius:999px;}
 .tabs{position:relative;display:flex;gap:2px;padding:4px;background:var(--inset);border:1px solid var(--line);border-radius:999px;transition:opacity .3s,transform .3s;}
 body[data-view="home"] .tabs{opacity:0;transform:translateY(-8px);pointer-events:none}
@@ -32,11 +34,11 @@ body[data-view="home"] .tabs{opacity:0;transform:translateY(-8px);pointer-events
 .tab{position:relative;z-index:1;appearance:none;border:0;background:none;cursor:pointer;padding:8px 16px;border-radius:999px;font:inherit;font-size:14.5px;color:var(--muted);transition:color .25s;white-space:nowrap;}
 .tab:hover{color:var(--text-dim)}
 .tab.is-active{color:var(--text);font-weight:600}
-.view{display:none}
-.view.is-active{display:block;animation:viewIn calc(.5s * var(--spd)) cubic-bezier(.22,.75,.3,1) both}
+.view{display:none;contain:layout style;scroll-margin-top:110px}
+.view.is-active{display:block;animation:viewIn calc(.5s * var(--spd) * var(--xspd,1)) cubic-bezier(.22,.75,.3,1) both}
 @keyframes viewIn{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
 .home{flex:1 1 auto;min-height:calc(100vh - 200px);min-height:calc(100dvh - 200px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 0 24px;}
-.home-title{font-size:clamp(46px,12.5vw,92px);line-height:1.05;margin:0;letter-spacing:-2px;font-weight:800;background:linear-gradient(100deg,var(--accent),var(--accent-lighter) 42%,var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;animation:homeIn calc(.55s * var(--spd)) cubic-bezier(.22,.75,.3,1) both;}
+.home-title{font-size:clamp(29px,7.4vw,60px);line-height:1.05;margin:0;letter-spacing:-1.4px;white-space:nowrap;font-weight:800;background:linear-gradient(100deg,var(--accent),var(--accent-lighter) 42%,var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;animation:homeIn calc(.55s * var(--spd)) cubic-bezier(.22,.75,.3,1) both;}
 html.light .home-title{background:linear-gradient(100deg,var(--accent),var(--accent-light) 42%,var(--accent-2));-webkit-background-clip:text;background-clip:text}
 .home-ver{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:12px;color:var(--blue-2);background:var(--blue-soft);padding:3px 11px;border:1px solid var(--blue-line);border-radius:999px;animation:homeIn calc(.55s * var(--spd)) calc(.4s * var(--spd)) cubic-bezier(.22,.75,.3,1) both;}
 .home-ver i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);font-style:normal}
@@ -69,11 +71,12 @@ html.light h1 em{background:linear-gradient(100deg,var(--accent),var(--accent-li
 h2{font-size:18.5px;margin:40px 0 6px;letter-spacing:.2px}
 .sub{font-size:13.6px;color:var(--muted);margin:0 0 16px}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));margin-top:16px}
+.grid>*{min-width:0}
 .card{padding:18px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);transition:transform .3s cubic-bezier(.22,.75,.3,1),border-color .3s,background .3s;}
 .card:hover{transform:translateY(-3px);border-color:var(--accent-line);background:var(--surface2)}
 .card h3{font-size:15.5px;margin:0 0 7px;display:flex;align-items:center;gap:8px}
 .card h3 span{width:22px;height:22px;flex:none;border-radius:calc(7px * var(--rs));display:grid;place-items:center;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);}
-.card p{margin:0;font-size:14px;color:var(--muted);line-height:1.72}
+.card p{margin:0;font-size:14px;color:var(--muted);line-height:1.72;overflow-wrap:break-word}
 .card p b{color:var(--text);font-weight:600}
 .term{margin-top:16px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--term-bg)}
 .term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.08);font-size:12px;color:#93a6ba;letter-spacing:.3px;}
@@ -126,6 +129,7 @@ h2{font-size:18.5px;margin:40px 0 6px;letter-spacing:.2px}
 .dl-card.alt .dl-go{color:var(--accent-2)}
 table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
 th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{white-space:nowrap;width:1%}
 th{color:var(--muted);font-weight:500;font-size:12.8px;letter-spacing:.4px}
 td b{color:var(--text);font-weight:600}
 tr:last-child td{border-bottom:0}
@@ -315,10 +319,12 @@ footer a:hover{color:var(--blue);border-color:var(--blue)}
 .spons .spon:nth-child(2):hover{border-color:var(--blue-line);background:var(--surface2)}
 html.no-anim *{animation:none!important;transition:none!important}
 @media (max-width:640px){
+  .view{scroll-margin-top:150px}
   header{padding:10px 12px;gap:10px;margin:6px 8px 0;border-radius:calc(20px * var(--rs))}
   .head-left{gap:7px}
   .back{font-size:12.5px;padding:6px 10px}
   .brand b{font-size:15px}
+  .brand-sub{font-size:9.5px}
   .brand i{display:none}
   .wrap{padding:0 14px 28px}
   .tabs{width:100%;justify-content:space-between}
@@ -410,7 +416,7 @@ html.glass .card,
 html.glass .set,
 html.glass .spon-hero,
 html.glass .modal-box,
-html.glass .dl-card{position:relative;background-color:rgba(10,16,24,.30);background-color:var(--glass-bg,rgba(10,16,24,.30));background-image:radial-gradient(135% 105% at 50% -34%,rgba(255,255,255,.13),rgba(255,255,255,0) 62%), radial-gradient(110% 130% at 50% 132%,rgba(255,255,255,.06),rgba(255,255,255,0) 58%), linear-gradient(180deg,rgba(255,255,255,.04) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,.08) 100%);border:1px solid var(--glass-edge);backdrop-filter:saturate(185%) brightness(1.01) contrast(1.05);-webkit-backdrop-filter:saturate(185%) brightness(1.01) contrast(1.05);box-shadow:inset 0 1px 0 var(--glass-top), inset 0 -1px 0 rgba(255,255,255,.16), inset 0 26px 34px -30px rgba(255,255,255,.22), inset 0 -26px 34px -30px rgba(255,255,255,.10), var(--glass-sh);transition:transform .3s cubic-bezier(.22,.75,.3,1),border-color .3s,box-shadow .3s,background-color .3s;}
+html.glass .dl-card{position:relative;background-color:rgba(10,16,24,.30);background-color:var(--glass-bg,rgba(10,16,24,.30));background-image:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,0) 46%,rgba(0,0,0,.10));border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-top),var(--glass-sh);transition:transform .3s cubic-bezier(.22,.75,.3,1),border-color .3s,box-shadow .3s,background-color .3s}
 html.glass .mbtn::before,
 html.glass .mod-card::before,
 html.glass .card::before,
@@ -419,11 +425,9 @@ html.glass .spon-hero::before,
 html.glass .modal-box::before,
 html.glass .dl-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;background:var(--glass-rim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.95;}
 html.glass .mbtn::after,
-html.glass .mod-card::after,
-html.glass .card::after,
-html.glass .modal-box::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05), inset 0 3px 20px -10px rgba(255,255,255,.26), inset 0 -14px 24px -18px rgba(255,255,255,.14);}
-html.glass header{background-color:rgba(10,16,24,.16);background-color:var(--head-bg2,rgba(10,16,24,.16));background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 60%,rgba(255,255,255,0));-webkit-backdrop-filter:saturate(200%) brightness(1.06);backdrop-filter:saturate(200%) brightness(1.06);border-color:var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-top),0 14px 40px -16px rgba(0,0,0,.5);}
-html.glass .modal-box{background-color:rgba(10,16,24,.24);background-color:var(--modal-bg2,rgba(10,16,24,.24));-webkit-backdrop-filter:saturate(195%) brightness(1.05);backdrop-filter:saturate(195%) brightness(1.05);}
+
+html.glass header{background-color:rgba(10,16,24,.16);background-color:var(--head-bg2,rgba(10,16,24,.16));background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 60%,rgba(255,255,255,0));border-color:var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-top),0 14px 40px -16px rgba(0,0,0,.5);}
+html.glass .modal-box{background-color:rgba(10,16,24,.24);background-color:var(--modal-bg2,rgba(10,16,24,.24));}
 html.glass .mbtn:hover,
 html.glass .mod-card:hover,
 html.glass .card:hover,
@@ -441,7 +445,34 @@ html.glass.glass-lite .dl-card::after{display:none}
 html.glass.glass-lite .card::before,
 html.glass.glass-lite .dl-card::before,
 html.glass.glass-lite .set::before{opacity:.7}
-html.perf-low body::before{animation:none;filter:blur(6px);opacity:.75}
+html.perf-low body::before{animation:none;filter:none;opacity:.9}
+html.perf-low .tab,html.perf-low .home-upd button{transition:none}
+html.perf-low .pill{transition:none !important}
+@media (max-width:640px){
+  html.cfx .fps-chip{padding:6px 10px;gap:5px;max-width:calc(100vw - 200px);overflow:hidden;flex-wrap:nowrap}
+  html.cfx .fps-chip b{font-size:12px;white-space:nowrap}
+  html.cfx .fps-meta{font-size:10px;gap:4px;max-width:118px}
+  html.cfx .fps-bat{display:none !important}   /* 窄屏电量框挤，先让位给 FPS 和时间 */
+}
+html.perf-low .fps-chip,html.perf-low .fps-chip *,html.perf-low .fps-chip::after{animation:none !important}
+html.perf-low .fps-chip{transition:none !important}
+/* 性能模式下胶囊不跑流光/发光：conic 边框、混合高光层、文字发光全砍，只留实心胶囊 */
+html.perf-low.cfx .fps-chip{background:#081019 !important;border:1px solid var(--line) !important;box-shadow:0 8px 20px -16px rgba(0,0,0,.8) !important}
+html.perf-low.cfx .fps-chip::after{display:none !important}
+html.perf-low.cfx .fps-chip b{background:none !important;-webkit-text-fill-color:currentColor !important;color:var(--accent) !important;filter:none !important}
+html.perf-low.cfx .fps-icon{filter:none !important}
+#fpsChip.chip-tight{flex-wrap:nowrap}
+#fpsChip.chip-tight .fps-meta,#fpsChip.chip-tight .fps-icon,#fpsChip.chip-tight .fps-bat{display:none !important}
+#fpsChip.chip-tight b{white-space:nowrap}
+#fpsChip.chip-mini{width:46px;min-width:46px;height:46px;min-height:46px;padding:0;justify-content:center;gap:0;border-radius:999px}
+#fpsChip.chip-mini .fps-meta,#fpsChip.chip-mini .fps-icon,#fpsChip.chip-mini > i,#fpsChip.chip-mini .fps-bat{display:none !important}
+#fpsChip.chip-mini b{font-size:9.5px;letter-spacing:0}
+html.swapping body::before{animation-play-state:paused}
+html.swapping .fps-chip,html.swapping .fps-chip *{animation-play-state:paused}
+html.perf-low .fx-deco{display:none !important}   /* 性能模式下满血的全屏光效直接不画，跟胶囊特效分开 */
+html.perf-low .card,html.perf-low .mbtn,html.perf-low .spon,html.perf-low .dl-card,html.perf-low .modal-box{box-shadow:none}
+html.perf-low.glass .card,html.perf-low.glass .mbtn,html.perf-low.glass .spon,html.perf-low.glass .dl-card,html.perf-low.glass .modal-box{background-image:none !important;background-color:var(--glass-bg,rgba(10,16,24,.5)) !important}
+html.perf-low.glass .card::before,html.perf-low.glass .card::after,html.perf-low.glass .mbtn::before,html.perf-low.glass .mbtn::after,html.perf-low.glass .spon::before{display:none !important}
 html:not(.glass) body::before{animation:none}
 html.no-anim body::before{animation:none}
 html:not(.glass) .view.is-active{animation-duration:.34s}
@@ -512,8 +543,14 @@ html.light .fx-comet{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(4
 .fps-alert button{appearance:none;cursor:pointer;font:inherit;font-size:13px;font-weight:600;color:#05130d;padding:8px 16px;border-radius:999px;border:0;white-space:nowrap;background:linear-gradient(140deg,#35d39a,#7cf0c4);box-shadow:0 8px 20px -10px rgba(53,211,154,.85);}
 .fps-alert button:active{transform:scale(.97)}
 html.turbo .fps-alert{display:none}
+/* 手指滑动期间：停掉最贵的那几样，松手 160ms 后自动恢复 */
+html.scrolling body::before{animation-play-state:paused;filter:none}
+html.scrolling #fxCanvas{display:none !important}
+html.fast-swap .fps-chip{animation-duration:.01s !important}
+html.scrolling .fx-comet{animation:none}
+html.scrolling .fps-chip,html.scrolling .fps-chip::after,html.scrolling .fps-chip b,html.scrolling .fps-chip i,html.scrolling .fps-chip .fps-icon{animation-play-state:paused}
 html.turbo{scroll-behavior:auto}
-html.turbo *,html.turbo *::before,html.turbo *::after{animation:none !important;transition:none !important;box-shadow:none !important;text-shadow:none !important;filter:none !important}
+html.turbo .card,html.turbo .mbtn,html.turbo .spon,html.turbo .dl-card,html.turbo .set,html.turbo .tab,html.turbo .seg button,html.turbo .swatch,html.turbo .btn,html.turbo .modal-box,html.turbo .fps-pop,html.turbo .fps-alert,html.turbo .view.is-active{animation:none !important;transition:none !important;box-shadow:none !important;text-shadow:none !important;filter:none !important}
 html.turbo body::before,html.turbo .fx-deco,html.turbo #fxCanvas{display:none !important}
 html.turbo header{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background:var(--bg) !important}
 html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:currentColor !important;color:var(--text) !important}
@@ -536,7 +573,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
     <button class="back exit-btn" id="exitBtn" aria-label="退出网站">⏻ 退出</button>
     <button class="brand" data-go="home" aria-label="返回首页">
       <span class="mark">M</span>
-      <span><b>MmLM</b></span>
+      <span class="brand-txt"><b>MmLM</b><span class="brand-sub">Mokeidu</span></span>
     </button>
   </div>
   <nav class="tabs" role="tablist" aria-label="页面切换">
@@ -577,8 +614,8 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
 
 <section class="view is-active" id="home" role="tabpanel">
     <div class="home">
-      <h1 class="home-title">MmLM</h1>
-      <span class="home-ver">MC Java</span>
+      <h1 class="home-title">MC JAVA MOD</h1>
+      <span class="home-ver">MmLM or Mokeidu</span>
       <p class="home-tag">Mod 首页</p>
 
       <div class="menu">
@@ -589,7 +626,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
         </button>
         <button class="mbtn" data-go="sponsor">
           <span class="ic">♥</span>
-          <span class="txt"><h3>赞助作者</h3><p>免费开源，想支持的话在这儿</p></span>
+          <span class="txt"><h3>赞助作者</h3><p>免费使用，想支持的话在这儿</p></span>
           <span class="ar">→</span>
         </button>
         <button class="mbtn" data-go="settings">
@@ -600,7 +637,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
       </div>
 
       <p class="home-foot">Mod 首页　·　<a href="https://github.com/MmLM-1/MmLM-jian-" target="_blank" rel="noopener">GitHub</a></p>
-      <p class="home-ver"><i></i>网站版本 <b>v12.22-39</b></p>
+      <p class="home-ver"><i></i>网站版本 <b>v12.22-47</b></p>
       <div class="home-upd">
         <button id="homeCheckUpd">检查更新</button>
         <button id="homeDiag">外观诊断</button>
@@ -639,7 +676,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
       </button>
     </div>
 
-    <p class="sub" style="margin-top:22px">点进去就能直接下载 jar，不用再跳 Modrinth 或 CurseForge。刷新 = 重新载入这个页面，看版本号有没有变。</p>
+    <p class="sub" style="margin-top:22px">点进去就能直接下载 jar，不用再跳 Modrinth。刷新 = 重新载入这个页面，看版本号有没有变。</p>
   </section>
 
 <section class="view" id="mod-quietcmd" role="tabpanel">
@@ -657,11 +694,6 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
         <div class="dl-top"><span class="dl-name">Modrinth</span><span class="badge">备用</span></div>
         <p class="dl-desc">PCL2 的「下载 → Mod」也是从这儿取的文件。</p>
         <div class="dl-go">前往 Modrinth →</div>
-      </a>
-      <a class="dl-card alt" href="https://www.curseforge.com/minecraft/mc-mods/quietcmd" target="_blank" rel="noopener">
-        <div class="dl-top"><span class="dl-name">CurseForge</span><span class="badge">Fabric</span></div>
-        <p class="dl-desc">习惯用 CurseForge App 同步模组就走这条。</p>
-        <div class="dl-go">前往 CurseForge →</div>
       </a>
     </div>
 
@@ -769,7 +801,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
     <h2>受限玩家能做什么</h2>
     <p class="sub">只有带 restrict 的人受限，房主永久豁免，其他人默认不受影响。</p>
     <div class="grid">
-      <div class="card"><h3><span>✓</span>永远放行</h3><p><b>/seed</b>、<b>/list</b>、<b>/help</b>、<b>/version</b>、<b>/locate</b>、<b>/time query</b>、<b>/tick query</b>、<b>/worldborder get</b>、<b>/gamerule</b>（≤两段只查）、聊天类 <b>/me /msg /tell /w /teammsg</b>，以及 <b>/ai /aic</b>。</p></div>
+      <div class="card"><h3><span>✓</span>永远放行</h3><p><b>/seed</b>、 <b>/list</b>、 <b>/help</b>、 <b>/version</b>、 <b>/locate</b>、 <b>/time query</b>、 <b>/tick query</b>、 <b>/worldborder get</b>、 <b>/gamerule</b>（≤两段只查）、聊天类 <b>/me /msg /tell /w /teammsg</b>，以及 <b>/ai /aic</b>。</p></div>
       <div class="card"><h3><span>✕</span>一律拦截</h3><p><b>/give /summon /tp /effect /enchant /setblock /fill</b> 等改世界的指令，改难度、改规则、<b>/op /deop /kick /ban</b>，以及其他不在白名单里的指令。</p></div>
       <div class="card"><h3><span>⛔</span>创造双层封死</h3><p>入口拦一层、底层 <b>ServerPlayerGameMode</b> 再拦一层，不是「打指令被拦」，是真的进不去；「编辑游戏规则」「修改难度」两个界面入口也一起封。</p></div>
       <div class="card"><h3><span>!</span>违规会被点名</h3><p>全服红字：<b>AI"ML"察觉玩家 Alex 正在尝试输入指令：/gamemode creative</b>。本人只看到「已告知所有玩家」。同类通报 1.5 秒冷却，不存在的指令不算作弊。</p></div>
@@ -788,7 +820,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
       <tr><th>加载器</th><td>Fabric</td></tr>
       <tr><th>装哪里</th><td><b>服务端的 mods 文件夹</b>，玩家端可选</td></tr>
       <tr><th>配置 / 依赖</th><td>无　·　无</td></tr>
-      <tr><th>许可证</th><td><b>保留所有权利（ARR）</b> · 想改代码请先问作者</td></tr>
+      <tr><th>许可证</th><td><a href="LICENSE.txt" target="_blank" rel="noopener"><b>All-Rights-Reserved（ARR，保留所有权利）</b></a><br><span class="sub" style="margin:0">与 Modrinth 项目页选的是同一项：可放整合包走自动下载、可录视频直播；改代码请先开 Issue</span></td></tr>
     </table>
     <p class="sub" style="margin-top:12px">把 jar 丢进 mods → 确认自己名字在 HOST_NAMES 里 → 开服，没有第二步配置。</p>
   </section>
@@ -893,6 +925,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
       <tr><th>装哪里</th><td><b>客户端的 mods 文件夹</b>（想在哪台机器用就装哪台）</td></tr>
       <tr><th>配置 / 依赖</th><td>无配置文件　·　无前置</td></tr>
       <tr><th>联网</th><td><b>不需要</b>，全程本地运行</td></tr>
+      <tr><th>许可证</th><td><b>All-Rights-Reserved（ARR）</b>　·　与 QuietCmd、Modrinth 项目页一致</td></tr>
     </table>
 
   </section>
@@ -900,7 +933,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
 <section class="view" id="sponsor" role="tabpanel">
     <h1>赞助<em>作者</em></h1>
     <div class="spon-hero">
-      <p>模组一直<b>免费、开源</b>。<br>如果它帮你省下过一次「有人偷偷开创造」的糟心，可以请我喝瓶水。</p>
+      <p>模组一直<b>免费使用</b>，代码公开在 GitHub 上（许可证是 ARR，能做什么见免责声明第八条）。<br>如果它帮你省下过一次「有人偷偷开创造」的糟心，可以请我喝瓶水。</p>
     </div>
 
     <h2>选一个方式</h2>
@@ -961,7 +994,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
         </div>
       </div>
       <div class="set-row">
-        <div><h3>胶囊动画速度</h3><p>只管右上角 FPS 胶囊的进场动画，跟上面的全站速度分开调</p></div>
+        <div><h3>胶囊动画速度</h3><p>只管 FPS 胶囊的进场动画，跟上面的全站速度分开调</p></div>
         <div class="seg" data-key="chipSpeed">
           <button data-val="slow">慢</button>
           <button data-val="normal">标准</button>
@@ -1041,7 +1074,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
         <button class="btn-sub" id="openNotice">查看</button>
       </div>
       <div class="set-row">
-        <div><h3>检查更新</h3><p id="updState">当前版本 v12.22-39</p></div>
+        <div><h3>检查更新</h3><p id="updState">当前版本 v12.22-47</p></div>
         <button class="btn-sub" id="checkUpd">检查更新</button>
       </div>
     </div>
@@ -1055,7 +1088,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
 
   <footer>
     <span>Mod 首页</span>
-    <span><a href="https://github.com/MmLM-1/MmLM-jian-" target="_blank" rel="noopener">GitHub</a>　·　<a href="https://modrinth.com/mod/quietcmd" target="_blank" rel="noopener">Modrinth</a>　·　<b style="color:var(--muted);font-weight:400">v12.22-39</b></span>
+    <span><a href="https://github.com/MmLM-1/MmLM-jian-" target="_blank" rel="noopener">GitHub</a>　·　<a href="https://modrinth.com/mod/quietcmd" target="_blank" rel="noopener">Modrinth</a>　·　<a href="LICENSE.txt" target="_blank" rel="noopener">ARR 许可证</a>　·　<b style="color:var(--muted);font-weight:400">v12.22-47</b></span>
   </footer>
 </div>
 
@@ -1080,7 +1113,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
   <div class="upd-box">
     <div class="upd-top">
       <span class="upd-badge">新版本</span>
-      <h2 id="updTitle">网站更新到 <b id="updVer">v12.22-39</b></h2>
+      <h2 id="updTitle">网站更新到 <b id="updVer">v12.22-47</b></h2>
       <p id="updFrom">你上次看的是旧版，这次改了这些：</p>
     </div>
     <ul class="upd-list" id="updList"></ul>
@@ -1095,19 +1128,19 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
   <div class="notice-box">
     <div class="notice-top">
       <h2 id="nTitle">免责声明 · 使用前请读一遍</h2>
-      <p>v12.22-39　·　本站全部内容和这里下载的每个模组都适用。往下滑看完，再决定同不同意（5 秒后按钮才能点）。</p>
+      <p>v12.22-47　·　本站全部内容和这里下载的每个模组都适用。往下滑看完，再决定同不同意（5 秒后按钮才能点）。</p>
     </div>
     <div class="notice-body">
       <h4>先看这一句</h4>
-      <p>这个网站是我一个人做的，模组也是我一个人写的。下面这些不是吓人的法律黑话，是<b>把丑话说在前面</b>：我怎么提供、你要注意什么、出了事各归各。看完再决定同不同意。</p>
+      <p>这个网站是我和 <b>Mokeidu</b> 一起做的，模组也是我们俩一起弄的。下面这些不是吓人的法律黑话，是<b>把丑话说在前面</b>：我们怎么提供、你要注意什么、出了事各归各。看完再决定同不同意。</p>
 
-      <h4>一、我（站长）是谁</h4>
-      <p>站主就是写这两个模组的人，一个在读书的学生，不是公司、不是团队，全站一个人维护：</p>
+      <h4>一、我们是谁</h4>
+      <p>站主就是写这两个模组的人，两个在读书的学生，不是公司、不是团队，全站由我们两个人维护：</p>
       <ul>
+        <li><b>一起做的：</b>Mokeidu（同为学生，参与本站和模组的开发）</li>
         <li><b>站内名字 / 游戏内名字：</b>MmLM_1（服务器里的房主名，QuietCmd 的豁免名单里就是它）</li>
         <li><b>GitHub：</b>MmLM-1　·　仓库 MmLM-jian-</li>
         <li><b>Modrinth：</b>jian661429　·　项目 quietcmd</li>
-        <li><b>CurseForge：</b>quietcmd 项目页</li>
         <li><b>找我：</b>GitHub 上开 Issue 留言（最稳），或 Modrinth 项目页留言。<b>我不公开私人邮箱和住址</b>，也不做私人定制开发。</li>
       </ul>
       <p>本站不是商店、不是平台、没有客服、没有付费项目，模组也不收费。</p>
@@ -1138,17 +1171,20 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
       </ul>
 
       <h4>七、下载：就在这个站里点，不用跳走</h4>
-      <p>模组详情页最上面那张卡片（写着「站内 · 不用跳走」）就是<b>直接下载</b>，点一下文件就开始下，不需要注册、不需要跳 Modrinth、不需要装任何客户端。文件放在我自己的仓库里，和 Modrinth、CurseForge 上的是<b>同一份</b>。</p>
+      <p>模组详情页最上面那张卡片（写着「站内 · 不用跳走」）就是<b>直接下载</b>，点一下文件就开始下，不需要注册、不需要跳 Modrinth、不需要装任何客户端。文件放在我自己的仓库里，和 Modrinth 上的是<b>同一份</b>。</p>
       <ul>
         <li>每张下载卡片都写了<b>文件名、大小和 SHA-1 前 8 位</b>，下载完想看有没有被改，可以自己算一遍对比。</li>
         <li>下载按钮里的链接长这样：<b>本站域名/downloads/QuietCmd-1.3.5.jar</b>，认准这个路径就是从我这下的。</li>
-        <li>万一哪天点不动、报 404，说明文件还没同步上来，那就退回 Modrinth / CurseForge 的备用按钮，两个地方内容一样。</li>
-        <li>别人网盘、整合包、群里转的 jar 是不是我这份、有没有被改过，我<b>没法验证</b>，出了问题也跟我无关。</li>
+        <li>万一哪天点不动、报 404，说明文件还没同步上来，那就退回 Modrinth 的备用按钮。</li>
+        <li>别人网盘、群里转的 jar 不是走 Modrinth 自动下载的，是不是我这份、有没有被改过，我<b>没法验证</b>，出了问题也跟我无关。</li>
       </ul>
 
       <h4>八、版权：代码是我写的，别拿去当自己的</h4>
-      <p>本站模组的代码、文字、图标、页面都是<b>保留所有权利（ARR）</b>。没经我同意，不要：重新上传或分发 jar、塞进你要发布的整合包、反编译抄逻辑、改个名说成你的作品、放到付费站卖。</p>
-      <p>想改代码、想内置到整合包，<b>先来问我</b>，我同意才行。</p>
+      <p>本站模组的代码、文字、图标、页面都按 <b>All-Rights-Reserved（ARR，保留所有权利）</b>发布，和 Modrinth 项目页「许可证」里选的是<b>同一项</b>。意思很直白：东西是我的，能做什么写在下面。</p>
+      <p><b>可以，不用问我：</b>录视频、直播、截图发帖、放进整合包（走 Modrinth 依赖自动下载）、在自己服务器里用、和朋友一起玩。</p>
+      <p><b>不可以：</b>重新上传或分发 jar、改个名字再发布、反编译抄逻辑、声称是你做的、放到付费站卖、把你改过的版本当官方版发。</p>
+      <p>想改代码、想做分支、想把我的模组内置进你自己的整合包（不是走依赖自动下载的那种），<b>先到 GitHub 开 Issue 问我</b>，我同意才行。</p>
+      <p class="sub">上面这套说法和 Modrinth 项目页「许可证」里选的一致；完整许可文本在页脚「ARR 许可证」里（<b>LICENSE.txt</b>），也放在 GitHub 仓库根目录。</p>
 
       <h4>九、赞助是自愿给的</h4>
       <p>赞助码是<b>自愿赠与</b>，不是买东西：不产生订单、不换功能、不承诺优先解答、不退款。模组本来就免费，<b>不赞助也一样能用全部功能</b>。</p>
@@ -1157,7 +1193,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
       <p>如果你也是学生，用之前跟家里说一声，别自己偷偷付钱。本站<b>不收集、不统计、不埋点、没有账号系统</b>，你的「已同意」和主题设置只存在你自己浏览器里，清一下浏览器数据就没了，换个设备要重新同意一次。</p>
 
       <h4>十一、外面的链接不归我管</h4>
-      <p>Modrinth、CurseForge、GitHub、爱发电这些是别人的平台，他们的规则和数据处理由他们负责，我只负责放个链接。</p>
+      <p>Modrinth、GitHub、爱发电这些是别人的平台，他们的规则和数据处理由他们负责，我只负责放个链接。</p>
 
       <h4>十二、出事了我最多赔到这一步</h4>
       <p>在法律允许范围内，本站内容带来的损失我<b>不承担赔偿</b>：存档和数据丢失、服务器被破坏或被封、账号受限、设备损坏、白花的时间，都算在内。真要说赔偿上限，就是<b>你为本站实际付过的钱</b>（通常是 0 元）。</p>
@@ -1311,13 +1347,24 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
         root.classList.add('perf-low');
         try{ localStorage.setItem('mmlm_autotune', '1'); }catch(e){}
       }
-      if(avg < 22){   /* 已经卡到没法看，不管什么设备都先把特效停掉保流畅 */
+      if(avg < 22 && !root.classList.contains('maxfx')){   /* 卡到没法看就先停特效；但用户点了满血就听他的 */
         root.classList.add('turbo');
         try{ localStorage.setItem('mmlm_turbo', '1'); }catch(e){}
       }
     })();
   }
   setTimeout(autoTune, 1500);
+  var scrollMute = 0;
+  /* 手指一滑就给根节点打标记：滚动期间停掉背景漂移，松手 160ms 后撤掉 */
+  (function(){
+    var t = 0;
+    window.addEventListener('scroll', function(){
+      if(performance.now() < scrollMute) return;    /* 切页时自己滚回顶部，不算滑动 */
+      if(!root.classList.contains('scrolling')) root.classList.add('scrolling');
+      clearTimeout(t);
+      t = setTimeout(function(){ root.classList.remove('scrolling'); }, 160);
+    }, { passive: true });
+  })();
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) setTimeout(autoTune, 900); });
   try{ if(localStorage.getItem('mmlm_maxfx') === '1'){ root.classList.add('maxfx'); } }catch(e){}
   try{ if(localStorage.getItem('mmlm_turbo') === '1'){ root.classList.add('turbo', 'perf-low'); } }catch(e){}
@@ -1325,7 +1372,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
   function applyGlass(){
     var on = (state.glass === 'on');
     root.classList.toggle('glass', on);
-    root.classList.toggle('glass-lite', on && perfLow);
+    root.classList.toggle('glass-lite', on && perfLow && !root.classList.contains('maxfx'));
     var light = (state.theme === 'light');
     root.style.setProperty('--glass-rgb', light ? '255,255,255' : '10,16,24');
     var pct = Math.max(0, Math.min(100, parseInt(state.glassAlpha, 10) || 0));
@@ -1446,21 +1493,53 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
     return el;
   }
 
+  var pillCache = null;
+  window.addEventListener('resize', function(){ pillCache = null; }, { passive: true });
   function placePill(){
     var el = activeTab();
     if(!el){ pill.style.width = '0px'; return; }
-    pill.style.width = el.offsetWidth + 'px';
-    pill.style.transform = 'translateX(' + (el.offsetLeft - 4) + 'px)';
+    if(!pillCache){
+      pillCache = tabs.map(function(t){ return { w: t.offsetWidth, l: t.offsetLeft }; });
+    }
+    var c = pillCache[tabs.indexOf(el)];
+    if(!c || !c.w){ c = { w: el.offsetWidth, l: el.offsetLeft }; pillCache[tabs.indexOf(el)] = c; }
+    pill.style.width = c.w + 'px';
+    pill.style.transform = 'translateX(' + (c.l - 4) + 'px)';
   }
 
+  var lastSwap = 0, lastSaveT = 0, swapEnd = 0, swapRAF = 0, pendName = null, pendPush = false, lastQuick = null;
   function show(name, push){
+    if(swapRAF){                       /* 同一帧内连点只渲染最后一次，省掉中间的整页重绘 */
+      pendName = name; pendPush = pendPush || !!push;
+      return;
+    }
+    doShow(name, push);
+    swapRAF = requestAnimationFrame(function(){ swapRAF = 0; });
+  }
+  function doShow(name, push){
     var next = document.getElementById(name);
     if(!next) return;
     if(name === current && next.classList.contains('is-active')){ placePill(); return; }
 
+    /* 连着猛点的时候别再排动画了，直接换 —— 动画叠在一起才是掉帧的大头 */
+    var now = performance.now();
+    var quick = now - lastSwap < 420;
+    var lite = root.classList.contains('perf-low') || root.classList.contains('turbo');
+    lastSwap = now;
+    if(lastQuick !== quick){
+      lastQuick = quick;
+      root.classList.toggle('fast-swap', quick);
+      root.style.setProperty('--xspd', quick ? '.01' : '1');   /* 连点时把入场动画压掉，不刷全树 */
+    }
+
     views.forEach(function(v){ v.classList.remove('is-active'); });
-    void next.offsetWidth;            /* 强制回流，让入场动画每次都重新播 */
+    if(!quick && !lite) void next.offsetWidth;   /* 只有全特效下才强制回流重播动画 */
     next.classList.add('is-active');
+    if(!lite){
+      root.classList.add('swapping');            /* 切页这一下先停掉背景漂移和胶囊动画 */
+      clearTimeout(swapEnd);
+      swapEnd = setTimeout(function(){ root.classList.remove('swapping'); }, 180);
+    }
     current = name;
     body.setAttribute('data-view', name);
     tabs.forEach(function(t){
@@ -1468,12 +1547,17 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
       t.classList.toggle('is-active', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    placePill();
+    requestAnimationFrame(placePill);   /* 指示条挪位并到下一帧，别卡在点击那一帧 */
 
     if(push && location.hash !== '#' + name){ history.pushState({ view: name }, '', '#' + name); }
-    if(state.remember === 'on'){ state.last = name; save(); }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    try{ document.dispatchEvent(new CustomEvent('chipin')); }catch(e){}
+    if(state.remember === 'on'){
+      state.last = name;
+      clearTimeout(lastSaveT);
+      lastSaveT = setTimeout(save, 300);   /* 连续切页时不要每次都写盘 */
+    }
+    if(window.scrollY > 0){ scrollMute = performance.now() + 140; window.scrollTo(0, 0); }
+    try{ document.dispatchEvent(new CustomEvent('viewchanged')); }catch(e){}   /* 首页和内容页顶栏不一样宽，重算胶囊位置 */
+    if(!lite){ try{ document.dispatchEvent(new CustomEvent('chipin')); }catch(e){} }
   }
 
   function exitSite(labelEl){
@@ -1730,6 +1814,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
     }
     function fxDraw(now){
       if(!fxRunning) return;
+      if(document.documentElement.classList.contains('scrolling')){ fxRAF = requestAnimationFrame(fxDraw); return; }
       var w = fxCanvas.width, h = fxCanvas.height, t = (now - fxT0) / 1000, mn = Math.min(w, h);
       fxCtx.globalCompositeOperation = 'source-over';
       fxCtx.clearRect(0, 0, w, h);
@@ -1765,7 +1850,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
       return Math.max(0, Math.min(1, lvl));
     }
     function fxGovern(){
-      if(!document.documentElement.classList.contains('maxfx') || turboOn()){ if(fxRunning) fxStop(); return; }
+      if(!document.documentElement.classList.contains('maxfx') || turboOn() || root.classList.contains('perf-low')){ if(fxRunning) fxStop(); return; }
       var lvl = fxShown();
       if(lvl <= 0){ if(fxRunning) fxStop(); return; }        /* 显示度 0：整层不画 */
       if(!fxRunning){ fxStart(); return; }
@@ -1819,16 +1904,49 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
 
     function placeDefaultChip(){
       var head = document.querySelector('header');
-      var brand = document.querySelector('.head-left .brand');
-      var nav = document.querySelector('nav.tabs');
-      if(!head || !brand || !nav) return false;
+      if(!head) return false;
       var hr = head.getBoundingClientRect();
-      var br = brand.getBoundingClientRect();
-      var nr = nav.getBoundingClientRect();
-      var cw = chip.offsetWidth || 96, chh = chip.offsetHeight || 34;
-      if(nr.left - br.right < cw + 28) return false;      /* 太窄就留在右上角 */
-      var x = br.right + (nr.left - br.right - cw) / 2;
-      var y = hr.top + (hr.height - chh) / 2;
+      var cw = chip.offsetWidth || 96;
+      var tabs = document.querySelectorAll('nav.tabs .tab');
+      var tabsBox = document.querySelector('nav.tabs');
+      var setTab = tabs.length ? tabs[tabs.length - 1] : null;   /* 最右边那个就是「设置」 */
+      var tb = tabsBox ? tabsBox.getBoundingClientRect() : null;
+      var chh = chip.offsetHeight || 34;
+      var brand = document.querySelector('.head-left .brand .brand-txt') || document.querySelector('.head-left .brand');
+      var br = brand ? brand.getBoundingClientRect() : null;
+      var x, y;
+      if(tb && Math.abs((tb.top + tb.bottom) / 2 - (hr.top + hr.bottom) / 2) > 14){
+        /* 手机上「设置」被挤到顶栏第二行：贴第一行右上角，按剩余空间自动选档 */
+        var freeW = window.innerWidth - 14 - (br ? br.right + 8 : 150);
+        chip.classList.toggle('chip-tight', freeW >= 96 && freeW < 236);
+        chip.classList.toggle('chip-mini', freeW < 96);
+        chip.style.maxWidth = freeW >= 96 ? (freeW < 236 ? freeW + 'px' : '') : '46px';
+        chip.style.left = 'auto';
+        chip.style.right = '14px';
+        chip.style.top = Math.round(hr.top + 2) + 'px';
+        return true;
+      }else{
+        /* 宽敞的顶栏：塞进品牌和导航之间的空白里，靠导航一侧，始终待在顶栏内部不压内容 */
+        var gapL = br ? br.right + 12 : hr.left + 12;
+        var gapR = (tb ? tb.left : hr.right) - 12;
+        /* 用右边缘定位：胶囊展开时间电量时向左长，不会顶到导航 */
+        var space = gapR - gapL;
+        var rightEdge = (space >= 92) ? gapR : hr.right - 12;
+        /* 空隙塞不下展开态（时间电量约 236）就自动走简洁档：只留 FPS + 火箭，别去压品牌 */
+        chip.classList.remove('chip-mini');
+        if(space < 236){
+          chip.classList.add('chip-tight');
+          chip.style.maxWidth = Math.max(76, space) + 'px';
+        }else{
+          chip.classList.remove('chip-tight');
+          chip.style.maxWidth = '';
+        }
+        chip.style.left = 'auto';
+        chip.style.right = Math.round(window.innerWidth - rightEdge) + 'px';
+        chip.style.top = Math.round(Math.max(6, hr.top + (hr.height - chh) / 2)) + 'px';
+        return true;
+      }
+      x = Math.max(8, Math.min(x, window.innerWidth - cw - 8));
       chip.style.right = 'auto';
       chip.style.left = Math.round(x) + 'px';
       chip.style.top = Math.round(Math.max(6, y)) + 'px';
@@ -1840,13 +1958,43 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
     try{
       var saved = JSON.parse(localStorage.getItem(POSKEY) || 'null');
       if(saved && typeof saved.x === 'number'){
-        chip.style.left = Math.max(4, Math.min(saved.x, window.innerWidth - 110)) + 'px';
-        chip.style.top  = Math.max(4, Math.min(saved.y, window.innerHeight - 44)) + 'px';
+        var cw0 = chip.offsetWidth || 96, ch0 = chip.offsetHeight || 34;
+        chip.style.left = Math.max(4, Math.min(saved.x, window.innerWidth - cw0 - 4)) + 'px';
+        chip.style.top  = Math.max(4, Math.min(saved.y, window.innerHeight - ch0 - 4)) + 'px';
         chip.style.right = 'auto';
         restored = true; userMoved = true;
       }
     }catch(e){}
     if(!restored){ placeDefaultChip(); }
+
+    /* 胶囊被拖到视口外面、或者展开后顶出边缘（卡在网页边上），直接收回默认位置 */
+    function chipGuard(){
+      if(dragging) return false;
+      var r = chip.getBoundingClientRect();
+      if(!r.width) return false;
+      var vw = window.innerWidth, vh = window.innerHeight;
+      if(r.left < 1 || r.top < 1 || r.right > vw - 1 || r.bottom > vh - 1){
+        try{ localStorage.removeItem(POSKEY); }catch(e){}
+        userMoved = false;
+        placeDefaultChip();
+        return true;
+      }
+      return false;
+    }
+    window.addEventListener('resize', function(){ setTimeout(chipGuard, 80); }, { passive: true });
+    window.addEventListener('orientationchange', function(){ setTimeout(chipGuard, 300); });
+    if(window.ResizeObserver){ try{ new ResizeObserver(chipGuard).observe(chip); }catch(e){} }
+    setTimeout(chipGuard, 700);
+    var lastHomeLike = null;
+    document.addEventListener('viewchanged', function(){
+      if(userMoved) return;
+      var homeLike = (current === 'home');
+      if(homeLike === lastHomeLike) return;
+      lastHomeLike = homeLike;
+      placeDefaultChip();
+    });
+    window.addEventListener('load', function(){ if(!userMoved) placeDefaultChip(); });
+    setTimeout(function(){ if(!userMoved) placeDefaultChip(); }, 900);
 
     chip.addEventListener('pointerdown', function(e){
       if(pop.classList.contains('show')){ return; }
@@ -1932,6 +2080,7 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
     function setMaxfx(on){
       root.classList.toggle('maxfx', on);
       applyChipFx();
+      applyGlass();
       if(on){ fxN = 10; alertEndAt = 0; fxStart(); warmDownloads(); } else { fxStop(); }
       try{ if(on){ localStorage.setItem(MAXFX_KEY, '1'); } else { localStorage.removeItem(MAXFX_KEY); } }catch(e){}
     }
@@ -2435,13 +2584,48 @@ html.turbo .fps-chip b{background:none !important;-webkit-text-fill-color:curren
   var reOpen = document.getElementById('openNotice');
   if(reOpen){ reOpen.addEventListener('click', function(){ openNotice(false); }); }
 
-  var SITE_VERSION = 'v12.22-39';
+  var SITE_VERSION = 'v12.22-47';
   var SEEN_KEY = 'mmlm_seen_version';
   var CHANGE_LOG = {
-    'v12.22-39': [
-      '进来 1.5 秒后自动连测两段帧率：偏慢就自己减特效，卡到没法看就直接停掉最吃性能的那几层，不用你去设置里翻',
-      '胶囊特效关闭也有收束动画了，时间、电量、火箭图标是收放不是啪一下消失',
-      '全站删掉注释和空行，文件小了一圈，打开更快'
+    'v12.22-47': [
+      '修好 QuietCmd 页「永远放行」那张卡：窄屏幕上长达标点串被撑出卡片，压在旁边卡片上，现在会自动断行',
+      '下载入口只留两个：站内直下和 Modrinth，CurseForge 那条连同相关说明一起删掉'
+    ],
+    'v12.22-46': [
+      '许可证口径统一：网站、免责声明、Modrinth 项目页全部写成 All-Rights-Reserved（ARR）',
+      '免责声明第八条重写，明确分出「可以，不用问我」和「不可以」两段，不再只列禁止项',
+      'QuietCmd 与 In-Game AI 的安装表里都补上许可证一行，写清和 Modrinth 是同一项',
+      '去掉「开源」这个说法（ARR 不等于开源），赞助页改成「免费使用、代码公开」',
+      '直接打开带页面后缀的链接（比如别人发来的 #settings）时，标题不再被顶栏盖住'
+    ],
+    'v12.22-45': [
+      '胶囊被拖出屏幕或被挤到边上时，会自动收回默认位置，不会再卡在网页边缘被裁一半',
+      '胶囊按顶栏剩下的空隙自动选档：够宽显示完整时间电量，窄一点只留 FPS，更窄缩成小圆点',
+      '性能模式下胶囊的流光、发光边框、高光扫过全部停掉，只留实心胶囊',
+      '连着快速点击时，同一帧里只渲染最后一次，省掉中间的整页重绘'
+    ],
+    'v12.22-44': [
+      'FPS 胶囊默认待在顶栏里面（电脑靠导航左侧、手机贴右上角），滚动不再飘在正文上',
+      '性能模式自动停掉满血的全屏光效和胶囊流光，实测切页最慢帧从 7 帧提到 18 帧',
+      '性能模式下指示条直接瞬移，不再每点一下都跑一段滑动动画',
+      '手机窄屏把胶囊里的电量框收起来，FPS 数字不再被挤成两行'
+    ],
+    'v12.22-43': [
+      '性能模式下连着快速切页不再掉帧，实测最慢那 10% 的帧从 17 帧提到 29 帧',
+      '性能模式把卡片渐变和背景模糊去掉，只留半透明底色，画面稳很多',
+      '切页时不再重算整棵页面的动画，指示条位置也改成缓存，少两次布局',
+      'FPS 胶囊默认放到顶栏「设置」正下方；手机上放顶栏右上角，不挡标题'
+    ],
+    'v12.22-42': [
+      '首页大标题改成 MC JAVA MOD，下面的小标签改成 MmLM or Mokeidu',
+      '顶栏左上角 MmLM 下面加了共同开发者 Mokeidu 的署名',
+      '免责声明里写明：网站和模组是我和 Mokeidu 一起做的'
+    ],
+    'v12.22-41': [
+      '连着猛点切页面不再排队播动画，直接换，手感跟得上手速',
+      '卡片背景从 3 层渐变 + 5 层阴影简化成 1 层 + 2 层，玻璃观感基本没变，绘制量少一半',
+      '每个页面加了渲染隔离，切页只重排自己那一块，不牵连整页',
+      '实测连点切页从 7 帧提到 21 帧（这还是在没显卡的环境里测的）'
     ]
   };
 

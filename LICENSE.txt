@@ -1,0 +1,74 @@
+LICENSE — All Rights Reserved（保留所有权利）
+================================================
+
+项目 Projects : QuietCmd（jian_Vanilla Texture Changer）、jian_In-Game AI
+作者 Author   : MmLM（GitHub: MmLM-1 / Modrinth: jian661429）
+共同作者      : Mokeidu
+版权年份      : 2026
+网站 Website  : https://mmlm-1.github.io/
+
+本文件同时适用于：本仓库内的模组 jar、源代码、文本、图标、页面与图片。
+This license applies to all jars, source code, text, icons, pages and images
+in this repository.
+
+------------------------------------------------
+中文条款
+------------------------------------------------
+
+版权所有 (C) 2026 MmLM、Mokeidu。保留所有权利。
+
+一、可以做的事（无需事先询问）
+1. 从本站、Modrinth、CurseForge 等官方渠道下载 jar，并在自己的游戏、服务器中使用。
+2. 在视频、直播、截图、帖子中展示本模组的游玩画面。
+3. 以「依赖」方式放进整合包：玩家打开整合包时，由 Modrinth / CurseForge 自动下载官方 jar。
+4. 在自己的服务器里使用、和朋友一起玩（不收费的场合）。
+5. 转载本项目的链接、介绍，并注明作者。
+
+二、不可以做的事（未获书面许可）
+1. 重新上传、镜像或分发 jar 文件本身（包括网盘、群里转发、二次打包）。
+2. 修改 jar 内容、反编译、反混淆后抄写其中的逻辑或代码，再用于其他项目。
+3. 修改后以任何名义发布，包括改名字、改图标、改作者信息。
+4. 把你修改过的版本说成是官方版本，或声称本模组由你创作。
+5. 用于商业用途：付费下载、付费整合包、付费服务器福利、广告分成内容等。
+6. 移除或修改本文件、jar 内的版权信息、游戏内的作者署名（如 [AI"ML"]）。
+
+三、二次开发与内置
+想改代码、做分支、或把本模组直接内置（不是自动下载）到你发布的整合包里，
+请先在 https://github.com/MmLM-1 开 Issue 说明用途，取得作者书面同意后再进行。
+
+四、免责声明
+本软件按「现状」提供，不附带任何明示或暗示的担保。作者不对使用本软件造成的
+任何损失负责，包括但不限于存档损坏、数据丢失、服务器异常、账号受限、设备损坏。
+使用前请自行备份。
+
+五、其他
+本许可不授予 Minecraft / Mojang / Microsoft 的任何商标或版权。使用本模组前请
+先购买正版游戏。本许可未明确授予的权利，均由作者保留。
+
+------------------------------------------------
+English Summary
+------------------------------------------------
+
+Copyright (C) 2026 MmLM, Mokeidu. All rights reserved.
+
+YOU MAY: download from official channels and use it in your own game or server;
+show it in videos, streams and screenshots; include it in modpacks by dependency
+(auto-download of the official jar); share links with credit to the author.
+
+YOU MAY NOT: redistribute or mirror the jar; modify, decompile or reuse the code
+and republish it; rename it or change author info; claim it as your own work; use
+it commercially; remove this license or the in-game author mark.
+
+ANY OTHER USE requires prior written permission via a GitHub Issue at
+https://github.com/MmLM-1.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. THE AUTHORS ARE
+NOT LIABLE FOR ANY DAMAGES ARISING FROM ITS USE, INCLUDING DATA LOSS OR SERVER
+DAMAGE. BACK UP YOUR WORLDS BEFORE INSTALLING.
+
+This license does not grant any rights to Minecraft, Mojang or Microsoft
+trademarks. Please buy the official game before using these mods.
+
+------------------------------------------------
+This is NOT an open-source license. 「开源」一词不适用于本项目，
+代码公开可读，但保留所有权利。
