@@ -23,21 +23,24 @@ header{position:sticky;top:8px;z-index:20;display:flex;align-items:center;justif
 .head-left{display:flex;align-items:center;gap:10px}
 .back{display:inline-flex;align-items:center;gap:6px;appearance:none;cursor:pointer;font:inherit;font-size:13.5px;color:var(--text-dim);padding:7px 14px 7px 11px;border-radius:999px;background:var(--inset);border:1px solid var(--line);transition:background .22s,color .22s,border-color .22s;white-space:nowrap;}
 .back:hover{background:var(--surface2);color:var(--text);border-color:var(--accent-line)}
-body[data-view="home"] .back{display:none}
+html.is-home .back{display:none}
 .mark{width:36px;height:36px;flex:none;border-radius:calc(11px * var(--rs));display:grid;place-items:center;font-weight:800;font-size:17px;color:#05130d;background:linear-gradient(140deg,var(--accent),var(--accent-light));box-shadow:0 6px 18px var(--accent-glow);}
 .brand-txt{display:flex;flex-direction:column;line-height:1.12;min-width:0}
 .brand b{font-size:16px;letter-spacing:.2px}
 .brand-sub{font-size:10.5px;line-height:1.3;color:var(--muted);letter-spacing:.3px}
 .brand i{font-style:normal;font-size:11px;color:var(--muted);margin-left:7px;padding:2px 7px;border:1px solid var(--line);border-radius:999px;}
 .tabs{position:relative;display:flex;gap:2px;padding:4px;background:var(--inset);border:1px solid var(--line);border-radius:999px;transition:opacity .3s,transform .3s;}
-body[data-view="home"] .tabs{opacity:0;transform:translateY(-8px);pointer-events:none}
+html.is-home .tabs{opacity:0;transform:translateY(-8px);pointer-events:none}
 .pill{position:absolute;top:4px;left:4px;height:calc(100% - 8px);width:0;border-radius:999px;background:linear-gradient(135deg,var(--accent-soft),var(--blue-soft));border:1px solid var(--accent-line);box-shadow:0 0 16px rgba(53,211,154,.18);transition:transform .38s cubic-bezier(.22,.75,.3,1),width .38s cubic-bezier(.22,.75,.3,1);}
 .tab{position:relative;z-index:1;appearance:none;border:0;background:none;cursor:pointer;padding:8px 16px;border-radius:999px;font:inherit;font-size:14.5px;color:var(--muted);transition:color .25s;white-space:nowrap;}
 .tab:hover{color:var(--text-dim)}
 .tab.is-active{color:var(--text);font-weight:600}
 .view{display:none;contain:layout style;scroll-margin-top:110px}
-.view.is-active{display:block;animation:viewIn calc(.5s * var(--spd) * var(--xspd,1)) cubic-bezier(.22,.75,.3,1) both}
-@keyframes viewIn{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+.view.is-active{display:block}
+/* 入场动画单独一个类：JS 下一帧再加，省掉 sync 回流；只用位移+透明度，不缩放文字 */
+.view.is-active.enter{animation:viewIn calc(.34s * var(--spd)) cubic-bezier(.22,.75,.3,1) both;will-change:opacity,transform}
+html.fast-swap .view.is-active.enter{animation-duration:.05s;will-change:auto}
+@keyframes viewIn{from{opacity:0;transform:translate3d(0,9px,0)}to{opacity:1;transform:none}}
 .home{flex:1 1 auto;min-height:calc(100vh - 200px);min-height:calc(100dvh - 200px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 0 24px;}
 .home-title{font-size:clamp(29px,7.4vw,60px);line-height:1.05;margin:0;letter-spacing:-1.4px;white-space:nowrap;font-weight:800;background:linear-gradient(100deg,var(--accent),var(--accent-lighter) 42%,var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;animation:homeIn calc(.55s * var(--spd)) cubic-bezier(.22,.75,.3,1) both;}
 html.light .home-title{background:linear-gradient(100deg,var(--accent),var(--accent-light) 42%,var(--accent-2));-webkit-background-clip:text;background-clip:text}
@@ -60,7 +63,7 @@ html.light .home-title{background:linear-gradient(100deg,var(--accent),var(--acc
 .mbtn .ar{margin-left:auto;color:var(--muted);font-size:16px;transition:transform .3s,color .3s}
 .mbtn:hover .ar{transform:translateX(4px);color:var(--accent)}
 .exit-btn:hover{color:#ff7a6b!important;border-color:rgba(255,122,107,.55)!important;background:rgba(255,122,107,.08)!important}
-body[data-view="home"] .exit-btn{display:inline-flex}
+html.is-home .exit-btn{display:inline-flex}
 .home-foot{margin-top:30px;font-size:12.5px;color:var(--muted);animation:homeIn calc(.55s * var(--spd)) calc(.34s * var(--spd)) cubic-bezier(.22,.75,.3,1) both}
 .home-foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
 .home-foot a:hover{color:var(--blue)}
@@ -468,6 +471,10 @@ html.perf-low .fps-chip,html.perf-low .fps-chip *,html.perf-low .fps-chip::after
 html.perf-low .fps-chip{transition:none !important}
 /* 性能模式下胶囊不跑流光/发光：conic 边框、混合高光层、文字发光全砍，只留实心胶囊 */
 html.perf-low.cfx .fps-chip{background:#081019 !important;border:1px solid var(--line) !important;box-shadow:0 8px 20px -16px rgba(0,0,0,.8) !important}
+/* 省电档的胶囊以前写死了深色底，浅色主题下会留成一块黑，这里跟着主题走 */
+html.perf-low.cfx.light .fps-chip{background:#ffffff !important;border-color:rgba(16,34,52,.14) !important;box-shadow:0 8px 20px -16px rgba(16,34,52,.32) !important}
+html.perf-low.cfx.light .fps-chip b{color:#0d8f68 !important}
+html.perf-low.cfx.light .fps-chip i{box-shadow:0 0 0 3px rgba(15,156,109,.16)}
 html.perf-low.cfx .fps-chip::after{display:none !important}
 html.perf-low.cfx .fps-chip b{background:none !important;-webkit-text-fill-color:currentColor !important;color:var(--accent) !important;filter:none !important}
 html.perf-low.cfx .fps-icon{filter:none !important}
@@ -553,6 +560,16 @@ html.light .fx-comet{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(4
 .fps-alert button{appearance:none;cursor:pointer;font:inherit;font-size:13px;font-weight:600;color:#05130d;padding:8px 16px;border-radius:999px;border:0;white-space:nowrap;background:linear-gradient(140deg,#35d39a,#7cf0c4);box-shadow:0 8px 20px -10px rgba(53,211,154,.85);}
 .fps-alert button:active{transform:scale(.97)}
 html.turbo .fps-alert{display:none}
+/* 换主题：支持的浏览器（Chrome / Safari 18+）走 View Transition，旧画面直接拍成一张图淡出，
+   重绘在新的画面背后做完，肉眼看到的是顺滑的交叉淡化，不会一卡一卡地重画整页 */
+@media (prefers-reduced-motion: no-preference){
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:cubic-bezier(.22,.75,.3,1)}
+}
+/* 换主题那一瞬间：全站过渡先关掉，改完立刻恢复。原来几百个元素一起跑 .4s 过渡，手机直接变 PPT */
+html.swap *,html.swap *::before,html.swap *::after{transition:none!important}
+html.swap body::before,html.swapping body::before{animation-play-state:paused}
+html.swap .fx-deco span,html.swapping .fx-deco span{animation-play-state:paused}
+html.swapping #fxCanvas{display:none!important}
 /* 手指滑动期间：停掉最贵的那几样，松手 160ms 后自动恢复 */
 html.scrolling body::before{animation-play-state:paused;filter:none}
 html.scrolling #fxCanvas{display:none !important}
@@ -682,7 +699,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
       </div>
 
       <p class="home-foot">Mod 首页　·　<a href="https://github.com/MmLM-1/MmLM-1.github.io" target="_blank" rel="noopener">GitHub</a></p>
-      <p class="home-ver"><i></i>网站版本 <b>v12.24.1</b></p>
+      <p class="home-ver"><i></i>网站版本 <b>v12.24.3</b></p>
       <div class="home-upd">
         <button id="homeCheckUpd">检查更新</button>
         <button id="homeDiag">外观诊断</button>
@@ -1244,7 +1261,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
         <button class="btn-sub" id="tourStart">开始</button>
       </div>
       <div class="set-row">
-        <div><h3>检查更新</h3><p id="updState">当前版本 v12.24.1</p></div>
+        <div><h3>检查更新</h3><p id="updState">当前版本 v12.24.3</p></div>
         <button class="btn-sub" id="checkUpd">检查更新</button>
       </div>
     </div>
@@ -1258,7 +1275,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
 
   <footer>
     <span>Mod 首页</span>
-    <span><a href="https://github.com/MmLM-1/MmLM-1.github.io" target="_blank" rel="noopener">GitHub</a>　·　<a href="https://modrinth.com/user/jian661429" target="_blank" rel="noopener">Modrinth</a>　·　<a href="LICENSE.txt" target="_blank" rel="noopener">ARR 许可证</a>　·　<b style="color:var(--muted);font-weight:400">v12.24.1</b></span>
+    <span><a href="https://github.com/MmLM-1/MmLM-1.github.io" target="_blank" rel="noopener">GitHub</a>　·　<a href="https://modrinth.com/user/jian661429" target="_blank" rel="noopener">Modrinth</a>　·　<a href="LICENSE.txt" target="_blank" rel="noopener">ARR 许可证</a>　·　<b style="color:var(--muted);font-weight:400">v12.24.3</b></span>
   </footer>
 </div>
 
@@ -1283,7 +1300,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
   <div class="upd-box">
     <div class="upd-top">
       <span class="upd-badge">新版本</span>
-      <h2 id="updTitle">网站更新到 <b id="updVer">v12.24.1</b></h2>
+      <h2 id="updTitle">网站更新到 <b id="updVer">v12.24.3</b></h2>
       <p id="updFrom">你上次看的是旧版，这次改了这些：</p>
     </div>
     <ul class="upd-list" id="updList"></ul>
@@ -1315,7 +1332,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
   <div class="notice-box">
     <div class="notice-top">
       <h2 id="nTitle">免责声明 · 使用前请读一遍</h2>
-      <p>v12.24.1　·　本站全部内容和这里下载的每个模组都适用。往下滑看完，再决定同不同意（5 秒后按钮才能点）。</p>
+      <p>v12.24.3　·　本站全部内容和这里下载的每个模组都适用。往下滑看完，再决定同不同意（5 秒后按钮才能点）。</p>
     </div>
     <div class="notice-body">
       <h4>先看这一句</h4>
@@ -1437,15 +1454,58 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
 
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 
-  function applyTheme(){
+  /* 能拍视图快照就拍：重绘藏在淡入淡出后面，手机上不再看出「逐帧重画」 */
+  function canViewTransition(){
+    if(!document.startViewTransition) return false;
+    if(root.classList.contains('perf-low') || root.classList.contains('turbo')) return false;
+    if(document.hidden) return false;
+    return true;
+  }
+
+  var bundleT = 0, bundleAt = 0, bundleWaiting = false;
+  function runBundle(){
+    bundleAt = performance.now();
+    var run = function(){ applyThemeBundle(); syncSegs(); };
+    if(canViewTransition()){ try{ document.startViewTransition(run); return; }catch(err){} }
+    run();
+  }
+  function queueBundle(){
+    if(bundleWaiting) return;                  /* 已经排了一次，连点只记最后一次的状态 */
+    var wait = Math.max(0, 160 - (performance.now() - bundleAt));
+    if(wait <= 0){ runBundle(); return; }
+    bundleWaiting = true;
+    clearTimeout(bundleT);
+    bundleT = setTimeout(function(){
+      bundleWaiting = false;
+      runBundle();
+    }, wait);
+  }
+
+  var swapReleaseT = 0;
+  function applyTheme(quiet){
     var light = state.theme === 'light';
+    if(quiet) root.classList.add('swap');       /* 换色期间关掉全站过渡，只做一次重算 */
     root.setAttribute('data-theme', light ? 'light' : 'dark');
     root.classList.toggle('light', light);
     for(var k in LVARS){ if(light){ root.style.setProperty(k, LVARS[k]); } else { root.style.removeProperty(k); } }
     var csm = document.getElementById('csm');
     if(csm){ csm.setAttribute('content', light ? 'only light' : 'only dark'); }
     try{ root.style.colorScheme = light ? 'only light' : 'only dark'; }catch(e){}
-    void root.offsetWidth;   /* 强制重算，避免个别 WebKit 内核残留旧配色 */
+    if(quiet){
+      /* 不再强制读 layout（那一句在手机上要几十毫秒）。两帧后放开过渡，让浏览器自己合并重绘 */
+      clearTimeout(swapReleaseT);
+      swapReleaseT = setTimeout(function(){ root.classList.remove('swap'); }, 120);
+    }else{
+      void root.offsetWidth;   /* 首次载入才强制一次，避免个别 WebKit 内核残留旧配色 */
+    }
+  }
+
+  /* 只换主题时用的精简通道：不碰圆角/速度/性能档这些跟配色无关的东西 */
+  function applyThemeBundle(){
+    applyTheme(true);
+    applyAccent();
+    applyGlass();
+    syncSegs();
   }
   var LVARS = {
     '--bg':'#f2f6fa', '--head-bg':'rgba(242,246,250,.86)',
@@ -1664,13 +1724,17 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
         try{ localStorage.removeItem('mmlm_maxfx'); }catch(e){}
       }
     }
+    syncSegs();
+    applyChipFx();
+  }
+
+  function syncSegs(){
     Array.prototype.forEach.call(document.querySelectorAll('.seg, .swatches'), function(box){
       var key = box.dataset.key;
       Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){
         b.classList.toggle('on', b.dataset.val === state[key]);
       });
     });
-    applyChipFx();
   }
 
   function activeTab(){
@@ -1716,37 +1780,87 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
     lastSwap = now;
     if(lastQuick !== quick){
       lastQuick = quick;
-      root.classList.toggle('fast-swap', quick);
-      root.style.setProperty('--xspd', quick ? '.01' : '1');   /* 连点时把入场动画压掉，不刷全树 */
+      root.classList.toggle('fast-swap', quick);   /* 连点时用类压掉入场动画，不碰自定义属性 */
     }
 
-    views.forEach(function(v){ v.classList.remove('is-active'); });
-    if(!quick && !lite) void next.offsetWidth;   /* 只有全特效下才强制回流重播动画 */
-    next.classList.add('is-active');
-    if(!lite){
-      root.classList.add('swapping');            /* 切页这一下先停掉背景漂移和胶囊动画 */
-      clearTimeout(swapEnd);
-      swapEnd = setTimeout(function(){ root.classList.remove('swapping'); }, 180);
-    }
-    current = name;
-    body.setAttribute('data-view', name);
-    tabs.forEach(function(t){
-      var on = t.dataset.view === name || (name.indexOf('mod-') === 0 && t.dataset.view === 'get');
-      t.classList.toggle('is-active', on);
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    requestAnimationFrame(placePill);   /* 指示条挪位并到下一帧，别卡在点击那一帧 */
+    /* 能拍快照就把整段改动放进视图过渡里：旧画面先定住，新画面在背后画完再淡进来，
+       手机上看到的是平滑的交叉淡化，而不是一帧一帧地重画整页 */
+    var vt = (!quick && canViewTransition());
+    var apply = function(){
+      views.forEach(function(v){ v.classList.remove('is-active', 'enter'); });
+      next.classList.add('is-active');
+      if(!quick && !lite && !vt){
+        /* 下一帧再加动画类重播，不再同步读 offsetWidth（那一读要把整页布局算完） */
+        next.dataset.enterOn = '1';
+        requestAnimationFrame(function(){
+          if(next.dataset.enterOn !== '1') return;
+          next.classList.add('enter');
+          clearTimeout(next._enterT);
+          next._enterT = setTimeout(function(){ next.classList.remove('enter'); }, 620);
+        });
+      }
+      if(!lite){
+        root.classList.add('swapping');            /* 切页这一下先停掉背景漂移和胶囊动画 */
+        clearTimeout(swapEnd);
+        swapEnd = setTimeout(function(){ root.classList.remove('swapping'); }, 180);
+      }
+      current = name;
+      root.classList.toggle('is-home', name === 'home');
+      tabs.forEach(function(t){
+        var on = t.dataset.view === name || (name.indexOf('mod-') === 0 && t.dataset.view === 'get');
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      requestAnimationFrame(placePill);   /* 指示条挪位并到下一帧，别卡在点击那一帧 */
 
-    if(push && location.hash !== '#' + name){ history.pushState({ view: name }, '', '#' + name); }
-    if(state.remember === 'on'){
-      state.last = name;
-      clearTimeout(lastSaveT);
-      lastSaveT = setTimeout(save, 300);   /* 连续切页时不要每次都写盘 */
+      if(push && location.hash !== '#' + name){ history.pushState({ view: name }, '', '#' + name); }
+      if(state.remember === 'on'){
+        state.last = name;
+        clearTimeout(lastSaveT);
+        lastSaveT = setTimeout(save, 300);   /* 连续切页时不要每次都写盘 */
+      }
+      if(window.scrollY > 0){ scrollMute = performance.now() + 140; window.scrollTo(0, 0); }
+      try{ document.dispatchEvent(new CustomEvent('viewchanged')); }catch(e){}   /* 首页和内容页顶栏不一样宽，重算胶囊位置 */
+      if(!lite){ try{ document.dispatchEvent(new CustomEvent('chipin')); }catch(e){} }
+    };
+    if(vt){
+      try{ document.startViewTransition(apply); return; }catch(err){}
     }
-    if(window.scrollY > 0){ scrollMute = performance.now() + 140; window.scrollTo(0, 0); }
-    try{ document.dispatchEvent(new CustomEvent('viewchanged')); }catch(e){}   /* 首页和内容页顶栏不一样宽，重算胶囊位置 */
-    if(!lite){ try{ document.dispatchEvent(new CustomEvent('chipin')); }catch(e){} }
+    apply();
   }
+
+  /* ---------- 空闲预热 ----------
+     页面是 display:none 的，第一次切进去要整页重排（实测 200ms 上下，手机上就是卡一下）。
+     下面在空闲时把每个页面在屏幕外偷偷排一遍版，真正切过去时只补画，不再现算。 */
+  var warmQueue = [], warmStarted = false, warmTimer = 0;
+  function warmCollect(){
+    warmQueue = views.filter(function(v){ return !v.classList.contains('is-active'); });
+  }
+  function warmOne(){
+    warmTimer = 0;
+    var v = warmQueue.shift();
+    if(!v){ warmStarted = true; return; }
+    if(v.classList.contains('is-active')){ warmNext(); return; }   /* 用户已经点进去了，别再碰它 */
+    var keep = v.getAttribute('style') || '';
+    v.setAttribute('style', 'display:block;visibility:hidden;position:absolute;left:0;right:0;top:0;height:0;overflow:hidden;pointer-events:none');
+    void v.offsetHeight;                       /* 这一次读就是让浏览器把这一页排完 */
+    if(keep){ v.setAttribute('style', keep); } else { v.removeAttribute('style'); }
+    warmNext();
+  }
+  function warmNext(){
+    if(warmTimer || !warmQueue.length) return;
+    if(document.hidden) return;
+    if(window.requestIdleCallback){ warmTimer = requestIdleCallback(warmOne, { timeout: 1200 }); }
+    else { warmTimer = setTimeout(warmOne, 160); }
+  }
+  function warmStart(){
+    if(warmStarted) return;
+    warmCollect();
+    warmNext();
+  }
+  window.addEventListener('load', function(){ setTimeout(warmStart, 700); });
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ setTimeout(warmStart, 200); }).catch(function(){}); }
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && !warmStarted) warmNext(); });
 
   function exitSite(labelEl){
       if(labelEl){ labelEl.textContent = '正在退出…'; }
@@ -1825,8 +1939,16 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
     var b = e.target.closest('.seg button, .swatch');
     if(!b) return;
     var key = b.parentElement.dataset.key;
+    var same = (state[key] === b.dataset.val);
     state[key] = b.dataset.val;
-    save(); applySettings();
+    save();
+    if(key === 'theme' || key === 'accent'){
+      if(same){ syncSegs(); return; }          /* 点已经选中的那个，不白算一遍 */
+      syncSegs();
+      queueBundle();
+      return;
+    }
+    applySettings();
     if(key === 'chipSpeed'){
       setTimeout(function(){ try{ document.dispatchEvent(new CustomEvent('chipin')); }catch(err){} }, 30);
     }
@@ -1989,7 +2111,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
     }
     function fxResize(){
       if(!fxCanvas) return;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.25);   /* 光斑本来就是虚的，没必要按满分辨率画 */
       fxCanvas.width = Math.round(window.innerWidth * dpr);
       fxCanvas.height = Math.round(window.innerHeight * dpr);
     }
@@ -2774,9 +2896,19 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
   if(reOpen){ reOpen.addEventListener('click', function(){ openNotice(false); }); }
 
   /* 版本号规则：v主.次.序号（点号分段）。序号写到 30 就进位一次（v12.24.30 → v12.25.1），主号长期不动。 */
-  var SITE_VERSION = 'v12.24.1';
+  var SITE_VERSION = 'v12.24.3';
   var SEEN_KEY = 'mmlm_seen_version';
   var CHANGE_LOG = {
+    'v12.24.3': [
+      '修掉刚进网页就切浅色、FPS 胶囊留在深色那块的问题：省电档原来把胶囊底色写死了，现在跟着主题走'
+    ],
+    'v12.24.2': [
+      '换深浅色不再卡：以前点一下要等几百个元素一起跑 0.4 秒过渡，现在颜色直接换过去，过渡全关掉',
+      '切页不再现算整页布局：每个页面提前在后台排好版，点进去只补画，不再有那一下卡顿',
+      '连点主题、连点导航合并成一次渲染，手指戳得再快也不会排队堆起来',
+      '支持视图过渡的浏览器（Chrome、Safari 18 以上）加了一层交叉淡化，重绘藏在淡入淡出后面',
+      '满血特效的光斑画布降到 1.25 倍分辨率，光是虚的看不出差别，省下来的都变成帧率'
+    ],
     'v12.24.1': [
       'QuietCmd 页补全：常用指令里两条 AI 指令标了「需搭配 jian_In-Game AI」，remove quietcmd 也做成可点复制，步骤 6 补齐四个标签指令',
       'QuietCmd 的审批卡写明：访客让 AI 要物品、切模式的请求同样走这张卡，批准后才以高权限执行',
@@ -2786,7 +2918,8 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
       '版本表补游戏版本与 Java 25：MC 26.2 及以上，26.3 实测可跑，26.4 未验证',
       '信息显示 HUD 的坐标改成「保留一位小数、每 0.25 秒刷新」，朝向补「八方向 + 角度」',
       '版本号改用点号分段：v12.24.1，之后 v12.24.2、v12.24.3 这样往上走，到 30 进位成 v12.25.1',
-      '全站文案重写一遍：把对仗堆砌、营销腔和长句拆掉，改成平时说话的口气，内容一个没少'
+      '全站文案重写一遍：把对仗堆砌、营销腔和长句拆掉，改成平时说话的口气，内容一个没少',
+      '修掉版本号倒退的假更新提示：现在只有线上或这一页真的比上次新才弹窗，线上比本地旧时只提示等 Pages 刷新'
     ],
     'v12.24-01': [
       '版本口径统一：QuietCmd / In-Game AI 的下载卡改成「MC 26.2+ · Java 25」，不再写「Fabric 1.20+ 通用」',
@@ -2878,8 +3011,19 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
   var updTarget = SITE_VERSION;      /* 弹层里点重启要换成的版本 */
 
   function seenVersion(){ try{ return localStorage.getItem(SEEN_KEY) || ''; }catch(e){ return ''; } }
-  function markSeen(v){ try{ localStorage.setItem(SEEN_KEY, v || SITE_VERSION); }catch(e){} }
-  function pendingUpdate(){ var seen = seenVersion(); return !!seen && seen !== SITE_VERSION; }
+  function markSeen(v){
+    var want = v || SITE_VERSION;
+    /* 只往新的记：别让缓存里的旧页面把“已看过”写回老版本号 */
+    try{ if(seenVersion() && cmpVer(want, seenVersion()) < 0) want = seenVersion(); }catch(e){}
+    try{ localStorage.setItem(SEEN_KEY, want); }catch(e){}
+  }
+  /* 只有“这一页比上次看的版本新”才弹更新框；版本倒退、或版本号写法变了都不弹 */
+  function pendingUpdate(){
+    var seen = seenVersion();
+    if(!seen) return false;
+    if(seen === SITE_VERSION) return false;
+    return cmpVer(SITE_VERSION, seen) > 0;
+  }
 
   function setCheck(text, cls){
     var ids = ['updState', 'homeUpdState'], i, el;
@@ -2947,7 +3091,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
   }
   var REPO = GH_USER + '/' + repoSlug();
   var BRANCH = 'main';
-  var SITE_BUILD = '2026-12-25T00:46+08:00';   /* 这一版打包的时间，用来跟 GitHub 上的提交时间比 */
+  var SITE_BUILD = '2026-12-25T03:05+08:00';   /* 这一版打包的时间，用来跟 GitHub 上的提交时间比 */
 
   function grabVersion(url){
     return fetch(url, { cache:'no-store', credentials:'omit' }).then(function(r){
@@ -3016,10 +3160,12 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
         var now = new Date();
         if(cmpVer(v, SITE_VERSION) > 0){
           setCheck('发现新版本 ' + v + '（你现在 ' + SITE_VERSION + '）', 'new');
-          showUpdateEx(v, [
+          showUpdateEx(v, CHANGE_LOG[v] || [
             '线上已经部署了 ' + v + '，这一页还是 ' + SITE_VERSION + ' 的旧代码',
             '点「重启网站继续」就会换成新版，旧代码不会留在缓存里'
           ], SITE_VERSION, v);
+        }else if(cmpVer(v, SITE_VERSION) < 0){
+          setCheck('线上还是 ' + v + '，比这一页（' + SITE_VERSION + '）旧，等 Pages 刷新完再查一次', 'warn');
         }else{
           var t = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
           setCheck('已是最新版本 ' + SITE_VERSION + '（' + t + ' 查过）', 'ok');
