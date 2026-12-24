@@ -92,6 +92,8 @@ h2{font-size:18.5px;margin:40px 0 6px;letter-spacing:.2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{appearance:none;cursor:pointer;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.6px;color:var(--text-dim);padding:7px 12px;border-radius:calc(10px * var(--rs));background:var(--inset);border:1px solid var(--line);transition:.22s;}
 .chip:hover,.chip.done{background:var(--accent-soft);border-color:var(--accent-line);color:var(--text)}
+.chip.ai{border-style:dashed}
+.chips .need{font-size:11.5px;color:var(--muted);align-self:center;line-height:1.5}
 .list-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .list-head h1{margin-bottom:6px}
 .refresh{display:inline-flex;align-items:center;gap:7px;appearance:none;cursor:pointer;font:inherit;font-size:13.5px;color:var(--blue);padding:9px 18px;border-radius:999px;background:var(--blue-soft);border:1px solid var(--blue-line);transition:.22s;margin-bottom:6px;white-space:nowrap;}
@@ -680,7 +682,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
       </div>
 
       <p class="home-foot">Mod 首页　·　<a href="https://github.com/MmLM-1/MmLM-1.github.io" target="_blank" rel="noopener">GitHub</a></p>
-      <p class="home-ver"><i></i>网站版本 <b>v12.23-03</b></p>
+      <p class="home-ver"><i></i>网站版本 <b>v12.24.1</b></p>
       <div class="home-upd">
         <button id="homeCheckUpd">检查更新</button>
         <button id="homeDiag">外观诊断</button>
@@ -728,18 +730,18 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
       </button>
     </div>
 
-    <p class="sub" style="margin-top:22px">点进去就能直接下载 jar，不用跳第三方站点。刷新 = 重新载入这个页面，看版本号有没有变。</p>
+    <p class="sub" style="margin-top:22px">点进去就是下载页，jar 直接从这儿下，不用去别的站。刷新只是把页面重读一遍，看看版本号变没变。</p>
   </section>
 
 <section class="view" id="mod-quietcmd" role="tabpanel">
     <p class="crumb"><button data-go="get">我的模组</button> / QuietCmd</p>
     <h1><em>QuietCmd</em></h1>
-    <p class="lead">装了它就够了：<b>服务端装上即生效</b>，进服的人不用装任何东西。</p>
+    <p class="lead">装在<b>开服那台机器</b>上就行，进来的人什么都不用装。</p>
 
     <div class="dl">
       <a class="dl-card here" href="downloads/QuietCmd-1.3.5.jar" download>
         <div class="dl-top"><span class="dl-name">QuietCmd 1.3.5</span><span class="badge">站内直下</span></div>
-        <p class="dl-desc">点一下就下，不用跳走。28 KB · Fabric 1.20+ 通用 · SHA-1 <b>6867fba6…</b></p>
+        <p class="dl-desc">点一下就下，不用跳走。28 KB · MC 26.2+ · Java 25 · SHA-1 <b>6867fba6…</b></p>
         <div class="dl-go">下载 QuietCmd-1.3.5.jar ↓</div>
       </a>
       <div class="dl-card soon" aria-disabled="true">
@@ -750,14 +752,14 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
     </div>
 
     <h2>六个核心机制</h2>
-    <p class="sub">全部在服务端生效，双端装也行。</p>
+    <p class="sub">全在服务端跑，两边都装也不打架。</p>
     <div class="grid">
-      <div class="card"><h3><span>1</span>只读白名单</h3><p>seed、list、help、locate、time query、msg、ai 照常用，其余一律拦。</p></div>
-      <div class="card"><h3><span>2</span>永久禁创造</h3><p>入口一层、底层 <b>ServerPlayerGameMode</b> 再一层，绕不过去。</p></div>
-      <div class="card"><h3><span>3</span>规则与难度锁</h3><p>改不了游戏规则，改不了难度，连「编辑游戏规则」界面也封掉。</p></div>
-      <div class="card"><h3><span>4</span>作弊全服通报</h3><p><b>全服红字</b>点名谁在试什么指令；他本人只见「已告知所有玩家」。</p></div>
-      <div class="card"><h3><span>5</span>房主审批卡</h3><p>被拦下的命令变成一张卡：【批准】【拒绝】，60 秒不处理自动作废。</p></div>
-      <div class="card"><h3><span>6</span>房主豁免</h3><p>名字在内置白名单 <b>HOST_NAMES</b> 里的人不受这套限制管。</p></div>
+      <div class="card"><h3><span>1</span>只读白名单</h3><p>查种子、看在线、查时间、问 AI 这些照常能用，别的一律拦。</p></div>
+      <div class="card"><h3><span>2</span>永久禁创造</h3><p>不是只拦指令，底层 <b>ServerPlayerGameMode</b> 也不给进创造，绕不过去。</p></div>
+      <div class="card"><h3><span>3</span>规则与难度锁</h3><p>规则和难度都改不动，连「编辑游戏规则」那个界面也点不开。</p></div>
+      <div class="card"><h3><span>4</span>作弊全服通报</h3><p>谁试了什么指令，全服红字写出来；他自己只看到一句「已告知所有玩家」。</p></div>
+      <div class="card"><h3><span>5</span>房主审批卡</h3><p>被拦下的命令变成一张卡：【批准】【拒绝】，60 秒不处理自动作废。<b>访客让 AI 要物品、切模式的请求也走同一张卡</b>：点了批准才以高权限执行，点拒绝或超时什么都不发生。</p></div>
+      <div class="card"><h3><span>6</span>房主豁免</h3><p>名字写进 <b>HOST_NAMES</b> 的人不受管，你自己当然在里面。</p></div>
     </div>
 
     <h2>长这样</h2>
@@ -786,14 +788,16 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
       <button class="chip" data-copy="/tag 玩家 add restrict">/tag 玩家 add restrict</button>
       <button class="chip" data-copy="/tag 玩家 remove restrict">/tag 玩家 remove restrict</button>
       <button class="chip" data-copy="/tag 玩家 add quietcmd">/tag 玩家 add quietcmd</button>
+      <button class="chip" data-copy="/tag 玩家 remove quietcmd">/tag 玩家 remove quietcmd</button>
       <button class="chip" data-copy="/qcmd ok 1">/qcmd ok &lt;编号&gt;</button>
       <button class="chip" data-copy="/qcmd no 1">/qcmd no &lt;编号&gt;</button>
-      <button class="chip" data-copy="ai 给我 3 个钻石">ai 给我 3 个钻石</button>
-      <button class="chip" data-copy="/aic">/aic</button>
+      <button class="chip ai" data-copy="ai 给我 3 个钻石">ai 给我 3 个钻石</button>
+      <button class="chip ai" data-copy="/aic">/aic</button>
+      <span class="need">虚线两条需搭配 jian_In-Game AI，只装 QuietCmd 时没反应</span>
     </div>
 
     <h2>使用方法</h2>
-    <p class="sub">从装好到把朋友锁上，三分钟。点芯片可复制。</p>
+    <p class="sub">装好到把朋友锁住，三分钟够。芯片点一下能复制。</p>
     <div class="guide">
       <div class="gstep">
         <span class="gn">1</span>
@@ -842,21 +846,24 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
         <span class="gn">6</span>
         <div>
           <h4>两个标签别搞混</h4>
-          <p><b>restrict</b>＝真的不能用；<b>quietcmd</b>＝只把他自己那边的指令反馈遮掉，权限照旧。两个可以同时加。</p>
+          <p><b>restrict</b>＝真的不能用；<b>quietcmd</b>＝只把他自己那边的指令反馈遮掉，权限照旧。两个可以同时加，加错用 remove 撤。</p>
           <div class="chips">
+            <button class="chip" data-copy="/tag 玩家 add restrict">/tag 玩家 add restrict</button>
+            <button class="chip" data-copy="/tag 玩家 remove restrict">/tag 玩家 remove restrict</button>
             <button class="chip" data-copy="/tag 玩家 add quietcmd">/tag 玩家 add quietcmd</button>
+            <button class="chip" data-copy="/tag 玩家 remove quietcmd">/tag 玩家 remove quietcmd</button>
           </div>
         </div>
       </div>
     </div>
 
     <h2>受限玩家能做什么</h2>
-    <p class="sub">只有带 restrict 的人受限，房主永久豁免，其他人默认不受影响。</p>
+    <p class="sub">只有打了 restrict 的人受限；你自己不受，别人默认也不受。</p>
     <div class="grid">
-      <div class="card"><h3><span>✓</span>永远放行</h3><p><b>/seed</b>、 <b>/list</b>、 <b>/help</b>、 <b>/version</b>、 <b>/locate</b>、 <b>/time query</b>、 <b>/tick query</b>、 <b>/worldborder get</b>、 <b>/gamerule</b>（≤两段只查）、聊天类 <b>/me /msg /tell /w /teammsg</b>，以及 <b>/ai /aic</b>。</p></div>
-      <div class="card"><h3><span>✕</span>一律拦截</h3><p><b>/give /summon /tp /effect /enchant /setblock /fill</b> 等改世界的指令，改难度、改规则、<b>/op /deop /kick /ban</b>，以及其他不在白名单里的指令。</p></div>
-      <div class="card"><h3><span>⛔</span>创造双层封死</h3><p>入口拦一层、底层 <b>ServerPlayerGameMode</b> 再拦一层，不是「打指令被拦」，是真的进不去；「编辑游戏规则」「修改难度」两个界面入口也一起封。</p></div>
-      <div class="card"><h3><span>!</span>违规会被点名</h3><p>全服红字：<b>AI"ML"察觉玩家 Alex 正在尝试输入指令：/gamemode creative</b>。本人只看到「已告知所有玩家」。同类通报 1.5 秒冷却，不存在的指令不算作弊。</p></div>
+      <div class="card"><h3><span>✓</span>永远放行</h3><p>这些都放行：<b>/seed /list /help /version /locate /time query /tick query /worldborder get</b>，<b>/gamerule</b> 只查（不超过两段），聊天类 <b>/me /msg /tell /w /teammsg</b>，还有 <b>/ai /aic</b>。</p></div>
+      <div class="card"><h3><span>✕</span>一律拦截</h3><p><b>/give /summon /tp /effect /enchant /setblock /fill</b> 这类改世界的，改难度改规则的，<b>/op /deop /kick /ban</b>，还有白名单以外的一切。</p></div>
+      <div class="card"><h3><span>⛔</span>创造双层封死</h3><p>入口拦一层、底层 <b>ServerPlayerGameMode</b> 再拦一层，人真的进不去；「编辑游戏规则」「修改难度」两个入口也一起封了。</p></div>
+      <div class="card"><h3><span>!</span>违规会被点名</h3><p>全服红字：<b>AI"ML"察觉玩家 Alex 正在尝试输入指令：/gamemode creative</b>。本人只看到「已告知所有玩家」。同类的 1.5 秒内不重复刷，不存在的指令不算作弊。</p></div>
     </div>
 
     <h2>几个容易踩的点</h2>
@@ -869,10 +876,11 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
     <table>
       <tr><th>模组</th><td><b>QuietCmd</b>（内部名 jian_Vanilla Texture Changer Fabric API）</td></tr>
       <tr><th>版本</th><td>1.3.5　·　配套 AI 1.4.4</td></tr>
-      <tr><th>加载器</th><td>Fabric</td></tr>
+      <tr><th>加载器</th><td>Fabric（Loader 0.19+）</td></tr>
+      <tr><th>游戏版本</th><td>MC 26.2 及以上（26.3 实测可跑，26.4 未验证）　·　Java 25 及以上</td></tr>
       <tr><th>装哪里</th><td><b>服务端的 mods 文件夹</b>，玩家端可选</td></tr>
       <tr><th>配置 / 依赖</th><td>无　·　无</td></tr>
-      <tr><th>许可证</th><td><a href="LICENSE.txt" target="_blank" rel="noopener"><b>All-Rights-Reserved（ARR，保留所有权利）</b></a><br><span class="sub" style="margin:0">与 Modrinth 项目页选的是同一项：可放整合包走自动下载、可录视频直播；改代码请先开 Issue</span></td></tr>
+      <tr><th>许可证</th><td><a href="LICENSE.txt" target="_blank" rel="noopener"><b>All-Rights-Reserved（ARR，保留所有权利）</b></a><br><span class="sub" style="margin:0">与 Modrinth 项目页选的是同一项：可放整合包走自动下载、可录视频直播；改代码请先开 Issue。<br>jar 内 fabric.mod.json 的 license 字段打包时漏改，仍是 CC0-1.0，下一版改正，以本条与 LICENSE.txt 为准</span></td></tr>
     </table>
     <p class="sub" style="margin-top:12px">把 jar 丢进 mods → 确认自己名字在 HOST_NAMES 里 → 开服，没有第二步配置。</p>
   </section>
@@ -880,12 +888,12 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
 <section class="view" id="mod-ai" role="tabpanel">
     <p class="crumb"><button data-go="get">我的模组</button> / jian_In-Game AI</p>
     <h1>jian_In-Game <em>AI</em></h1>
-    <p class="lead">聊天框里直接问它：<b>完全本地跑，不联网、不要 API Key</b>。装在客户端。</p>
+    <p class="lead">聊天框打 <b>ai</b> 加个空格就能问。全部本地算，不联网、不要 Key，装在<b>开服端</b>。</p>
 
     <div class="dl">
       <a class="dl-card here" href="downloads/jian_In-Game-AI-1.4.4.jar" download>
         <div class="dl-top"><span class="dl-name">jian_In-Game AI 1.4.4</span><span class="badge">站内直下</span></div>
-        <p class="dl-desc">点一下就下，不用跳走。32 KB · 丢进 mods 文件夹就能用 · SHA-1 <b>14853bb7…</b></p>
+        <p class="dl-desc">点一下就下，不用跳走。32 KB · MC 26.2+ · Java 25 · SHA-1 <b>14853bb7…</b></p>
         <div class="dl-go">下载 jian_In-Game-AI-1.4.4.jar ↓</div>
       </a>
       <a class="dl-card alt" href="https://modrinth.com/user/jian661429" target="_blank" rel="noopener">
@@ -902,7 +910,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
     </div>
 
     <h2>使用方法</h2>
-    <p class="sub">三种触发方式，效果一样。点芯片可复制。</p>
+    <p class="sub">四种打法，效果一样。芯片点一下能复制。</p>
     <div class="guide">
       <div class="gstep">
         <span class="gn">1</span>
@@ -934,50 +942,75 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
           </div>
         </div>
       </div>
+      <div class="gstep">
+        <span class="gn">4</span>
+        <div>
+          <h4>一次管多个人：<b>ai @a</b> / <b>ai @s</b></h4>
+          <p>要一次给所有玩家发东西、切模式，在 <b>ai</b> 后面加选择器。@a 是所有人，@s 只对自己，方括号里能排除某人（多个用逗号隔，如 <b>[name=!Alex,name=!Steve]</b>）。</p>
+          <div class="chips">
+            <button class="chip" data-copy="ai @a 给我一组钻石">ai @a &lt;要求&gt;</button>
+            <button class="chip" data-copy="ai @a[name=!玩家] 给我一组钻石">ai @a[name=!&lt;玩家&gt;] &lt;要求&gt;</button>
+            <button class="chip" data-copy="ai @s 给我 3 个钻石">ai @s &lt;要求&gt;</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <h2>它会干什么</h2>
     <div class="grid">
-      <div class="card"><h3><span>?</span>知识问答</h3><p><b>ai 海底神殿</b>、<b>ai 附魔</b>、<b>ai 红石</b>、<b>ai 刷怪塔</b>、<b>ai 信标</b>、<b>ai 苦力怕</b>、<b>ai 药水</b>……问「在哪」它会老实说给不出坐标，并告诉你怎么找。</p></div>
-      <div class="card"><h3><span>◷</span>查现场数据</h3><p><b>ai 几点了</b>（游戏内时间＋离天黑还有多久）、<b>ai 天气</b>、<b>ai 在线</b>（在线名单）、<b>ai 我的坐标</b>、<b>ai 种子</b>。</p></div>
-      <div class="card"><h3><span>✦</span>帮你干活</h3><p><b>ai 给我 3 个钻石</b>、<b>ai 给我一组铁</b>、<b>ai 给我一把钻石剑</b>、<b>ai 换生存</b>、<b>ai 把所有玩家改成生存</b>、<b>ai 除了我全改成冒险</b>。说法很宽松：换、切、改、变、回到、模式、开都认。</p></div>
-      <div class="card"><h3><span>◇</span>小玩法</h3><p><b>ai 猜数字</b> 开一局 1~100，接着直接发数字；<b>ai 12*8+5</b> 算算术，支持加减乘除和括号；<b>ai 你好</b> 也能正常闲聊。</p></div>
+      <div class="card"><h3><span>?</span>问攻略</h3><p><b>ai 附魔</b>、<b>ai 红石</b>、<b>ai 刷怪塔</b>、<b>ai 药水</b> 这些都能问。问「海底神殿在哪」它会直说给不了坐标，再告诉你按什么找。</p></div>
+      <div class="card"><h3><span>◷</span>查现在的数据</h3><p><b>ai 几点了</b> 给你游戏内时间，还告诉你离天黑多久；<b>ai 天气</b>、<b>ai 在线</b>、<b>ai 我的坐标</b>、<b>ai 种子</b> 也都问得到。</p></div>
+      <div class="card"><h3><span>✦</span>给东西、改模式</h3><p>要东西直说：<b>ai 给我 3 个钻石</b>、<b>ai 给我一把钻石剑</b>。换模式就 <b>ai 换生存</b>、<b>ai 把所有玩家改成生存</b>、<b>ai 把所有玩家改成旁观</b>，想排除自己说 <b>ai 除了我全改成冒险</b>。生存 / 创造 / 冒险 / 旁观都认，换、切、改、变、回到、开，这么说都行。</p></div>
+      <div class="card"><h3><span>⌫</span>收拾现场</h3><p>地上掉落物堆成山，<b>ai 清掉落物</b> 一句话清干净，刷完怪特别顺手。要数量时一组、半组、一组半、一盒、一箱都认，最多 <b>2304 个</b>；<b>ai 给我一组铁</b> 会自动换成铁锭。</p></div>
+      <div class="card"><h3><span>◇</span>玩点小的</h3><p><b>ai 猜数字</b> 开一局 1~100，之后带前缀猜，写 <b>ai 50</b>；不想玩了发 <b>ai 不玩了</b>。<b>ai 12*8+5</b> 能算加减乘除和括号，<b>ai 你好</b> 就是闲聊。</p></div>
+    </div>
+
+    <h2>房主改时间与天气</h2>
+    <p class="sub">这几条只有房主能直接生效，访客发会走审批卡。点芯片可复制。</p>
+    <div class="chips">
+      <button class="chip" data-copy="ai 天亮">ai 天亮</button>
+      <button class="chip" data-copy="ai 中午">ai 中午</button>
+      <button class="chip" data-copy="ai 天黑">ai 天黑</button>
+      <button class="chip" data-copy="ai 停雨">ai 停雨（放晴）</button>
+      <button class="chip" data-copy="ai 下雨">ai 下雨</button>
+      <button class="chip" data-copy="ai 打雷">ai 打雷</button>
     </div>
 
     <h2>连续对话：三层往下走</h2>
-    <p class="sub">同一个话题不会重复同一句话，三层走完会提醒你换话题。</p>
+    <p class="sub">同一个话题不会一直复读，三层说完会提醒你换个问题。</p>
     <div class="grid">
-      <div class="card"><h3><span>1</span>最要紧的思路</h3><p>先把这事的关键点讲清。</p></div>
-      <div class="card"><h3><span>2</span>具体怎么落地</h3><p>带多少东西、怎么标路、遇险怎么办。</p></div>
-      <div class="card"><h3><span>3</span>最常见的坑</h3><p>新手最容易翻车的那几个点。</p></div>
+      <div class="card"><h3><span>1</span>先说重点</h3><p>这事里最要紧的一点。</p></div>
+      <div class="card"><h3><span>2</span>再讲怎么做</h3><p>带多少东西、怎么找路、出事怎么办。</p></div>
+      <div class="card"><h3><span>3</span>最后说坑</h3><p>新手最容易翻车的地方。</p></div>
     </div>
 
     <h2>谁能让它干什么</h2>
     <div class="grid">
-      <div class="card"><h3><span>✓</span>所有人（含访客）</h3><p>聊天、问知识、查时间天气在线坐标种子、算算术、猜数字、连续对话——全部随便用。</p></div>
-      <div class="card"><h3><span>★</span>只有房主</h3><p>给物品、改模式、批量改模式等一切「改世界」的操作，房主说了直接生效。</p></div>
-      <div class="card"><h3><span>⇄</span>访客要改世界</h3><p>请求会变成房主聊天框里的一张审批卡，房主点【批准】才真的执行；点【拒绝】或 60 秒不理，什么都不会发生。</p></div>
+      <div class="card"><h3><span>✓</span>谁都能用</h3><p>聊天、问攻略、查时间天气、算算术、猜数字，访客也随便用。</p></div>
+      <div class="card"><h3><span>★</span>只有房主</h3><p>给东西、改模式这些动世界的，你自己说一句就生效。</p></div>
+      <div class="card"><h3><span>⇄</span>访客要改世界</h3><p>会变成你聊天框里的一张审批卡，点【批准】才执行；点【拒绝】或者 60 秒不理，就当没发生过。</p></div>
     </div>
 
     <h2>界面上的样子</h2>
-    <p class="sub">1.4.4 起每条回复都以 <b>[AI"ML"]</b> 开头，天蓝色；正文白色；能继续聊的回复末尾跟一个绿色【连续对话】。</p>
+    <p class="sub">1.4.4 起回复都以天蓝色的 <b>[AI"ML"]</b> 开头，正文白的；还能往下聊的，末尾跟一个绿色【连续对话】。</p>
 
     <h2>常见问题</h2>
     <details class="faq"><summary>需要联网吗？</summary><p>不需要。全部是本地规则引擎，断网照用，不调用任何在线服务、不要 API Key、不花一分钱，聊天内容也不会离开你的世界。</p></details>
-    <details class="faq"><summary>朋友要装模组吗？</summary><p>不用，只装房主开服那台机器的 mods 文件夹。</p></details>
+    <details class="faq"><summary>朋友要装模组吗？</summary><p>不用。装在<b>开服端</b>：单人/局域网就是房主自己的客户端 mods，专用服务器就放服务器的 mods 文件夹；朋友那边什么都不用装。</p></details>
     <details class="faq"><summary>为什么我打了 ai 却变成普通聊天？</summary><p>必须是小写 <b>ai</b> 加一个空格，且前面不能加别的字；写成 AI 或 Ai 也可能不认。</p></details>
     <details class="faq"><summary>连续对话点了没反应？</summary><p>确认装的是 <b>1.4.4</b> 及以上。按钮现在发的是无参数命令 <b>/aic</b>，也可以手动打一次试试。</p></details>
-    <details class="faq"><summary>猜数字中途不想玩了？</summary><p>直接问别的话题就行，猜数字状态会被清掉。</p></details>
+    <details class="faq"><summary>猜数字中途不想玩了？</summary><p>发 <b>ai 不玩了</b> 直接结束；问别的话题也会把猜数字状态清掉。猜的时候记得带前缀，写成 <b>ai 50</b>，只发一个 50 会被当成普通聊天。</p></details>
 
     <h2>版本与安装</h2>
     <table>
       <tr><th>模组</th><td><b>jian_In-Game AI</b></td></tr>
       <tr><th>版本</th><td>1.4.4　·　回复前缀 AI"ML"</td></tr>
-      <tr><th>加载器</th><td>Fabric</td></tr>
-      <tr><th>装哪里</th><td><b>客户端的 mods 文件夹</b>（想在哪台机器用就装哪台）</td></tr>
+      <tr><th>加载器</th><td>Fabric（Loader 0.19+）</td></tr>
+      <tr><th>游戏版本</th><td>MC 26.2 及以上（26.3 实测可跑，26.4 未验证）　·　Java 25 及以上</td></tr>
+      <tr><th>装哪里</th><td><b>开服端的 mods 文件夹</b>：单人 / 局域网 = 房主客户端，专用服务器 = 服务器 mods；朋友不用装</td></tr>
       <tr><th>配置 / 依赖</th><td>无配置文件　·　无前置</td></tr>
       <tr><th>联网</th><td><b>不需要</b>，全程本地运行</td></tr>
-      <tr><th>许可证</th><td><b>All-Rights-Reserved（ARR）</b>　·　与 QuietCmd、Modrinth 项目页一致</td></tr>
+      <tr><th>许可证</th><td><b>All-Rights-Reserved（ARR）</b>　·　与 QuietCmd、信息显示 HUD、Modrinth 项目页一致<br><span class="sub" style="margin:0">jar 内 fabric.mod.json 的 license 字段漏改为 CC0-1.0，下一版改正，以本条与 LICENSE.txt 为准</span></td></tr>
     </table>
 
   </section>
@@ -985,7 +1018,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
 <section class="view" id="mod-hud" role="tabpanel">
     <p class="crumb"><button data-go="get">我的模组</button> / 信息显示 HUD</p>
     <h1>信息显示 <em>HUD</em></h1>
-    <p class="lead">游戏角上直接显示<b>天数、坐标、FPS、朝向</b>，不用按 F3，也没有一整屏调试行。纯客户端，装进 mods 就能用。</p>
+    <p class="lead">屏幕角上就四行：<b>天数、坐标、帧率、朝向</b>。不用按 F3，也不会糊一屏调试字。只装自己这边，扔进 mods 就成。</p>
 
     <div class="dl">
       <a class="dl-card here" href="downloads/jian_Info%20HUD-1.2.0.jar" download="jian_Info-HUD-1.2.0.jar">
@@ -1001,12 +1034,12 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
     </div>
 
     <h2>画面上有哪几行</h2>
-    <p class="sub">四行都能单独开关，默认只开前三行。</p>
+    <p class="sub">四行能一根一根关，默认开前三条。</p>
     <div class="grid">
-      <div class="card"><h3><span>1</span>天数与维度</h3><p>第 12 天 · 主世界，换维度自动换名字。</p></div>
-      <div class="card"><h3><span>XYZ</span>坐标</h3><p>X / Y / Z 实时位置，用整数运算写小数，数字不抖。</p></div>
-      <div class="card"><h3><span>FPS</span>帧率</h3><p>每 250 毫秒采一次，不会一直跳。</p></div>
-      <div class="card"><h3><span>◷</span>朝向</h3><p>东南西北加角度，例如「东南 135°」。</p></div>
+      <div class="card"><h3><span>1</span>天数与维度</h3><p>像「第 12 天 · 主世界」，换了维度名字跟着换。</p></div>
+      <div class="card"><h3><span>XYZ</span>坐标</h3><p>X / Y / Z 保留一位小数，每 0.25 秒刷新一次。</p></div>
+      <div class="card"><h3><span>FPS</span>帧率</h3><p>250 毫秒采一次，数字不会一直抖。</p></div>
+      <div class="card"><h3><span>◷</span>朝向</h3><p>八方向 + 角度，例如「东南 135°」。</p></div>
     </div>
 
     <h2>三步装好</h2>
@@ -1015,7 +1048,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
         <span class="gn">1</span>
         <div>
           <h4>丢进客户端的 mods 文件夹</h4>
-          <p>需要 <b>Fabric Loader 0.19+</b>、<b>MC 26.2 及以上</b>、<b>Java 21+</b>。纯客户端，服务器不用装。旧的 1.0.0 / 1.0.1 先删掉，同一个模组 ID 的 jar 不能共存。</p>
+          <p>要 <b>Fabric Loader 0.19+</b>、<b>MC 26.2 及以上</b>、<b>Java 25+</b>。只装自己这边，服务器不用管。旧的 1.0.x 先删掉，同一个模组 ID 两个 jar 放一起会打架。</p>
         </div>
       </div>
       <div class="gstep">
@@ -1028,8 +1061,8 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
       <div class="gstep">
         <span class="gn">3</span>
         <div>
-          <h4>左上角实时预览，点【完成】立刻生效</h4>
-          <p>改一个值预览马上变，不用退游戏重进；位置、颜色、底板都所见即所得。</p>
+          <h4>左上角有预览，点【完成】马上生效</h4>
+          <p>改一个值，预览立刻跟着变，不用退游戏；位置、颜色、底板都能当场看出来。</p>
         </div>
       </div>
     </div>
@@ -1043,9 +1076,9 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
     </table>
 
     <h2>常见问题</h2>
-    <details class="faq"><summary>服务器要装吗？</summary><p>不用。它只读你自己客户端的画面数据，装在自己电脑的 mods 文件夹就行。</p></details>
-    <details class="faq"><summary>和小地图重叠怎么办？</summary><p>避让默认是「自动」：认出 Xaero's 或 JourneyMap 会让出 130px，其他小地图让 60px。也可以在设置里手动固定成 130 / 100 / 60 或关闭。</p></details>
-    <details class="faq"><summary>升级后旧设置还在吗？</summary><p>在。1.0.x 的配置能直接读，旧的「自动避让」开关会自动转成新的避让档位；单个配置项写坏只回退那一项，不会整份丢失。配置文件在 <b>config/jian_info_hud.txt</b>。</p></details>
+    <details class="faq"><summary>服务器要装吗？</summary><p>不用。它只读你屏幕上的信息，装在自己电脑的 mods 里就够了。</p></details>
+    <details class="faq"><summary>和小地图重叠怎么办？</summary><p>避让默认「自动」：认出 Xaero's 或 JourneyMap 会让出 130px，别的小地图让 60px。也能在设置里钉死成 130 / 100 / 60，或者干脆关掉。</p></details>
+    <details class="faq"><summary>升级后旧设置还在吗？</summary><p>在。1.0.x 的配置能直接读，旧的「自动避让」开关会转成新的档位；某一项写坏了只回退那一项，不会整份丢。配置在 <b>config/jian_info_hud.txt</b>。</p></details>
     <details class="faq"><summary>文字在亮背景上看不清？</summary><p>打开「背景底板」或「文字阴影」，也可以换一种颜色。1.2.0 已经修掉旧版透明色看不见的问题。</p></details>
 
     <h2>版本与安装</h2>
@@ -1053,12 +1086,12 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
       <tr><th>模组</th><td><b>jian_Info HUD</b>（信息显示模组）</td></tr>
       <tr><th>版本</th><td>1.2.0</td></tr>
       <tr><th>加载器</th><td>Fabric Loader ≥ 0.19</td></tr>
-      <tr><th>游戏版本</th><td>MC 26.2 及以上　·　Java 21 及以上</td></tr>
+      <tr><th>游戏版本</th><td>MC 26.2 及以上　·　Java 25 及以上</td></tr>
       <tr><th>装哪里</th><td><b>客户端的 mods 文件夹</b>，服务器不需要</td></tr>
       <tr><th>可选依赖</th><td>Mod Menu（在模组列表里打开设置）</td></tr>
       <tr><th>配置文件</th><td>config/jian_info_hud.txt</td></tr>
       <tr><th>联网</th><td><b>不需要</b>，不发送任何数据</td></tr>
-      <tr><th>许可证</th><td>jar 内标注 <b>CC0-1.0</b></td></tr>
+      <tr><th>许可证</th><td><a href="LICENSE.txt" target="_blank" rel="noopener"><b>All-Rights-Reserved（ARR，保留所有权利）</b></a><br><span class="sub" style="margin:0">与 QuietCmd、In-Game AI 一致。三个 jar 的 fabric.mod.json 里 license 字段都是打包漏改的 CC0-1.0，下一版一并改正；以本站与 LICENSE.txt 为准</span></td></tr>
     </table>
 
   </section>
@@ -1070,13 +1103,13 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
     </div>
 
     <h2>选一个方式</h2>
-    <p class="sub">点开是收款码，长按识别即可。</p>
+    <p class="sub">微信、支付宝的码还没放上去，点了只会看到提示；现在想支持就用「爱发电」。</p>
     <div class="spons">
       <button class="spon" data-qr="微信" data-src="assets/wx.png">
-        <div class="ico">💚</div><h3>微信</h3><p>扫码转账</p>
+        <div class="ico">💚</div><h3>微信</h3><p>码待补充</p>
       </button>
       <button class="spon" data-qr="支付宝" data-src="assets/alipay.png">
-        <div class="ico">💙</div><h3>支付宝</h3><p>扫码转账</p>
+        <div class="ico">💙</div><h3>支付宝</h3><p>码待补充</p>
       </button>
       <a class="spon" href="https://afdian.com/a/jian661429" target="_blank" rel="noopener">
         <div class="ico">🌱</div><h3>爱发电</h3><p>按月支持</p>
@@ -1211,7 +1244,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
         <button class="btn-sub" id="tourStart">开始</button>
       </div>
       <div class="set-row">
-        <div><h3>检查更新</h3><p id="updState">当前版本 v12.23-03</p></div>
+        <div><h3>检查更新</h3><p id="updState">当前版本 v12.24.1</p></div>
         <button class="btn-sub" id="checkUpd">检查更新</button>
       </div>
     </div>
@@ -1225,7 +1258,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
 
   <footer>
     <span>Mod 首页</span>
-    <span><a href="https://github.com/MmLM-1/MmLM-1.github.io" target="_blank" rel="noopener">GitHub</a>　·　<a href="https://modrinth.com/user/jian661429" target="_blank" rel="noopener">Modrinth</a>　·　<a href="LICENSE.txt" target="_blank" rel="noopener">ARR 许可证</a>　·　<b style="color:var(--muted);font-weight:400">v12.23-03</b></span>
+    <span><a href="https://github.com/MmLM-1/MmLM-1.github.io" target="_blank" rel="noopener">GitHub</a>　·　<a href="https://modrinth.com/user/jian661429" target="_blank" rel="noopener">Modrinth</a>　·　<a href="LICENSE.txt" target="_blank" rel="noopener">ARR 许可证</a>　·　<b style="color:var(--muted);font-weight:400">v12.24.1</b></span>
   </footer>
 </div>
 
@@ -1250,7 +1283,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
   <div class="upd-box">
     <div class="upd-top">
       <span class="upd-badge">新版本</span>
-      <h2 id="updTitle">网站更新到 <b id="updVer">v12.23-03</b></h2>
+      <h2 id="updTitle">网站更新到 <b id="updVer">v12.24.1</b></h2>
       <p id="updFrom">你上次看的是旧版，这次改了这些：</p>
     </div>
     <ul class="upd-list" id="updList"></ul>
@@ -1282,7 +1315,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
   <div class="notice-box">
     <div class="notice-top">
       <h2 id="nTitle">免责声明 · 使用前请读一遍</h2>
-      <p>v12.23-03　·　本站全部内容和这里下载的每个模组都适用。往下滑看完，再决定同不同意（5 秒后按钮才能点）。</p>
+      <p>v12.24.1　·　本站全部内容和这里下载的每个模组都适用。往下滑看完，再决定同不同意（5 秒后按钮才能点）。</p>
     </div>
     <div class="notice-body">
       <h4>先看这一句</h4>
@@ -1334,7 +1367,8 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
       </ul>
 
       <h4>八、版权：代码是我写的，别拿去当自己的</h4>
-      <p>本站模组的代码、文字、图标、页面都按 <b>All-Rights-Reserved（ARR，保留所有权利）</b>发布，和 Modrinth 项目页「许可证」里选的是<b>同一项</b>。意思很直白：东西是我的，能做什么写在下面。</p>
+      <p>本站模组（QuietCmd、In-Game AI、信息显示 HUD）的代码、文字、图标、页面都按 <b>All-Rights-Reserved（ARR，保留所有权利）</b>发布，和 Modrinth 项目页「许可证」里选的是<b>同一项</b>。意思很直白：东西是我的，能做什么写在下面。</p>
+      <p class="sub">三个模组 jar 里 <b>fabric.mod.json</b> 的 license 字段打包时都漏改了，暂时还写着 CC0-1.0；这是打包疏漏，不代表授权方式，<b>以本条声明和 LICENSE.txt 为准</b>。下一版打包会把三个 jar 的字段一起改成 All-Rights-Reserved。</p>
       <p><b>可以，不用问我：</b>录视频、直播、截图发帖、放进整合包（走 Modrinth 依赖自动下载）、在自己服务器里用、和朋友一起玩。</p>
       <p><b>不可以：</b>重新上传或分发 jar、改个名字再发布、反编译抄逻辑、声称是你做的、放到付费站卖、把你改过的版本当官方版发。</p>
       <p>想改代码、想做分支、想把我的模组内置进你自己的整合包（不是走依赖自动下载的那种），<b>先到 GitHub 开 Issue 问我</b>，我同意才行。</p>
@@ -2645,6 +2679,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
     var img = new Image();
     img.alt = sp.dataset.qr + ' 收款码';
     img.onload = function(){ qrBox.innerHTML = ''; qrBox.appendChild(img); };
+    img.onerror = function(){ qrBox.innerHTML = '<span>这个码还没放上来，先用「爱发电」支持：afdian.com/a/jian661429</span>'; };
     img.src = sp.dataset.src;
     modal.classList.add('open');
   });
@@ -2738,10 +2773,27 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
   var reOpen = document.getElementById('openNotice');
   if(reOpen){ reOpen.addEventListener('click', function(){ openNotice(false); }); }
 
-  /* 版本号规则：v主.次-序号。序号写到 -30 就进位一次（v12.23-30 → v12.24-01），主号长期不动。 */
-  var SITE_VERSION = 'v12.23-03';
+  /* 版本号规则：v主.次.序号（点号分段）。序号写到 30 就进位一次（v12.24.30 → v12.25.1），主号长期不动。 */
+  var SITE_VERSION = 'v12.24.1';
   var SEEN_KEY = 'mmlm_seen_version';
   var CHANGE_LOG = {
+    'v12.24.1': [
+      'QuietCmd 页补全：常用指令里两条 AI 指令标了「需搭配 jian_In-Game AI」，remove quietcmd 也做成可点复制，步骤 6 补齐四个标签指令',
+      'QuietCmd 的审批卡写明：访客让 AI 要物品、切模式的请求同样走这张卡，批准后才以高权限执行',
+      'In-Game AI 页补全指令：批量选择器 ai @a / ai @a[name=!某人] / ai @s，房主改时间天气六条，旁观模式，ai 清掉落物，数量支持一组/半组/一组半/一盒/一箱（上限 2304）',
+      '猜数字改成带前缀：ai 50 来猜，ai 不玩了 退出，避免只发数字变成普通聊天',
+      '三个 jar 的 license 字段都是漏改的 CC0-1.0，免责第八条与三个详情页统一说明：以 ARR 声明为准，下一版打包一起改正',
+      '版本表补游戏版本与 Java 25：MC 26.2 及以上，26.3 实测可跑，26.4 未验证',
+      '信息显示 HUD 的坐标改成「保留一位小数、每 0.25 秒刷新」，朝向补「八方向 + 角度」',
+      '版本号改用点号分段：v12.24.1，之后 v12.24.2、v12.24.3 这样往上走，到 30 进位成 v12.25.1',
+      '全站文案重写一遍：把对仗堆砌、营销腔和长句拆掉，改成平时说话的口气，内容一个没少'
+    ],
+    'v12.24-01': [
+      '版本口径统一：QuietCmd / In-Game AI 的下载卡改成「MC 26.2+ · Java 25」，不再写「Fabric 1.20+ 通用」',
+      '信息显示 HUD 的安装要求和版本表里「Java 21+」改成「Java 25+」，和实际编译的字节码一致',
+      '许可证口径统一成 ARR：HUD 版本表不再写 CC0-1.0，免责第八条说明 jar 内字段是打包漏改、以本站声明为准，下一版 jar 一并改正',
+      'In-Game AI 的「装哪里」统一：开服端安装（单人/局域网 = 房主客户端，专用服务器 = 服务器 mods），朋友不用装'
+    ],
     'v12.23-03': [
       '第三个模组上架：信息显示 HUD（jian_Info HUD）1.2.0，站内直接下载，详情页写清了安装要求、设置入口、避让档位和常见问题',
       '「我的模组」列表变成 3 个，新手教程第 1 步的介绍同步更新',
@@ -2895,7 +2947,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
   }
   var REPO = GH_USER + '/' + repoSlug();
   var BRANCH = 'main';
-  var SITE_BUILD = '2026-12-24T13:42+08:00';   /* 这一版打包的时间，用来跟 GitHub 上的提交时间比 */
+  var SITE_BUILD = '2026-12-25T00:46+08:00';   /* 这一版打包的时间，用来跟 GitHub 上的提交时间比 */
 
   function grabVersion(url){
     return fetch(url, { cache:'no-store', credentials:'omit' }).then(function(r){
@@ -3031,21 +3083,21 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
 
   var TOUR_STEPS = [
     { view:'home', sel:'[data-go="get"]', title:'① 在哪下载模组',
-      text:'点这张卡进「我的模组」，里面放着 QuietCmd、In-Game AI 和信息显示 HUD。再点一个进详情页，最上面写着「站内直下」的卡片点一下就开始下载——不用注册、不用跳走，文件就在这个站里。' },
+      text:'点这张卡进「我的模组」，三个模组都在里面。挑一个进去，最上面那张写着「站内直下」的卡，点一下就开始下载，不用注册也不用跳走。' },
     { view:'get', sel:'#refreshBtn', title:'② 怎么刷新模组列表',
-      text:'列表右上角这个「刷新」是把整个页面重新载入一遍。你换了新 jar、或者刚看到新版本号，点它就能重新读一遍卡片上的版本和大小。它不是下载按钮，下载要点卡片本身。' },
+      text:'右上角这个「刷新」就是把页面重读一遍。你换了新 jar，或者看到版本号变了，点它就能重新读到卡片上的版本和大小。它不是下载按钮，下载要点卡片。' },
     { view:'home', sel:'[data-go="sponsor"]', title:'③ 在哪赞助作者',
-      text:'模组一直免费。想请作者喝瓶水就从这里进，微信、支付宝、爱发电三种方式。赞助不解锁任何功能，所有人功能完全一样。' },
+      text:'模组一直免费。想请作者喝瓶水从这儿进，微信、支付宝、爱发电三种。赞助不解锁任何功能，大家都一样。' },
     { view:'home', sel:'[data-go="settings"]', title:'④ 在哪改外观',
-      text:'设置里能换深色 / 浅色、主题色、玻璃透明度、圆角，还有动画快慢和胶囊里显示什么。改完立刻生效，设置只存在你自己的浏览器里，换设备不跟着走。' },
+      text:'设置里能改深浅色、主题色、玻璃透明度、圆角，还有动画快慢和胶囊里显示什么。改完立刻生效，只存在你这台设备的浏览器里，换设备不跟。' },
     { view:'home', sel:'#fpsChip', title:'⑤ 怎样开启性能模式',
-      text:'点右上角这个小胶囊，面板里第一项就是「最大性能模式 🚀」。开了会关掉光斑、模糊和胶囊流光，设备吃力时开它最有效；设置里的「性能模式特效显示度」还能再单独调低。' },
+      text:'点右上角这个小胶囊，面板第一项就是「最大性能模式 🚀」。开了会关掉光斑、模糊和流光，设备吃力时最管用；设置里「性能模式特效显示度」还能再压低。' },
     { view:'home', sel:'#fpsChip', title:'⑥ 胶囊位置怎么改',
-      text:'长按这个胶囊就能拖动，拖到顺手的位置松手，下次打开还在原处。如果拖出屏幕、卡在网页边上，下次打开会自动收回默认位置。轻点一下（不长按）是展开面板。' },
+      text:'长按胶囊能拖，拖到顺手的位置松手，下次打开还在那儿。拖出屏幕或者卡在网页边上，下次打开会自动回到默认位置。轻点一下是展开面板。' },
     { view:'home', sel:'#homeCheckUpd', title:'⑦ 怎么检测版本更新',
-      text:'首页最下面这个「检查更新」会去线上比一次版本号：没更新会告诉你已是最新，发现线上有新版本就弹出更新框，点「重启网站继续」直接换成新版。设置页里也有同一个按钮。' },
+      text:'首页最下面「检查更新」会拿线上版本号比一次：没更新就告诉你已是最新，有新版本就弹框，点「重启网站继续」就换成新版。设置页里也有同一个按钮。' },
     { view:'home', sel:'#homeDiag', title:'⑧ 怎么检测外观问题',
-      text:'旁边这个「外观诊断」会逐项体检：浏览器强制深色、玻璃透明度、圆角、动画这些。页面颜色不对劲、玻璃发灰、看不清楚时点一下，它会指出哪一项有问题、给出改法。' }
+      text:'旁边的「外观诊断」会一项项查：浏览器强制深色、玻璃透明度、圆角、动画。页面颜色不对劲、玻璃发灰看不清，点一下它就说哪项有问题、怎么改。' }
   ];
 
   function tourDone(){ try{ return localStorage.getItem(TOUR_KEY) === '1'; }catch(e){ return true; } }
