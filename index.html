@@ -104,6 +104,7 @@ h2{font-size:18.5px;margin:40px 0 6px;letter-spacing:.2px}
 .mod-card:hover{transform:translateX(3px);border-color:var(--accent-line);background:var(--surface2)}
 .mod-ic{width:34px;height:34px;flex:none;border-radius:calc(10px * var(--rs));display:grid;place-items:center;font-weight:800;font-size:14px;color:#05130d;background:linear-gradient(140deg,var(--accent),#7cf0c4);}
 .mod-ic.alt{background:linear-gradient(140deg,var(--accent-2),#9fd3ff);color:#06121f}
+.mod-ic.hud{background:linear-gradient(140deg,#f0b23e,#ffd98a);color:#241803}
 .mod-main{min-width:0;display:block}
 .mod-name{display:block;font-size:14.5px;font-weight:600;letter-spacing:.1px;line-height:1.5}
 .mod-name i{font-style:normal;font-size:10.5px;color:var(--muted);margin-left:7px;padding:1px 6px;border:1px solid var(--line);border-radius:999px;font-weight:400}
@@ -679,7 +680,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
       </div>
 
       <p class="home-foot">Mod 首页　·　<a href="https://github.com/MmLM-1/MmLM-1.github.io" target="_blank" rel="noopener">GitHub</a></p>
-      <p class="home-ver"><i></i>网站版本 <b>v12.23-02</b></p>
+      <p class="home-ver"><i></i>网站版本 <b>v12.23-03</b></p>
       <div class="home-upd">
         <button id="homeCheckUpd">检查更新</button>
         <button id="homeDiag">外观诊断</button>
@@ -693,7 +694,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
     <div class="list-head">
       <div>
         <h1>我的模组</h1>
-        <p class="lead" style="margin-bottom:0">共 2 个 · 点一个进入详情</p>
+        <p class="lead" style="margin-bottom:0">共 3 个 · 点一个进入详情</p>
       </div>
       <button class="refresh" id="refreshBtn"><span class="ico">⟳</span> 刷新</button>
     </div>
@@ -713,6 +714,15 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
         <span class="mod-main">
           <span class="mod-name">jian_In-Game AI <i>1.4.4</i></span>
           <span class="mod-desc">完全本地的游戏内 AI，不联网、不要 API Key</span>
+        </span>
+        <span class="ar">→</span>
+      </button>
+
+      <button class="mod-card" data-go="mod-hud">
+        <span class="mod-ic hud">H</span>
+        <span class="mod-main">
+          <span class="mod-name">信息显示 HUD <i>1.2.0</i></span>
+          <span class="mod-desc">天数、坐标、FPS、朝向，不用按 F3，自动避让小地图</span>
         </span>
         <span class="ar">→</span>
       </button>
@@ -972,6 +982,87 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
 
   </section>
 
+<section class="view" id="mod-hud" role="tabpanel">
+    <p class="crumb"><button data-go="get">我的模组</button> / 信息显示 HUD</p>
+    <h1>信息显示 <em>HUD</em></h1>
+    <p class="lead">游戏角上直接显示<b>天数、坐标、FPS、朝向</b>，不用按 F3，也没有一整屏调试行。纯客户端，装进 mods 就能用。</p>
+
+    <div class="dl">
+      <a class="dl-card here" href="downloads/jian_Info%20HUD-1.2.0.jar" download="jian_Info-HUD-1.2.0.jar">
+        <div class="dl-top"><span class="dl-name">jian_Info HUD 1.2.0</span><span class="badge">站内直下</span></div>
+        <p class="dl-desc">点一下就下，不用跳走。61 KB · 客户端模组 · MC 26.2+ · SHA-1 <b>d498022f…</b></p>
+        <div class="dl-go">下载 jian_Info-HUD-1.2.0.jar ↓</div>
+      </a>
+      <a class="dl-card alt" href="https://modrinth.com/user/jian661429" target="_blank" rel="noopener">
+        <div class="dl-top"><span class="dl-name">Modrinth · 作者页</span><span class="badge">备用</span></div>
+        <p class="dl-desc">以后上架了会出现在这里，先看作者页有没有新项目。</p>
+        <div class="dl-go">前往作者页 →</div>
+      </a>
+    </div>
+
+    <h2>画面上有哪几行</h2>
+    <p class="sub">四行都能单独开关，默认只开前三行。</p>
+    <div class="grid">
+      <div class="card"><h3><span>1</span>天数与维度</h3><p>第 12 天 · 主世界，换维度自动换名字。</p></div>
+      <div class="card"><h3><span>XYZ</span>坐标</h3><p>X / Y / Z 实时位置，用整数运算写小数，数字不抖。</p></div>
+      <div class="card"><h3><span>FPS</span>帧率</h3><p>每 250 毫秒采一次，不会一直跳。</p></div>
+      <div class="card"><h3><span>◷</span>朝向</h3><p>东南西北加角度，例如「东南 135°」。</p></div>
+    </div>
+
+    <h2>三步装好</h2>
+    <div class="guide">
+      <div class="gstep">
+        <span class="gn">1</span>
+        <div>
+          <h4>丢进客户端的 mods 文件夹</h4>
+          <p>需要 <b>Fabric Loader 0.19+</b>、<b>MC 26.2 及以上</b>、<b>Java 21+</b>。纯客户端，服务器不用装。旧的 1.0.0 / 1.0.1 先删掉，同一个模组 ID 的 jar 不能共存。</p>
+        </div>
+      </div>
+      <div class="gstep">
+        <span class="gn">2</span>
+        <div>
+          <h4>进设置：Esc → 选项 → 右下角【信息 HUD 设置】</h4>
+          <p>装了「模组菜单 / Mod Menu」的话，模组列表里也能直接点配置。</p>
+        </div>
+      </div>
+      <div class="gstep">
+        <span class="gn">3</span>
+        <div>
+          <h4>左上角实时预览，点【完成】立刻生效</h4>
+          <p>改一个值预览马上变，不用退游戏重进；位置、颜色、底板都所见即所得。</p>
+        </div>
+      </div>
+    </div>
+
+    <h2>能调哪些东西</h2>
+    <table>
+      <tr><th>位置</th><td>左上 / 右上 / 左下 / 右下循环切换；X、Y 偏移每次 ±5 像素，范围 ±400，拉太狠会自动拉回屏幕内。</td></tr>
+      <tr><th>颜色与文字</th><td>9 种颜色，全部带不透明 alpha；可开文字阴影，可加半透明黑底板，浅色地形上也看得清。</td></tr>
+      <tr><th>小地图避让</th><td>自动 / 130px / 100px / 60px / 关。自动档检测到 Xaero's、JourneyMap 让 130px，其他小地图让 60px；只在上边两个角生效，放下面不会莫名上跳。</td></tr>
+      <tr><th>显示内容</th><td>天数、坐标、FPS、朝向逐行开关；另有一键恢复默认。</td></tr>
+    </table>
+
+    <h2>常见问题</h2>
+    <details class="faq"><summary>服务器要装吗？</summary><p>不用。它只读你自己客户端的画面数据，装在自己电脑的 mods 文件夹就行。</p></details>
+    <details class="faq"><summary>和小地图重叠怎么办？</summary><p>避让默认是「自动」：认出 Xaero's 或 JourneyMap 会让出 130px，其他小地图让 60px。也可以在设置里手动固定成 130 / 100 / 60 或关闭。</p></details>
+    <details class="faq"><summary>升级后旧设置还在吗？</summary><p>在。1.0.x 的配置能直接读，旧的「自动避让」开关会自动转成新的避让档位；单个配置项写坏只回退那一项，不会整份丢失。配置文件在 <b>config/jian_info_hud.txt</b>。</p></details>
+    <details class="faq"><summary>文字在亮背景上看不清？</summary><p>打开「背景底板」或「文字阴影」，也可以换一种颜色。1.2.0 已经修掉旧版透明色看不见的问题。</p></details>
+
+    <h2>版本与安装</h2>
+    <table>
+      <tr><th>模组</th><td><b>jian_Info HUD</b>（信息显示模组）</td></tr>
+      <tr><th>版本</th><td>1.2.0</td></tr>
+      <tr><th>加载器</th><td>Fabric Loader ≥ 0.19</td></tr>
+      <tr><th>游戏版本</th><td>MC 26.2 及以上　·　Java 21 及以上</td></tr>
+      <tr><th>装哪里</th><td><b>客户端的 mods 文件夹</b>，服务器不需要</td></tr>
+      <tr><th>可选依赖</th><td>Mod Menu（在模组列表里打开设置）</td></tr>
+      <tr><th>配置文件</th><td>config/jian_info_hud.txt</td></tr>
+      <tr><th>联网</th><td><b>不需要</b>，不发送任何数据</td></tr>
+      <tr><th>许可证</th><td>jar 内标注 <b>CC0-1.0</b></td></tr>
+    </table>
+
+  </section>
+
 <section class="view" id="sponsor" role="tabpanel">
     <h1>赞助<em>作者</em></h1>
     <div class="spon-hero">
@@ -1120,7 +1211,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
         <button class="btn-sub" id="tourStart">开始</button>
       </div>
       <div class="set-row">
-        <div><h3>检查更新</h3><p id="updState">当前版本 v12.23-02</p></div>
+        <div><h3>检查更新</h3><p id="updState">当前版本 v12.23-03</p></div>
         <button class="btn-sub" id="checkUpd">检查更新</button>
       </div>
     </div>
@@ -1134,7 +1225,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
 
   <footer>
     <span>Mod 首页</span>
-    <span><a href="https://github.com/MmLM-1/MmLM-1.github.io" target="_blank" rel="noopener">GitHub</a>　·　<a href="https://modrinth.com/user/jian661429" target="_blank" rel="noopener">Modrinth</a>　·　<a href="LICENSE.txt" target="_blank" rel="noopener">ARR 许可证</a>　·　<b style="color:var(--muted);font-weight:400">v12.23-02</b></span>
+    <span><a href="https://github.com/MmLM-1/MmLM-1.github.io" target="_blank" rel="noopener">GitHub</a>　·　<a href="https://modrinth.com/user/jian661429" target="_blank" rel="noopener">Modrinth</a>　·　<a href="LICENSE.txt" target="_blank" rel="noopener">ARR 许可证</a>　·　<b style="color:var(--muted);font-weight:400">v12.23-03</b></span>
   </footer>
 </div>
 
@@ -1159,7 +1250,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
   <div class="upd-box">
     <div class="upd-top">
       <span class="upd-badge">新版本</span>
-      <h2 id="updTitle">网站更新到 <b id="updVer">v12.23-02</b></h2>
+      <h2 id="updTitle">网站更新到 <b id="updVer">v12.23-03</b></h2>
       <p id="updFrom">你上次看的是旧版，这次改了这些：</p>
     </div>
     <ul class="upd-list" id="updList"></ul>
@@ -1191,7 +1282,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
   <div class="notice-box">
     <div class="notice-top">
       <h2 id="nTitle">免责声明 · 使用前请读一遍</h2>
-      <p>v12.23-02　·　本站全部内容和这里下载的每个模组都适用。往下滑看完，再决定同不同意（5 秒后按钮才能点）。</p>
+      <p>v12.23-03　·　本站全部内容和这里下载的每个模组都适用。往下滑看完，再决定同不同意（5 秒后按钮才能点）。</p>
     </div>
     <div class="notice-body">
       <h4>先看这一句</h4>
@@ -2648,9 +2739,14 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
   if(reOpen){ reOpen.addEventListener('click', function(){ openNotice(false); }); }
 
   /* 版本号规则：v主.次-序号。序号写到 -30 就进位一次（v12.23-30 → v12.24-01），主号长期不动。 */
-  var SITE_VERSION = 'v12.23-02';
+  var SITE_VERSION = 'v12.23-03';
   var SEEN_KEY = 'mmlm_seen_version';
   var CHANGE_LOG = {
+    'v12.23-03': [
+      '第三个模组上架：信息显示 HUD（jian_Info HUD）1.2.0，站内直接下载，详情页写清了安装要求、设置入口、避让档位和常见问题',
+      '「我的模组」列表变成 3 个，新手教程第 1 步的介绍同步更新',
+      'HUD 的 jar 内许可证是 CC0-1.0，版本表里如实标注，和另外两个模组的 ARR 区分开'
+    ],
     'v12.23-02': [
       '站内 5 处 GitHub 链接换成改名后的新仓库 MmLM-1.github.io，点进去不会再被跳转一次',
       'QuietCmd 那张 Modrinth 卡片先改成「即将上架」的占位：项目还没过审，原来点进去是 Project not found，现在直接标出来、点不了，免得白跑',
@@ -2799,7 +2895,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
   }
   var REPO = GH_USER + '/' + repoSlug();
   var BRANCH = 'main';
-  var SITE_BUILD = '2026-12-24T00:26+08:00';   /* 这一版打包的时间，用来跟 GitHub 上的提交时间比 */
+  var SITE_BUILD = '2026-12-24T13:42+08:00';   /* 这一版打包的时间，用来跟 GitHub 上的提交时间比 */
 
   function grabVersion(url){
     return fetch(url, { cache:'no-store', credentials:'omit' }).then(function(r){
@@ -2935,7 +3031,7 @@ html.light .tour-tip{--tour-bg:#ffffff;--tour-bg2:#eef7f2}
 
   var TOUR_STEPS = [
     { view:'home', sel:'[data-go="get"]', title:'① 在哪下载模组',
-      text:'点这张卡进「我的模组」，里面放着 QuietCmd 和 In-Game AI。再点一个进详情页，最上面写着「站内直下」的卡片点一下就开始下载——不用注册、不用跳走，文件就在这个站里。' },
+      text:'点这张卡进「我的模组」，里面放着 QuietCmd、In-Game AI 和信息显示 HUD。再点一个进详情页，最上面写着「站内直下」的卡片点一下就开始下载——不用注册、不用跳走，文件就在这个站里。' },
     { view:'get', sel:'#refreshBtn', title:'② 怎么刷新模组列表',
       text:'列表右上角这个「刷新」是把整个页面重新载入一遍。你换了新 jar、或者刚看到新版本号，点它就能重新读一遍卡片上的版本和大小。它不是下载按钮，下载要点卡片本身。' },
     { view:'home', sel:'[data-go="sponsor"]', title:'③ 在哪赞助作者',
